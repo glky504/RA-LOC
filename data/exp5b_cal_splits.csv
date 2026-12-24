@@ -1,0 +1,26 @@
+variant,cal_split,cal_seed,q_hat_090,n_cal
+"ProbMix-CtxHeur-RA (0 USP Calls, 28% CIR Mix)",0,421026,1.3993246745725867,80
+"ProbMix-CtxHeur-RA (0 USP Calls, 28% CIR Mix)",1,421126,1.6085161013622977,80
+"ProbMix-CtxHeur-RA (0 USP Calls, 28% CIR Mix)",2,421226,1.5686915014831802,80
+"ProbMix-CtxHeur-RA (0 USP Calls, 28% CIR Mix)",3,421326,1.6733718322098512,80
+"ProbMix-CtxHeur-RA (0 USP Calls, 28% CIR Mix)",4,421426,1.0429040354749612,80
+"Robust-CtxHeur-RA (0 USP Calls, Corr/Res Fallback)",0,422026,1.3814126425115387,80
+"Robust-CtxHeur-RA (0 USP Calls, Corr/Res Fallback)",1,422126,1.6594658506374378,80
+"Robust-CtxHeur-RA (0 USP Calls, Corr/Res Fallback)",2,422226,1.284576704496993,80
+"Robust-CtxHeur-RA (0 USP Calls, Corr/Res Fallback)",3,422326,2.900396632246704,80
+"Robust-CtxHeur-RA (0 USP Calls, Corr/Res Fallback)",4,422426,1.5122106878309882,80
+"RA-LOC-Gated (USP Nominal-Only: hit=1.0, fault=0)",0,423026,1.8949079752815852,80
+"RA-LOC-Gated (USP Nominal-Only: hit=1.0, fault=0)",1,423126,1.6658037989139827,80
+"RA-LOC-Gated (USP Nominal-Only: hit=1.0, fault=0)",2,423226,1.5076440296846318,80
+"RA-LOC-Gated (USP Nominal-Only: hit=1.0, fault=0)",3,423326,1.4822570361449041,80
+"RA-LOC-Gated (USP Nominal-Only: hit=1.0, fault=0)",4,423426,1.4078202634016648,80
+"RA-LOC-Gated (USP Random-Mix-Only: hit=0.88, fault=0)",0,424026,2.760774595095143,80
+"RA-LOC-Gated (USP Random-Mix-Only: hit=0.88, fault=0)",1,424126,1.2594711664425347,80
+"RA-LOC-Gated (USP Random-Mix-Only: hit=0.88, fault=0)",2,424226,1.254173109082012,80
+"RA-LOC-Gated (USP Random-Mix-Only: hit=0.88, fault=0)",3,424326,1.4741773496173913,80
+"RA-LOC-Gated (USP Random-Mix-Only: hit=0.88, fault=0)",4,424426,1.2977596325465863,80
+"RA-LOC-Gated (USP Fault->Simplex-Only: hit=1.0, fault=0.19)",0,425026,1.4603396893394953,80
+"RA-LOC-Gated (USP Fault->Simplex-Only: hit=1.0, fault=0.19)",1,425126,1.5336655301265738,80
+"RA-LOC-Gated (USP Fault->Simplex-Only: hit=1.0, fault=0.19)",2,425226,1.7565490445235317,80
+"RA-LOC-Gated (USP Fault->Simplex-Only: hit=1.0, fault=0.19)",3,425326,1.2566575837366116,80
+"RA-LOC-Gated (USP Fault->Simplex-Only: hit=1.0, fault=0.19)",4,425426,1.9803561004276253,80

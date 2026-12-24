@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\caption{External Validity Across 20 Disjoint 20-Scenario Banks ($400$ Scenarios, $32{,}000$ Targets/Policy, Independent $S_{\text{cal}}=80$ Calibrator per Bank)}
+\label{tab:multibank}
+{\footnotesize\setlength{\tabcolsep}{0.95pt}%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Orchestration Policy & Comp.\ (\%) & Bank SD & Median [IQR] & Region Cov. & Global Pooled & Global & Edge $E$ & Lat. & $\Delta_{\text{Gated}}$ (pp) \\
+ & [Bank 95\% CI] & (Min--Max) & (\#0\% Banks) & ($\pm$SD, \%) & Risk [Boot CI] & $E$/Succ. & (mJ) & (ms) & [Bank 95\% CI] \\
+\midrule
+Fast-Path-Only & 46.6 $[44.7,48.6]$ & 4.2 (37.6--53.0) & 47.3 $[44.4,49.8]$ (0/20) & 90.4$\pm$2.6 & 3.25 $[2.9,3.7]$ & 18.01 & 0 & 28.2 & $+45.6$ $[+43.2,+47.9]$ \\
+Always-Simplex & 59.9 $[40.4,79.4]$ & 41.6 (0.0--91.9) & 87.8 $[8.8,90.3]$ (4/20) & 90.2$\pm$3.7 & 7.77 $[6.9,8.5]$ & 19.48 & 0 & 42.4 & $+32.3$ $[+12.4,+52.2]$ \\
+Gated-Simplex & 72.4 $[60.3,84.6]$ & 25.9 (0.0--92.3) & 82.2 $[64.1,90.1]$ (1/20) & 90.5$\pm$2.7 & 7.05 $[6.3,7.7]$ & 16.09 & 0 & 42.3 & $+19.8$ $[+7.8,+31.8]$ \\
+\cmidrule{1-10}
+Unverified-USP & 80.3 $[79.8,80.7]$ & 0.9 (78.2--82.4) & 80.3 $[79.8,80.7]$ (0/20) & --- & 10.88 $[10.4,11.3]$ & 13.87 & 4175 & 227.7 & $+12.0$ $[+10.5,+13.4]$ \\
+RA-LOC-Full & 92.4 $[90.6,94.2]$ & 3.9 (81.0--96.3) & 93.8 $[92.3,94.3]$ (0/20) & 90.8$\pm$2.6 & 4.89 $[4.4,5.3]$ & 13.12 & 4874 & 265.7 & $-0.2$ $[-1.5,+1.1]$ \\
+\textbf{RA-LOC-Gated} & 92.2 $[90.5,93.9]$ & 3.7 (78.1--95.5) & 93.1 $[92.3,94.1]$ (0/20) & 90.3$\pm$3.3 & 5.23 $[4.9,5.6]$ & 14.74 & 2823 & 178.0 & Ref. \\
+\cmidrule{1-10}
+CIR-Gated-Ctx & 92.8 $[89.9,95.7]$ & 6.2 (67.8--96.3) & 94.7 $[93.2,95.0]$ (0/20) & 91.1$\pm$2.9 & 4.65 $[4.1,5.2]$ & 14.50 & 0 & 48.3 & $-0.6$ $[-3.8,+2.7]$ \\
+Context-Heur.-RA & 95.6 $[94.8,96.4]$ & 1.7 (89.1--97.7) & 95.8 $[95.5,96.3]$ (0/20) & 89.5$\pm$4.0 & 3.57 $[3.3,3.8]$ & 11.68 & 0 & 39.2 & $-3.4$ $[-5.3,-1.5]$ \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\textwidth}\footnotesize
+Each bank evaluates 20 fresh scenarios ($1{,}600$ targets/bank, $32{,}000$ total; integer counts archived in \texttt{exp1g\_multiseed\_banks\_raw.csv}). Shielded policies record $0.00\%$ entity-ledger ($N+M=96$ denominator) and $0.00\%$ target-deadline ($N=80$ denominator) violations vs.\ 7.20\% entity-ledger and 0.97\% target-deadline violations for \texttt{Unverified-USP} (reported separately due to distinct denominators). Global Pooled Risk reports $\sum N_{\text{acc,err}}/\sum N_{\text{acc}}$ across all $32{,}000$ targets with 20-bank cluster-bootstrap 95\% CIs, and Global $E$/Succ.\ reports $\sum E_{\text{sensor}}/\sum N_{\text{rel}}$ across all 20 fresh banks including energy spent in $0\%$-success banks (differing from Table~\ref{tab:main}'s $32.85$\,mJ on the 20 primary scenarios due to bank realizations; unweighted means over non-collapsed banks are 7.24\% / 31.43\,mJ over $16/20$ banks for \texttt{Always-Simplex} and 6.74\% / 18.08\,mJ over $19/20$ banks for \texttt{Gated-Simplex}). Edge $E$ tracks per-call external-planner invocation compute energy only ($0$\,mJ = no external call; excludes local rule/shield CPU and idle warm-standby worker/thread maintenance). Resampling 20 independent calibrators scales the between-calibrator main-effect variance component ($\sigma_Q^2/20$ vs.\ $\sigma_Q^2/5$, alongside scenario/execution/interaction terms): in this 20-bank sample, \texttt{RA-LOC-Full} drew $0/20$ quantiles $>3.0$ ($\hat{q}_{0.90}\in[1.32,2.88]$, mean $92.4\%$), whereas $3/20$ draws $>3.0$ in Table~\ref{tab:paired} ($85.9\%$) and $1/5$ draw ($\hat{q}_{0.90}=3.66$) in Table~\ref{tab:vardecomp} ($81.1\%$) pulled those finite-sample means down. Collapsed banks ($100\%$ abstention when $\hat{q}_{0.90}>R_{\text{req}}/s_{\min}$) occur in $4/20$ \texttt{Always-Simplex} banks ($\hat{q}_{0.90}\in[5.47,8.11]$) and $1/20$ \texttt{Gated-Simplex} bank ($\hat{q}_{0.90}=6.10$) vs.\ $0/20$ for \texttt{RA-LOC-Gated}.
+\end{minipage}
+\end{table*}

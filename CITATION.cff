@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "RA-LOC: Runtime Shielding and Boundary Analysis of Untrusted External Planners for Wireless Sensor Network Localization"
+message: "If you use this software or dataset archive, please cite it using the metadata below."
+type: software
+version: "ver1.15"
+date-released: "2026-12-24"
+license: MIT
+authors:
+  - family-names: Peng
+    given-names: Gang
+    # Corresponding author (fill in affiliation, email, and ORCID before public release)
+  - family-names: Chen
+    given-names: Qiang
+  - family-names: Cui
+    given-names: Zhitao
+keywords:
+  - adaptive node localization
+  - wireless sensor networks
+  - runtime assurance
+  - split conformal prediction
+  - conformal risk control
+  - cross-entropy method
+  - IPC sandboxing
+abstract: >-
+  Complete MIT-licensed reproducibility archive (ver1.15) for RA-LOC, including
+  WSN ranging-level simulation code, three-layer bounded binary IPC with 64-bit
+  CSPRNG-nonce request-reply correlation and warm-standby OS watchdog, 19
+  automated verification suites, 89 CSV datasets, strict RFC-8259 parameter
+  provenance manifest, automated LaTeX table and vector figure generators, and
+  the compiled 18-page IEEEtran manuscript.

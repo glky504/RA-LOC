@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\caption{Separating Certification Sample Size ($n_{\text{cert}}$) From Acquisition Stopping Policy: DTM-CP vs.\ Pilot-Frozen and $\hat{q}$-Coupled Stopping}
+\label{tab:coupled_pilot}
+{\footnotesize\setlength{\tabcolsep}{1.5pt}%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Stopping \& Cal.\ Rule & $\hat{q}_{0.90}$ & Comp. & Cov. & Risk \\
+ & ($\pm$SD) & (\%) & (\%) & (\%) \\
+\midrule
+\textbf{RA-LOC-Gated ($n_{\text{cert}}=80$)} & 1.45$\pm$0.27 & 92.5 & 87.1 & 6.42 \\
+RA-LOC-Gated (Sub.\ $n_{\text{cert}}=40$) & 1.87$\pm$0.78 & 86.8 & 89.3 & 5.85 \\
+RA-LOC-Full ($n_{\text{cert}}=80$) & 2.04$\pm$0.33 & 91.7 & 92.4 & 4.17 \\
+Pilot-Frozen ($40+40$) & 2.99$\pm$1.10 & 63.3 & 92.5 & 4.61 \\
+Pilot-Frozen ($40+80$) & 2.81$\pm$0.59 & 69.9 & 92.3 & 4.27 \\
+Mismatch 3R$\to\hat{q}$ ($80$) & 1.74$\pm$0.65 & 89.0 & 86.0 & 7.67 \\
+Split-Half $\hat{q}$-FB ($40+40$) & 2.95$\pm$1.03 & 67.5 & 92.8 & 4.71 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\columnwidth}\footnotesize
+Rows 1--2 share identical physical trajectories ($n_{\text{cert}}=80\to 40$: $-5.79$\,pp), as do Rows 4--5 under frozen $\hat{q}_{\text{pilot}}$ ($n_{\text{cert}}=40\to 80$: $+6.53$\,pp; remaining $-22.69$\,pp stems from $\hat{q}_{\text{pilot}}$-stopping). Across-split sensor-energy drift SD is $0.0$\,mJ on decoupled Rows 1--3 vs.\ $44.8$ and $156.5$\,mJ on coupled Rows 6--7.
+\end{minipage}
+\end{table}

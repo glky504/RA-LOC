@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\caption{Shifted-Regime Calibration Transfer, Matched Target DTM-CP / Strict CRC, and 20-Episode Online ACI ($N=60$, $\text{NLOS}=0.80$, $B_i=12$\,mJ)}
+\label{tab:shift3d}
+{\footnotesize\setlength{\tabcolsep}{2.6pt}%
+\begin{tabular}{@{}lllccccc@{}}
+\toprule
+Policy & Calibration / Online Adaptation & Stream \& & Eff.\ $\hat{q}$ & Comp.\ (\%) & Region Cov.\ (\%) & Early $\to$ Late & Joint / Pooled \\
+ & Mechanism & Estimand & or $\hat{\lambda}$ & [95\% Interval] & [95\% Interval] & Cov.\ (\%) & Err.\ / Risk (\%) \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{(a) Canonical Shifted Benchmark Stream ($20\text{ Scenarios}\times 5\text{ Splits}$; Two-Source Crossed Bootstrap):}} \\
+CIR-Heur.-RA & Fixed Source DTM-CP ($N=80$) & $20\times 5$ Boot & $3.64\pm1.77$ & 48.7 $[18.7, 76.5]$ & 86.3 $[82.8, 89.8]$ & --- & 6.47 / 11.7 \\
+CIR-Heur.-RA & Matched Target DTM-CP ($N=60$) & $20\times 5$ Boot & $5.02\pm2.31$ & 19.8 $[0.0, 53.4]$ & 87.6 $[81.4, 92.2]$ & --- & 3.40 / 14.7 \\
+CIR-Gated-Ctx & Fixed Source DTM-CP ($N=80$) & $20\times 5$ Boot & $1.52\pm0.31$ & 91.5 $[88.8, 93.9]$ & 86.1 $[82.2, 89.6]$ & --- & 7.10 / 7.2 \\
+CIR-Gated-Ctx & Matched Target DTM-CP ($N=60$) & $20\times 5$ Boot & $3.25\pm1.52$ & 50.4 $[15.5, 85.0]$ & 92.6 $[89.2, 95.6]$ & --- & 3.35 / 6.2 \\
+\textbf{RA-LOC-Gated} & Fixed Source DTM-CP ($N=80$) & $20\times 5$ Boot & $1.45\pm0.27$ & 89.3 $[86.7, 91.6]$ & 82.9 $[78.3, 87.1]$ & --- & 8.85 / 9.0 \\
+\textbf{RA-LOC-Gated} & Matched Target DTM-CP ($N=60$) & $20\times 5$ Boot & $2.21\pm0.81$ & 78.4 $[65.8, 89.2]$ & 87.7 $[83.3, 91.4]$ & --- & 6.63 / 7.8 \\
+\textbf{RA-LOC-Gated} & Matched Target CRC ($\lambda s_i < R_{\text{req}}$) & $20\times 5$ Boot & $0.87$ & 88.1 $[83.9, 91.4]$ & 47.7 $[34.9, 69.1]$ & 51.9 $\to$ 48.2 & 8.67 / 9.0 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{(b) Identical 20-Episode Sequential Shifted Stream ($M_{\text{seq}}=20\times 20=400\text{ Scenarios}$; Episode $t$-CI \& Paired-Count Boot):}} \\
+RA-LOC-Gated & Fixed Source DTM-CP ($N=80$) & 20-Ep Stream & $1.76$ & 84.7 $[79.3, 90.1]$ & 86.0 $[84.0, 87.9]$ & 86.4 $\to$ 84.3 & 8.08 / 8.7 \\
+RA-LOC-Gated & Matched Target DTM-CP ($N=60$) & 20-Ep Stream & $2.21$ & 79.2 $[78.3, 80.2]$ & 88.3 $[87.5, 89.1]$ & 88.5 $\to$ 86.9 & 6.65 / 7.7 \\
+RA-LOC-Gated & Matched Target CRC ($\lambda s_i < R_{\text{req}}$) & 20-Ep Stream & $0.87$ & 88.3 $[87.4, 89.1]$ & 49.2 $[48.4, 49.9]$ & 49.4 $\to$ 48.7 & 8.67 / 8.9 \\
+\textbf{RA-LOC-Gated} & Online ACI ($1$ audit/scen, $\gamma=0.05$) & 20-Ep Stream & $2.52$ & 66.3 $[56.0, 76.6]$ & 88.8 $[87.3, 90.3]$ & 87.4 $\to$ 88.5 & 5.82 / 8.1 \\
+\textbf{RA-LOC-Gated} & Online ACI (node stream, $\gamma=0.02$) & 20-Ep Stream & $2.69$ & 67.5 $[63.0, 72.0]$ & 89.9 $[89.8, 90.0]$ & 89.8 $\to$ 90.0 & 5.06 / 7.0 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\textwidth}\footnotesize
+Part~(b) evaluates all mechanisms on the identical $M_{\text{seq}}=20$ independent episodes (160 per-episode records in \texttt{exp3e\_aci\_per\_episode\_raw.csv}; across $\gamma\in\{0.01,0.02,0.05,0.10\}$, node-stream coverage spans 89.8\%--90.0\%, where the narrow interval reflects within-episode averaging over $1200$ nodes/episode while $M_{\text{seq}}=20$ is the independent unit). CRC calibrates $\hat{\lambda}$ on target-stream scores to control expected selective loss $L_s(\lambda)\le\alpha$ ($8.67\%$ is the finite-test realization, not a deterministic per-sample bound, and $49.2\%$ region containment is the expected outcome of selective-loss radius pruning rather than coverage failure).
+\end{minipage}
+\end{table*}

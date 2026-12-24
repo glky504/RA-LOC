@@ -1,0 +1,51 @@
+\begin{table*}[t]
+\centering
+\caption{Corrupted-Context Fallback Attribution ($\eta_{\text{ctx}}=0$), Scale/Density/Contention, and Strategic Adversarial Anchor-Drain / Fair-Quota Audit (\texttt{Dep.-Cal} vs.\ \texttt{Matched})}
+\label{tab:robust}
+{\footnotesize\setlength{\tabcolsep}{1.5pt}%
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Stress Regime & Policy / Configuration & Cal. & Comp. & Abst. & Region & Pooled & Ent./Deadl. & $J(E)$ / $\Delta_{\text{E-L}}$ (pp) \\
+ & & Mode & (\%) & (\%) & Cov.\ (\%) & Risk (\%) & Viol.\ (\%) & or Lat.\ (ms) \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{(a) Corrupted Advisories ($\eta_{\text{ctx}}=0.00$, $15\text{ scenarios}\times 5\text{ splits}$): Deterministic Fallback vs.\ USP Mechanism Splits:}} \\
+$\eta_{\text{ctx}}=0$ (Corrupt) & Context-Heur.-RA (Fixed) & Src-5sp & 83.3$\pm$0.6 & 1.9 & 76.9 & 15.07 & 0.00 / 0.00 & 61.4\,ms \\
+$\eta_{\text{ctx}}=0$ (Corrupt) & CIR-Gated-CtxHeur (Fixed) & Src-5sp & 88.3$\pm$1.1 & 1.5 & 83.1 & 10.31 & 0.00 / 0.00 & 50.4\,ms \\
+$\eta_{\text{ctx}}=0$ (Corrupt) & ProbMix-CtxHeur (28\% CIR) & Src-5sp & 87.1$\pm$0.4 & 1.4 & 79.6 & 11.68 & 0.00 / 0.00 & 56.9\,ms \\
+$\eta_{\text{ctx}}=0$ (Corrupt) & \textbf{Robust-CtxHeur-RA (Corr./Res.)} & Src-5sp & 88.8$\pm$8.8 & 5.2 & 87.5 & 6.25 & 0.00 / 0.00 & 52.0\,ms \\
+$\eta_{\text{ctx}}=0$ (Corrupt) & RA-LOC-Gated (Nom., Flt=0) & Src-5sp & 88.1$\pm$0.7 & 1.8 & 85.2 & 10.35 & 0.00 / 0.00 & 190.9\,ms \\
+$\eta_{\text{ctx}}=0$ (Corrupt) & RA-LOC-Gated (Flt$\to$Det.\ FB) & Src-5sp & 89.0$\pm$1.3 & 2.9 & 86.2 & 8.36 & 0.00 / 0.00 & 195.0\,ms \\
+$\eta_{\text{ctx}}=0$ (Corrupt) & \textbf{RA-LOC-Gated (Default USP)} & Src-5sp & 89.3$\pm$0.4 & 1.5 & 84.5 & 9.36 & 0.00 / 0.00 & 193.8\,ms \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{(b) Scaled-Budget Topology Sweeps and Tight Shared-Anchor Contention ($B_{\text{anc}}=42$\,mJ, $12\text{ Scenarios}\times 5\text{ Splits}$):}} \\
+Default $N=80, M=16$ & RA-LOC-Gated & Matched & 94.5 & 0.8 & 88.8 & 4.75 & 0.00 / 0.00 & 0.90 / -0.1[-2.4,+2.2] \\
+Scale $N=40, M=16$ & RA-LOC-Gated & Matched & 90.4 & 6.2 & 90.8 & 3.64 & 0.00 / 0.00 & 0.90 / +2.4[-5.3,+10.1] \\
+$N=160$ ($B_{\text{anc}}=280$) & RA-LOC-Gated & Matched & 91.3 & 4.0 & 90.3 & 4.88 & 0.00 / 0.00 & 0.89 / +0.2[-2.0,+2.5] \\
+Sparse $M=9$ ($B_{\text{anc}}=220$) & RA-LOC-Gated & Matched & 9.0 & 89.7 & 90.2 & 12.53 & 0.00 / 0.00 & 0.95 / +0.4[-2.1,+2.8] \\
+Dense $N=80, M=25$ & RA-LOC-Gated & Matched & 95.7 & 0.6 & 90.1 & 3.77 & 0.00 / 0.00 & 0.89 / -0.5[-2.8,+1.8] \\
+Contention ($B_{\text{anc}}=42$) & Unverified-USP (3R) & Unver. & 70.2 & 3.0 & --- & 8.70 & 17.88 / 19.69 & 0.71 / +3.8[-1.3,+8.8] \\
+Contention ($B_{\text{anc}}=42$) & Single-Node + Cond-CP ($\mathcal{D}$) & Matched & 63.2 & 33.6 & 92.0 & 4.80 & 0.00 / 0.00 & 0.85 / -3.5[-7.0,-0.1] \\
+Contention ($B_{\text{anc}}=42$) & \textbf{RA-LOC-Gated (Canon.)} & Matched & 72.0 & 21.5 & 89.8 & 8.23 & 0.00 / 0.00 & 0.94 / -1.8[-4.7,+1.2] \\
+Contention ($B_{\text{anc}}=42$) & RA-LOC-Gated (Rand. Order) & Canon-Tr. & 72.6 & 21.8 & 90.3 & 7.18 & 0.00 / 0.00 & 0.94 / -0.3[-2.0,+1.5] \\
+Contention ($B_{\text{anc}}=42$) & \textbf{RA-LOC-Gated (Rand. Order)} & Rand-Mat. & 85.1 & 8.7 & 88.5 & 6.77 & 0.00 / 0.00 & 0.94 / -0.5[-2.4,+1.4] \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{(c) Strategic \texttt{Greedy-Anchor-Drain} Adversary ($\lambda_{\min}\ge 0.04$) and Progressive Fair-Quota Defense ($B_{\text{anc}}\in\{26,42\}$\,mJ, $12\text{ Scen.}$):}} \\
+Adv.\ ($B_{\text{anc}}=26$) & AdvDrain-Unverified & Unver. & 0.0 & 0.0 & --- & 40.21 & 100.00 / 0.00 & 1.00 / +0.0[+0.0,+0.0] \\
+Adv.\ ($B_{\text{anc}}=26$) & RA-LOC-Full-Adv (Shield) & Dep.-Cal & 31.4 & 57.9 & 44.9 & 25.46 & 0.00 / 0.00 & 0.62 / +43.8[+36.8,+50.8] \\
+Adv.\ ($B_{\text{anc}}=26$) & \textbf{RA-LOC-Full-Quota} (+Quota) & Dep.-Cal & 70.3 & 15.1 & 77.4 & 17.20 & 0.00 / 0.00 & 0.97 / +14.6[+6.4,+22.8] \\
+Adv.\ ($B_{\text{anc}}=26$) & RA-LOC-Gated-Adv (FP+Shield) & Dep.-Cal & 56.0 & 34.6 & 64.3 & 14.31 & 0.00 / 0.00 & 0.81 / +50.9[+44.3,+57.4] \\
+Adv.\ ($B_{\text{anc}}=26$) & \textbf{RA-LOC-Quota} (FP+Quota) & Dep.-Cal & 77.5 & 4.1 & 73.0 & 19.20 & 0.00 / 0.00 & 0.97 / +7.1[-0.5,+14.7] \\
+Adv.\ ($B_{\text{anc}}=26$) & RA-LOC-Full-Quota (+Quota) & Matched & 8.4 & 90.4 & 89.2 & 12.99 & 0.00 / 0.00 & 0.97 / +1.7[-0.9,+4.2] \\
+Adv.\ ($B_{\text{anc}}=26$) & RA-LOC-Quota (FP+Quota) & Matched & 5.0 & 94.5 & 90.5 & 9.43 & 0.00 / 0.00 & 0.97 / +0.0[-1.3,+1.3] \\
+Adv.\ ($B_{\text{anc}}=42$) & RA-LOC-Gated-Adv (FP+Shield) & Dep.-Cal & 80.6 & 8.8 & 80.8 & 11.54 & 0.00 / 0.00 & 0.93 / +8.4[+2.1,+14.6] \\
+Adv.\ ($B_{\text{anc}}=42$) & \textbf{RA-LOC-Quota} (FP+Quota) & Dep.-Cal & 85.1 & 2.0 & 81.1 & 13.14 & 0.00 / 0.00 & 0.96 / +0.4[-5.9,+6.7] \\
+Adv.\ ($B_{\text{anc}}=42$) & RA-LOC-Gated-Adv (FP+Shield) & Matched & 63.2 & 31.9 & 90.5 & 7.25 & 0.00 / 0.00 & 0.93 / +7.5[+0.8,+14.2] \\
+Adv.\ ($B_{\text{anc}}=42$) & RA-LOC-Quota (FP+Quota) & Matched & 33.4 & 62.6 & 90.1 & 10.85 & 0.00 / 0.00 & 0.96 / +0.3[-2.6,+3.2] \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\textwidth}\footnotesize
+Abst.\ reports true selective abstention $1-\widehat{\text{Acc}}$ (distinct from non-completion $1-\widehat{\text{Comp}}$); Part~(b) evaluates a dedicated 12-scenario$\times$5-split topology stream (hence \texttt{Default} $N=80,M=16$ yields $94.5\%$ vs.\ Table~\ref{tab:main}'s 20-scenario $92.5\%$). $J(E)$ measures energy-expenditure dispersion; $\Delta_{\text{E-L}}$ reports early-half minus late-half reliable completion with 12-scenario $t$-CIs. In Part~(c), all shielded variants maintain $0.00\%$ budget/deadline violations (Theorem~\ref{thm:invariants}), \emph{but adversarial shift breaks nominal exchangeability}: under \texttt{Dep.-Cal}, fair quotas recover completion and slash starvation yet suffer under-coverage ($73.0\%$--$81.1\%$) and elevated risk ($13.1\%$--$19.2\%$); \texttt{Matched} recalibration restores $\sim 89\%$--$91\%$ coverage at the steep cost of high abstention and reduced completion ($5.0\%$--$33.4\%$ for Quota; all 20 rows in \texttt{exp6d\_adversarial\_drain.csv}).
+\end{minipage}
+\end{table*}

@@ -1,0 +1,16 @@
+{
+  "version": "ver1.15",
+  "full_suite_runtime_sec": 2250.31,
+  "supplement_suite_runtime_sec": 4072.58,
+  "v110_supplement_runtime_sec": 1974.51,
+  "unit_test_sec": 37.976,
+  "audit_20x20_replay_sec": 27.27,
+  "n_workers": 8,
+  "cpu_count_logical": 22,
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.2.5",
+  "scipy": "1.17.1",
+  "pandas": "3.0.2",
+  "matplotlib": "3.10.9"
+}

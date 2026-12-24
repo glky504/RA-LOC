@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\caption{Multi-Generation \texttt{CEM} Hyperparameter and Evaluation-Scaled Compute Sensitivity ($20\text{ Scenarios}\times 5\text{ Splits}$, Aligned With Table~\ref{tab:m2_generality})}
+\label{tab:cem_sweep}
+{\footnotesize\setlength{\tabcolsep}{1.2pt}%
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+CEM Config ($G, N_p, \rho$, Cost) & Policy & Comp.\ (\%) & Split & Region & Pooled & $E$/Succ. & Edge $E$ & Lat. & Timeout & Ent./Deadl. \\
+ & & [Scen.\ 95\% CI] & SD & Cov.\ (\%) & Risk (\%) & (mJ) & (mJ) & (ms) & (\%) & Viol.\ (\%) \\
+\midrule
+$G=3, N_p=20, \rho=0.25$ ($60$\,ev., Def.) & CEM-Unverified & 79.0 $[76.2,81.8]$ & --- & --- & 8.11 & 22.86 & 2760 & 181.4 & 0.0 & 9.27 / 0.06 \\
+\cmidrule{1-11}
+$G=3, N_p=20, \rho=0.25$ ($60$\,ev., Def.) & RA-LOC-Full-CEM & 62.0 $[59.1,65.0]$ & 20.7 & 94.3 & 4.12 & 30.13 & 3356 & 210.2 & 1.1 & 0.00 / 0.00 \\
+$G=3, N_p=20, \rho=0.25$ ($60$\,ev., Def.) & \textbf{RA-LOC-Gated-CEM} & 85.4 $[82.4,88.3]$ & 2.1 & 92.5 & 4.94 & 16.90 & 1855 & 134.9 & 0.2 & 0.00 / 0.00 \\
+\cmidrule{1-11}
+$G=5, N_p=20, \rho=0.25$ ($100$\,ev.) & RA-LOC-Gated-CEM & 82.6 $[80.2,85.1]$ & 10.2 & 91.8 & 4.81 & 17.52 & 1859 & 133.9 & 0.0 & 0.00 / 0.00 \\
+$G=10, N_p=20, \rho=0.25$ ($200$\,ev.) & RA-LOC-Gated-CEM & 85.0 $[82.3,87.7]$ & 8.0 & 91.4 & 4.95 & 17.02 & 1843 & 135.4 & 0.3 & 0.00 / 0.00 \\
+$G=3, N_p=50, \rho=0.25$ ($150$\,ev.) & RA-LOC-Gated-CEM & 88.6 $[86.0,91.2]$ & 4.4 & 91.2 & 5.54 & 16.19 & 1778 & 130.4 & 0.4 & 0.00 / 0.00 \\
+$G=5, N_p=50, \rho=0.25$ ($250$\,ev.) & RA-LOC-Gated-CEM & 85.0 $[82.1,87.8]$ & 6.7 & 92.3 & 3.81 & 17.19 & 1868 & 135.7 & 0.1 & 0.00 / 0.00 \\
+$G=3, N_p=20, \rho=0.10$ (Tight) & RA-LOC-Gated-CEM & 86.4 $[83.6,89.3]$ & 6.0 & 91.2 & 5.46 & 16.70 & 1836 & 135.0 & 0.2 & 0.00 / 0.00 \\
+$G=3, N_p=20, \rho=0.50$ (Wide) & RA-LOC-Gated-CEM & 84.9 $[82.1,87.7]$ & 5.3 & 91.0 & 5.53 & 16.86 & 1848 & 134.3 & 0.1 & 0.00 / 0.00 \\
+\cmidrule{1-11}
+$G=5, N_p=50$ ($4.17\times$ Scaled) & CEM-Unverified & 45.8 $[42.3,49.2]$ & --- & --- & 5.14 & 40.71 & 11113 & 483.7 & 0.0 & 11.72 / 42.69 \\
+$G=5, N_p=50$ ($4.17\times$ Scaled) & \textbf{RA-LOC-Gated-CEM} & 90.1 $[87.2,93.0]$ & 2.4 & 90.3 & 6.22 & 14.38 & 5555 & 252.7 & 48.6 & 0.00 / 0.00 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\textwidth}\footnotesize
+All 8 configurations share the exact 20 test scenarios and 5 calibration scenario streams of Table~\ref{tab:m2_generality}: point estimates for the three Default rows ($79.0\%, 62.0\%, 85.4\%$) match Table~\ref{tab:m2_generality}(a) identically, while intervals differ by design because Table~\ref{tab:cem_sweep} reports fixed-calibrator scenario-level 95\% $t$-CIs ($[59.1,65.0]$ for \texttt{Full-CEM}, with cross-calibrator dispersion shown separately in \texttt{Split SD} $=20.7$\,pp) whereas Table~\ref{tab:m2_generality}(a) reports two-source crossed bootstrap intervals ($[45.8,78.3]$; all 24 configuration$\times$policy rows archived in \texttt{exp1h\_cem\_sensitivity.csv}). Minimizing a nominal FIM+penalty surrogate without true NLOS bias observability can over-concentrate elite updates onto biased links and shift upper-tail $\hat{q}_{0.90}$, producing non-monotone completion across $(G,N_{\text{pop}},\rho_{\text{elite}})$ while remaining below co-located \texttt{Context-Heuristic-RA} ($96.1\%$).
+\end{minipage}
+\end{table*}

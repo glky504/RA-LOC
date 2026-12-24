@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\caption{Recalibrated Physical Threshold Sensitivity (\texttt{RA-LOC-Gated}: Held-Out Val-10 vs.\ Bench-20)}
+\label{tab:thresh_sens}
+{\footnotesize\setlength{\tabcolsep}{3.0pt}%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Threshold Setting & Val-10 & Bench-20 & DTM-CP & Pooled & Calls \\
+ & Comp. & Comp. & Cov.\ (\%) & Risk (\%) & /node \\
+\midrule
+$\tau_{r,\text{stop}}=0.45$\,m & 93.7 & 92.4 & 87.9 & 6.41 & 0.93 \\
+$\tau_{r,\text{stop}}=0.65$\,m (Plateau) & 94.1 & 92.5 & 87.1 & 6.42 & 0.77 \\
+\textbf{$\tau_{r,\text{stop}}=0.85$\,m (Def.)} & 94.1 & 92.5 & 87.1 & 6.42 & 0.77 \\
+$\tau_{r,\text{stop}}=1.35$\,m (Plateau) & 94.1 & 92.5 & 87.1 & 6.42 & 0.77 \\
+$\tau_{s,\text{stop}}=0.75$\,m & 89.1 & 88.2 & 89.0 & 5.52 & 1.06 \\
+$\tau_{s,\text{stop}}=1.10$\,m & 93.6 & 91.9 & 85.6 & 7.69 & 0.58 \\
+$\tau_{s,\text{stop}}=1.30$\,m & 93.0 & 91.8 & 88.9 & 6.95 & 0.54 \\
+$\tau_{r,\text{max}}=1.05$\,m & 93.9 & 92.2 & 87.1 & 6.11 & 0.77 \\
+$\tau_{r,\text{max}}=1.25$\,m & 94.1 & 92.5 & 87.1 & 6.35 & 0.77 \\
+$\tau_{r,\text{max}}=\infty$ (No Screen) & 94.1 & 92.5 & 87.1 & 6.42 & 0.77 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\columnwidth}\footnotesize
+Val-10 uses 10 disjoint scenarios (\texttt{sc\_seed=40000..40009}; default Val-10 calls: 0.72/node). Because $\tau_{s,\text{stop}}=0.90$\,m already bounds post-Round-0 scale, $\tau_{r,\text{stop}}\in\{0.65,0.85,1.35\}$\,m forms an identical plateau; the manifest selects the unique interior midpoint $0.85$\,m.
+\end{minipage}
+\end{table}

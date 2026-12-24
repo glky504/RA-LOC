@@ -1,0 +1,56 @@
+perturbation,cal_split,cal_seed,q_hat_090
+Nominal Baseline (R_req=2.6m),0,712026,2.1008248186128204
+Nominal Baseline (R_req=2.6m),1,712126,1.958076551607613
+Nominal Baseline (R_req=2.6m),2,712226,1.8974615357657467
+Nominal Baseline (R_req=2.6m),3,712326,1.483506217240087
+Nominal Baseline (R_req=2.6m),4,712426,1.4402512267913505
+Link Energy -25% (e_scale=0.75),0,713026,2.0639516790331482
+Link Energy -25% (e_scale=0.75),1,713126,1.2859936728968033
+Link Energy -25% (e_scale=0.75),2,713226,3.234948538449207
+Link Energy -25% (e_scale=0.75),3,713326,1.791025527290207
+Link Energy -25% (e_scale=0.75),4,713426,1.5986468853982698
+Link Energy +25% (e_scale=1.25),0,714026,2.016025832327529
+Link Energy +25% (e_scale=1.25),1,714126,1.3321557534564297
+Link Energy +25% (e_scale=1.25),2,714226,1.3562332653819582
+Link Energy +25% (e_scale=1.25),3,714326,2.7245716192272504
+Link Energy +25% (e_scale=1.25),4,714426,2.3895801032429462
+Stochastic ARQ p=0.20 (Unreserved Nominal Shield),0,715026,1.4409350605201674
+Stochastic ARQ p=0.20 (Unreserved Nominal Shield),1,715126,1.5465444058974633
+Stochastic ARQ p=0.20 (Unreserved Nominal Shield),2,715226,1.2835016575699956
+Stochastic ARQ p=0.20 (Unreserved Nominal Shield),3,715326,1.1720868712244594
+Stochastic ARQ p=0.20 (Unreserved Nominal Shield),4,715426,1.2332029064362846
+Stochastic ARQ p=0.20 (Worst-Case 2x MAC-Bounded Shield),0,716026,2.3460186192988175
+Stochastic ARQ p=0.20 (Worst-Case 2x MAC-Bounded Shield),1,716126,4.935769937880863
+Stochastic ARQ p=0.20 (Worst-Case 2x MAC-Bounded Shield),2,716226,5.165249595498793
+Stochastic ARQ p=0.20 (Worst-Case 2x MAC-Bounded Shield),3,716326,1.4247885263630655
+Stochastic ARQ p=0.20 (Worst-Case 2x MAC-Bounded Shield),4,716426,4.329233567016031
+Heavy-Tailed LogNormal USP Latency (sigma=0.60),0,717026,1.6175505752818866
+Heavy-Tailed LogNormal USP Latency (sigma=0.60),1,717126,1.5573007352775317
+Heavy-Tailed LogNormal USP Latency (sigma=0.60),2,717226,3.8052578298567936
+Heavy-Tailed LogNormal USP Latency (sigma=0.60),3,717326,2.678995593763057
+Heavy-Tailed LogNormal USP Latency (sigma=0.60),4,717426,1.2867987363571252
+Tighter Accuracy Tolerance (R_req=2.0m),0,718026,1.2903588333261882
+Tighter Accuracy Tolerance (R_req=2.0m),1,718126,2.2414407078188865
+Tighter Accuracy Tolerance (R_req=2.0m),2,718226,1.7768206445201438
+Tighter Accuracy Tolerance (R_req=2.0m),3,718326,1.6171839284301128
+Tighter Accuracy Tolerance (R_req=2.0m),4,718426,1.5450567650146547
+Relaxed Accuracy Tolerance (R_req=3.2m),0,719026,1.4576628950168842
+Relaxed Accuracy Tolerance (R_req=3.2m),1,719126,1.2856933307563594
+Relaxed Accuracy Tolerance (R_req=3.2m),2,719226,1.7952368798809837
+Relaxed Accuracy Tolerance (R_req=3.2m),3,719326,1.2763649421951042
+Relaxed Accuracy Tolerance (R_req=3.2m),4,719426,1.6021312123697504
+Scale/FIM/Coop Constants -20% Perturb,0,720026,1.920126629314317
+Scale/FIM/Coop Constants -20% Perturb,1,720126,1.8777495652748641
+Scale/FIM/Coop Constants -20% Perturb,2,720226,1.9250071679337055
+Scale/FIM/Coop Constants -20% Perturb,3,720326,1.8072590788287146
+Scale/FIM/Coop Constants -20% Perturb,4,720426,1.276853369610242
+Scale/FIM/Coop Constants +20% Perturb,0,721026,1.734043387451276
+Scale/FIM/Coop Constants +20% Perturb,1,721126,1.852462228907697
+Scale/FIM/Coop Constants +20% Perturb,2,721226,1.2613336373445765
+Scale/FIM/Coop Constants +20% Perturb,3,721326,1.257141360408758
+Scale/FIM/Coop Constants +20% Perturb,4,721426,1.8749826985092308
+Control & Solver CPU Timing +25% Perturb,0,722026,1.649078368706701
+Control & Solver CPU Timing +25% Perturb,1,722126,1.3487134119928073
+Control & Solver CPU Timing +25% Perturb,2,722226,1.683562553194991
+Control & Solver CPU Timing +25% Perturb,3,722326,1.7011655708035063
+Control & Solver CPU Timing +25% Perturb,4,722426,1.4123023421709808

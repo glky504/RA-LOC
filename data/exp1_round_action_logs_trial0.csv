@@ -1,0 +1,609 @@
+method,target_idx,round_idx,source,raw_json,parse_status,shield_reason,used_fallback,approved_anchors,modality,solver,use_coop,elapsed_ms_after,residual_score_m,uncertainty_scale_m
+CIR-Heuristic-RA,0,0,CIR_RULE,,NA,OK,False,"[14, 1, 0, 15]",ToA,Huber-IRLS,False,28.2,0.3534,0.775
+CIR-Heuristic-RA,1,0,CIR_RULE,,NA,OK,False,"[0, 6, 1, 11]",ToA,Huber-IRLS,False,28.2,0.1115,0.6493
+CIR-Heuristic-RA,2,0,CIR_RULE,,NA,OK,False,"[14, 1, 8, 15]",ToA,Huber-IRLS,False,28.2,2.7649,3.8074
+CIR-Heuristic-RA,2,1,CIR_RULE,,NA,OK,False,"[12, 13]",ToA,RANSAC-NLOS,False,46.25,0.564,0.902
+CIR-Heuristic-RA,2,2,CIR_RULE,,NA,OK,False,"[5, 11]",ToA,RANSAC-NLOS,False,64.3,0.6577,0.9838
+CIR-Heuristic-RA,3,0,CIR_RULE,,NA,OK,False,"[1, 11, 8, 3]",ToA,Huber-IRLS,False,28.2,9.7684,13.2989
+CIR-Heuristic-RA,3,1,CIR_RULE,,NA,OK,False,"[4, 6]",ToA,RANSAC-NLOS,False,46.25,0.2038,0.563
+CIR-Heuristic-RA,4,0,CIR_RULE,,NA,OK,False,"[10, 9, 13, 3]",ToA,Huber-IRLS,False,28.2,2.0928,2.8965
+CIR-Heuristic-RA,4,1,CIR_RULE,,NA,OK,False,"[14, 7]",ToA,RANSAC-NLOS,False,46.25,0.972,1.3963
+CIR-Heuristic-RA,4,2,CIR_RULE,,NA,OK,False,"[12, 1]",ToA,RANSAC-NLOS,False,64.3,1.243,1.7388
+CIR-Heuristic-RA,5,0,CIR_RULE,,NA,OK,False,"[14, 6, 11, 7]",ToA,Huber-IRLS,False,28.2,0.3534,0.7654
+CIR-Heuristic-RA,6,0,CIR_RULE,,NA,OK,False,"[12, 14, 13, 6]",ToA,Huber-IRLS,False,28.2,0.553,0.9427
+CIR-Heuristic-RA,6,1,CIR_RULE,,NA,OK,False,"[11, 9]",ToA,RANSAC-NLOS,False,46.25,0.6152,0.9564
+CIR-Heuristic-RA,6,2,CIR_RULE,,NA,OK,False,"[10, 15]",ToA,RANSAC-NLOS,False,64.3,0.9155,1.3105
+CIR-Heuristic-RA,7,0,CIR_RULE,,NA,OK,False,"[0, 2, 7, 8]",ToA,Huber-IRLS,False,28.2,0.1889,0.6501
+CIR-Heuristic-RA,8,0,CIR_RULE,,NA,OK,False,"[4, 1, 6, 2]",ToA,Huber-IRLS,False,28.2,0.3252,0.6834
+CIR-Heuristic-RA,9,0,CIR_RULE,,NA,OK,False,"[1, 13, 15, 4]",ToA,Huber-IRLS,False,28.2,8.6311,11.7543
+CIR-Heuristic-RA,9,1,CIR_RULE,,NA,OK,False,"[5, 9]",ToA,RANSAC-NLOS,False,46.25,7.631,10.3897
+CIR-Heuristic-RA,9,2,CIR_RULE,,NA,OK,False,"[2, 0]",ToA,RANSAC-NLOS,False,64.3,0.3531,0.6566
+CIR-Heuristic-RA,10,0,CIR_RULE,,NA,OK,False,"[0, 12, 4, 11]",ToA,Huber-IRLS,False,28.2,0.9434,1.4073
+CIR-Heuristic-RA,10,1,CIR_RULE,,NA,OK,False,"[7, 1]",ToA,RANSAC-NLOS,False,46.25,0.2121,0.5496
+CIR-Heuristic-RA,11,0,CIR_RULE,,NA,OK,False,"[4, 10, 3, 0]",ToA,Huber-IRLS,False,28.2,4.4706,6.1073
+CIR-Heuristic-RA,11,1,CIR_RULE,,NA,OK,False,"[1, 6]",ToA,RANSAC-NLOS,False,46.25,0.4445,0.7571
+CIR-Heuristic-RA,12,0,CIR_RULE,,NA,OK,False,"[2, 7, 6, 0]",ToA,Huber-IRLS,False,28.2,3.8404,5.2536
+CIR-Heuristic-RA,12,1,CIR_RULE,,NA,OK,False,"[3, 14]",ToA,RANSAC-NLOS,False,46.25,0.2854,0.5941
+CIR-Heuristic-RA,13,0,CIR_RULE,,NA,OK,False,"[6, 0, 4, 15]",ToA,Huber-IRLS,False,28.2,0.3227,0.7084
+CIR-Heuristic-RA,14,0,CIR_RULE,,NA,OK,False,"[2, 3, 0, 15]",ToA,Huber-IRLS,False,28.2,0.5464,0.9182
+CIR-Heuristic-RA,14,1,CIR_RULE,,NA,OK,False,"[11, 4]",ToA,RANSAC-NLOS,False,46.25,0.5272,0.8521
+CIR-Heuristic-RA,15,0,CIR_RULE,,NA,OK,False,"[14, 0, 2, 3]",ToA,Huber-IRLS,False,28.2,0.1467,0.6193
+CIR-Heuristic-RA,16,0,CIR_RULE,,NA,OK,False,"[1, 11, 6, 7]",ToA,Huber-IRLS,False,28.2,0.2227,0.8357
+CIR-Heuristic-RA,17,0,CIR_RULE,,NA,OK,False,"[8, 10, 2, 12]",ToA,Huber-IRLS,False,28.2,5.9341,8.0903
+CIR-Heuristic-RA,17,1,CIR_RULE,,NA,OK,False,"[1, 9]",ToA,RANSAC-NLOS,False,46.25,0.5601,0.8889
+CIR-Heuristic-RA,18,0,CIR_RULE,,NA,OK,False,"[15, 13, 10, 14]",ToA,Huber-IRLS,False,28.2,1.4811,2.0825
+CIR-Heuristic-RA,18,1,CIR_RULE,,NA,OK,False,"[6, 11]",ToA,RANSAC-NLOS,False,46.25,0.4617,0.7689
+CIR-Heuristic-RA,19,0,CIR_RULE,,NA,OK,False,"[4, 0, 11, 3]",ToA,Huber-IRLS,False,28.2,0.4962,0.955
+CIR-Heuristic-RA,19,1,CIR_RULE,,NA,OK,False,"[5, 1]",ToA,RANSAC-NLOS,False,46.25,0.5324,0.8632
+CIR-Heuristic-RA,20,0,CIR_RULE,,NA,OK,False,"[7, 2, 4, 10]",ToA,Huber-IRLS,False,28.2,1.604,2.2447
+CIR-Heuristic-RA,20,1,CIR_RULE,,NA,OK,False,"[6, 9]",ToA,RANSAC-NLOS,False,46.25,0.3835,0.696
+CIR-Heuristic-RA,21,0,CIR_RULE,,NA,OK,False,"[12, 15, 3, 13]",ToA,Huber-IRLS,False,28.2,4.4531,6.0982
+CIR-Heuristic-RA,21,1,CIR_RULE,,NA,OK,False,"[14, 5]",ToA,RANSAC-NLOS,False,46.25,0.8752,1.2743
+CIR-Heuristic-RA,21,2,CIR_RULE,,NA,OK,False,"[9, 8]",ToA,RANSAC-NLOS,False,64.3,0.8157,1.18
+CIR-Heuristic-RA,22,0,CIR_RULE,,NA,OK,False,"[0, 3, 6, 8]",ToA,Huber-IRLS,False,28.2,0.1194,0.5906
+CIR-Heuristic-RA,23,0,CIR_RULE,,NA,OK,False,"[11, 3, 1, 12]",ToA,Huber-IRLS,False,28.2,6.3035,8.5915
+CIR-Heuristic-RA,23,1,CIR_RULE,,NA,OK,False,"[15, 7]",ToA,RANSAC-NLOS,False,46.25,0.45,0.7645
+CIR-Heuristic-RA,24,0,CIR_RULE,,NA,OK,False,"[12, 3, 5, 8]",ToA,Huber-IRLS,False,28.2,2.4072,3.3203
+CIR-Heuristic-RA,24,1,CIR_RULE,,NA,OK,False,"[0, 6]",ToA,RANSAC-NLOS,False,46.25,0.5342,0.8645
+CIR-Heuristic-RA,25,0,CIR_RULE,,NA,OK,False,"[13, 8, 0, 12]",ToA,Huber-IRLS,False,28.2,1.9711,2.7349
+CIR-Heuristic-RA,25,1,CIR_RULE,,NA,OK,False,"[9, 4]",ToA,RANSAC-NLOS,False,46.25,0.8564,1.2521
+CIR-Heuristic-RA,25,2,CIR_RULE,,NA,OK,False,"[14, 1]",ToA,RANSAC-NLOS,False,64.3,0.349,0.6242
+CIR-Heuristic-RA,26,0,CIR_RULE,,NA,OK,False,"[8, 14, 12, 4]",ToA,Huber-IRLS,False,28.2,0.483,0.8954
+CIR-Heuristic-RA,27,0,CIR_RULE,,NA,OK,False,"[0, 3, 11, 6]",ToA,Huber-IRLS,False,28.2,0.2611,0.6969
+CIR-Heuristic-RA,28,0,CIR_RULE,,NA,OK,False,"[8, 3, 9, 15]",ToA,Huber-IRLS,False,28.2,3.3875,4.6407
+CIR-Heuristic-RA,28,1,CIR_RULE,,NA,OK,False,"[12, 0]",ToA,RANSAC-NLOS,False,46.25,0.5067,0.8303
+CIR-Heuristic-RA,29,0,CIR_RULE,,NA,OK,False,"[6, 11, 14, 4]",ToA,Huber-IRLS,False,28.2,0.1991,0.6049
+CIR-Heuristic-RA,30,0,CIR_RULE,,NA,OK,False,"[12, 8, 14, 7]",ToA,Huber-IRLS,False,28.2,6.3977,8.7199
+CIR-Heuristic-RA,30,1,CIR_RULE,,NA,OK,False,"[13, 2]",ToA,RANSAC-NLOS,False,46.25,0.2247,0.5509
+CIR-Heuristic-RA,31,0,CIR_RULE,,NA,OK,False,"[7, 0, 11, 6]",ToA,Huber-IRLS,False,28.2,0.394,0.7667
+CIR-Heuristic-RA,32,0,CIR_RULE,,NA,OK,False,"[13, 8, 1, 15]",ToA,Huber-IRLS,False,28.2,0.331,0.7432
+CIR-Heuristic-RA,33,0,CIR_RULE,,NA,OK,False,"[2, 11, 13, 10]",ToA,Huber-IRLS,False,28.2,3.6338,4.9767
+CIR-Heuristic-RA,33,1,CIR_RULE,,NA,OK,False,"[1, 7]",ToA,RANSAC-NLOS,False,46.25,0.687,1.0426
+CIR-Heuristic-RA,33,2,CIR_RULE,,NA,OK,False,"[6, 8]",ToA,RANSAC-NLOS,False,64.3,0.6717,1.0017
+CIR-Heuristic-RA,34,0,CIR_RULE,,NA,OK,False,"[4, 13, 2, 0]",ToA,Huber-IRLS,False,28.2,0.1988,0.598
+CIR-Heuristic-RA,35,0,CIR_RULE,,NA,OK,False,"[4, 7, 0, 3]",ToA,Huber-IRLS,False,28.2,0.3341,0.8312
+CIR-Heuristic-RA,36,0,CIR_RULE,,NA,OK,False,"[1, 11, 15, 2]",ToA,Huber-IRLS,False,28.2,0.3805,0.8001
+CIR-Heuristic-RA,37,0,CIR_RULE,,NA,OK,False,"[11, 1, 2, 14]",ToA,Huber-IRLS,False,28.2,3.3315,4.5801
+CIR-Heuristic-RA,37,1,CIR_RULE,,NA,OK,False,"[15, 4]",ToA,RANSAC-NLOS,False,46.25,0.3738,0.7234
+CIR-Heuristic-RA,38,0,CIR_RULE,,NA,OK,False,"[2, 11, 0, 3]",ToA,Huber-IRLS,False,28.2,0.2114,0.7311
+CIR-Heuristic-RA,39,0,CIR_RULE,,NA,OK,False,"[6, 0, 15, 4]",ToA,Huber-IRLS,False,28.2,0.6339,1.0222
+CIR-Heuristic-RA,39,1,CIR_RULE,,NA,OK,False,"[2, 5]",ToA,RANSAC-NLOS,False,46.25,0.6448,0.9876
+CIR-Heuristic-RA,39,2,CIR_RULE,,NA,OK,False,"[1, 14]",ToA,RANSAC-NLOS,False,64.3,0.6487,0.9718
+CIR-Heuristic-RA,40,0,CIR_RULE,,NA,OK,False,"[1, 11, 12, 3]",ToA,Huber-IRLS,False,28.2,5.6023,7.6401
+CIR-Heuristic-RA,40,1,CIR_RULE,,NA,OK,False,"[2, 0]",ToA,RANSAC-NLOS,False,46.25,0.3745,0.6838
+CIR-Heuristic-RA,41,0,CIR_RULE,,NA,OK,False,"[1, 3, 0, 15]",ToA,Huber-IRLS,False,28.2,0.4661,0.8746
+CIR-Heuristic-RA,42,0,CIR_RULE,,NA,OK,False,"[14, 13, 10, 11]",ToA,Huber-IRLS,False,28.2,2.8793,3.9537
+CIR-Heuristic-RA,42,1,CIR_RULE,,NA,OK,False,"[15, 6]",ToA,RANSAC-NLOS,False,46.25,0.3678,0.6706
+CIR-Heuristic-RA,43,0,CIR_RULE,,NA,OK,False,"[0, 6, 9, 7]",ToA,Huber-IRLS,False,28.2,6.7389,9.1827
+CIR-Heuristic-RA,43,1,CIR_RULE,,NA,OK,False,"[2, 1]",ToA,RANSAC-NLOS,False,46.25,0.4414,0.754
+CIR-Heuristic-RA,44,0,CIR_RULE,,NA,OK,False,"[6, 15, 2, 7]",ToA,Huber-IRLS,False,28.2,0.3294,0.7656
+CIR-Heuristic-RA,45,0,CIR_RULE,,NA,OK,False,"[14, 5, 0, 11]",ToA,Huber-IRLS,False,28.2,1.8475,2.5758
+CIR-Heuristic-RA,45,1,CIR_RULE,,NA,OK,False,"[6, 15]",ToA,RANSAC-NLOS,False,46.25,0.1994,0.5621
+CIR-Heuristic-RA,46,0,CIR_RULE,,NA,OK,False,"[0, 4, 2, 12]",ToA,Huber-IRLS,False,28.2,1.2502,1.7882
+CIR-Heuristic-RA,46,1,CIR_RULE,,NA,OK,False,"[5, 1]",ToA,RANSAC-NLOS,False,46.25,0.2511,0.5662
+CIR-Heuristic-RA,47,0,CIR_RULE,,NA,OK,False,"[6, 5, 1, 4]",ToA,Huber-IRLS,False,28.2,1.9682,2.7349
+CIR-Heuristic-RA,47,1,CIR_RULE,,NA,OK,False,"[2, 11]",ToA,RANSAC-NLOS,False,46.25,0.4696,0.7902
+CIR-Heuristic-RA,48,0,CIR_RULE,,NA,OK,False,"[6, 2, 4, 1]",ToA,Huber-IRLS,False,28.2,0.5337,0.9034
+CIR-Heuristic-RA,48,1,CIR_RULE,,NA,OK,False,"[11, 5]",ToA,RANSAC-NLOS,False,46.25,0.5997,0.9321
+CIR-Heuristic-RA,48,2,CIR_RULE,,NA,OK,False,"[10, 7]",ToA,RANSAC-NLOS,False,64.3,0.8084,1.1723
+CIR-Heuristic-RA,49,0,CIR_RULE,,NA,OK,False,"[13, 8, 9, 6]",ToA,Huber-IRLS,False,28.2,4.3055,5.8983
+CIR-Heuristic-RA,49,1,CIR_RULE,,NA,OK,False,"[14, 4]",ToA,RANSAC-NLOS,False,46.25,1.183,1.6782
+CIR-Heuristic-RA,49,2,CIR_RULE,,NA,OK,False,"[15, 1]",ToA,RANSAC-NLOS,False,64.3,1.0995,1.5532
+CIR-Heuristic-RA,50,0,CIR_RULE,,NA,OK,False,"[0, 4, 2, 7]",ToA,Huber-IRLS,False,28.2,0.2505,0.6441
+CIR-Heuristic-RA,51,0,CIR_RULE,,NA,OK,False,"[6, 1, 4, 2]",ToA,Huber-IRLS,False,28.2,0.3306,0.6947
+CIR-Heuristic-RA,52,0,CIR_RULE,,NA,OK,False,"[4, 15, 3, 2]",ToA,Huber-IRLS,False,28.2,0.2793,0.7199
+CIR-Heuristic-RA,53,0,CIR_RULE,,NA,OK,False,"[13, 12, 8, 9]",ToA,Huber-IRLS,False,28.2,6.9543,9.4738
+CIR-Heuristic-RA,53,1,CIR_RULE,,NA,OK,False,"[15, 1]",ToA,RANSAC-NLOS,False,46.25,0.2518,0.5666
+CIR-Heuristic-RA,54,0,CIR_RULE,,NA,OK,False,"[3, 4, 14, 2]",ToA,Huber-IRLS,False,28.2,1.7135,2.4077
+CIR-Heuristic-RA,54,1,CIR_RULE,,NA,OK,False,"[15, 1]",ToA,RANSAC-NLOS,False,46.25,0.8685,1.2679
+CIR-Heuristic-RA,54,2,CIR_RULE,,NA,OK,False,"[6, 7]",ToA,RANSAC-NLOS,False,64.3,1.0659,1.5062
+CIR-Heuristic-RA,55,0,CIR_RULE,,NA,OK,False,"[1, 11, 12, 0]",ToA,Huber-IRLS,False,28.2,1.7716,2.4911
+CIR-Heuristic-RA,55,1,CIR_RULE,,NA,OK,False,"[2, 7]",ToA,RANSAC-NLOS,False,46.25,0.5162,0.8418
+CIR-Heuristic-RA,56,0,CIR_RULE,,NA,OK,False,"[15, 3, 2, 0]",ToA,Huber-IRLS,False,28.2,0.4047,0.9001
+CIR-Heuristic-RA,56,1,CIR_RULE,,NA,OK,False,"[1, 6]",ToA,RANSAC-NLOS,False,46.25,0.3327,0.6562
+CIR-Heuristic-RA,57,0,CIR_RULE,,NA,OK,False,"[3, 15, 12, 6]",ToA,Huber-IRLS,False,28.2,0.1417,0.6528
+CIR-Heuristic-RA,58,0,CIR_RULE,,NA,OK,False,"[6, 4, 1, 5]",ToA,Huber-IRLS,False,28.2,3.3977,4.6643
+CIR-Heuristic-RA,58,1,CIR_RULE,,NA,OK,False,"[11, 3]",ToA,RANSAC-NLOS,False,46.25,0.5085,0.8539
+CIR-Heuristic-RA,59,0,CIR_RULE,,NA,OK,False,"[11, 15, 9, 2]",ToA,Huber-IRLS,False,28.2,4.0247,5.5015
+CIR-Heuristic-RA,59,1,CIR_RULE,,NA,OK,False,"[7, 12]",ToA,RANSAC-NLOS,False,46.25,0.2301,0.5498
+CIR-Heuristic-RA,60,0,CIR_RULE,,NA,OK,False,"[14, 7, 11, 1]",ToA,Huber-IRLS,False,28.2,0.5818,0.9565
+CIR-Heuristic-RA,60,1,CIR_RULE,,NA,OK,False,"[15, 13]",ToA,RANSAC-NLOS,False,46.25,0.8206,1.2043
+CIR-Heuristic-RA,60,2,CIR_RULE,,NA,OK,False,"[6, 9]",ToA,RANSAC-NLOS,False,64.3,0.8031,1.1639
+CIR-Heuristic-RA,61,0,CIR_RULE,,NA,OK,False,"[4, 8, 5, 0]",ToA,Huber-IRLS,False,28.2,1.4287,2.0265
+CIR-Heuristic-RA,61,1,CIR_RULE,,NA,OK,False,"[1, 13]",ToA,RANSAC-NLOS,False,46.25,0.3565,0.6999
+CIR-Heuristic-RA,62,0,CIR_RULE,,NA,OK,False,"[0, 2, 7, 3]",ToA,Huber-IRLS,False,28.2,0.2312,0.6637
+CIR-Heuristic-RA,63,0,CIR_RULE,,NA,OK,False,"[11, 4, 7, 15]",ToA,Huber-IRLS,False,28.2,0.282,0.6718
+CIR-Heuristic-RA,64,0,CIR_RULE,,NA,OK,False,"[1, 15, 9, 2]",ToA,Huber-IRLS,False,28.2,9.0192,12.2802
+CIR-Heuristic-RA,64,1,CIR_RULE,,NA,OK,False,"[6, 0]",ToA,RANSAC-NLOS,False,46.25,0.547,0.8742
+CIR-Heuristic-RA,65,0,CIR_RULE,,NA,OK,False,"[2, 10, 9, 15]",ToA,Huber-IRLS,False,28.2,6.6063,9.0011
+CIR-Heuristic-RA,65,1,CIR_RULE,,NA,OK,False,"[6, 7]",ToA,RANSAC-NLOS,False,46.25,0.2275,0.5477
+CIR-Heuristic-RA,66,0,CIR_RULE,,NA,OK,False,"[8, 6, 10, 4]",ToA,Huber-IRLS,False,28.2,3.6171,4.9507
+CIR-Heuristic-RA,66,1,CIR_RULE,,NA,OK,False,"[0, 1]",ToA,RANSAC-NLOS,False,46.25,0.3446,0.648
+CIR-Heuristic-RA,67,0,CIR_RULE,,NA,OK,False,"[3, 6, 7, 1]",ToA,Huber-IRLS,False,28.2,0.4188,0.7777
+CIR-Heuristic-RA,68,0,CIR_RULE,,NA,OK,False,"[15, 2, 12, 4]",ToA,Huber-IRLS,False,28.2,2.2896,3.1718
+CIR-Heuristic-RA,68,1,CIR_RULE,,NA,OK,False,"[8, 7]",ToA,RANSAC-NLOS,False,46.25,0.3809,0.6969
+CIR-Heuristic-RA,69,0,CIR_RULE,,NA,OK,False,"[1, 12, 0, 8]",ToA,Huber-IRLS,False,28.2,0.1254,0.5711
+CIR-Heuristic-RA,70,0,CIR_RULE,,NA,OK,False,"[0, 8, 1, 4]",ToA,Huber-IRLS,False,28.2,1.7268,2.4089
+CIR-Heuristic-RA,70,1,CIR_RULE,,NA,OK,False,"[14, 2]",ToA,RANSAC-NLOS,False,46.25,0.3579,0.6693
+CIR-Heuristic-RA,71,0,CIR_RULE,,NA,OK,False,"[1, 2, 8, 0]",ToA,Huber-IRLS,False,28.2,1.7689,2.4719
+CIR-Heuristic-RA,71,1,CIR_RULE,,NA,OK,False,"[3, 15]",ToA,RANSAC-NLOS,False,46.25,0.4137,0.7703
+CIR-Heuristic-RA,72,0,CIR_RULE,,NA,OK,False,"[0, 11, 2, 4]",ToA,Huber-IRLS,False,28.2,0.2795,0.6893
+CIR-Heuristic-RA,73,0,CIR_RULE,,NA,OK,False,"[2, 6, 1, 0]",ToA,Huber-IRLS,False,28.2,0.4308,0.7919
+CIR-Heuristic-RA,74,0,CIR_RULE,,NA,OK,False,"[11, 6, 7, 1]",ToA,Huber-IRLS,False,28.2,0.2771,0.6591
+CIR-Heuristic-RA,75,0,CIR_RULE,,NA,OK,False,"[6, 4, 0, 11]",ToA,Huber-IRLS,False,28.2,0.1165,0.5888
+CIR-Heuristic-RA,76,0,CIR_RULE,,NA,OK,False,"[11, 2, 8, 0]",ToA,Huber-IRLS,False,28.2,2.3318,3.2182
+CIR-Heuristic-RA,76,1,CIR_RULE,,NA,OK,False,"[5, 14]",ToA,RANSAC-NLOS,False,46.25,0.502,0.8205
+CIR-Heuristic-RA,77,0,CIR_RULE,,NA,OK,False,"[14, 11, 12, 13]",ToA,Huber-IRLS,False,28.2,0.1614,0.9976
+CIR-Heuristic-RA,77,1,CIR_RULE,,NA,OK,False,"[9, 3]",ToA,RANSAC-NLOS,False,46.25,0.3114,0.6462
+CIR-Heuristic-RA,78,0,CIR_RULE,,NA,OK,False,"[3, 15, 4, 11]",ToA,Huber-IRLS,False,28.2,0.2224,0.6256
+CIR-Heuristic-RA,79,0,CIR_RULE,,NA,OK,False,"[13, 15, 8, 14]",ToA,Huber-IRLS,False,28.2,0.3542,0.753
+Context-Heuristic-RA,0,0,CTX_RULE,,NA,OK,False,"[7, 14, 0, 11]",ToA,Huber-IRLS,False,28.2,0.2715,0.6652
+Context-Heuristic-RA,1,0,CTX_RULE,,NA,OK,False,"[0, 2, 11, 4]",ToA,Huber-IRLS,False,28.2,0.2677,0.6814
+Context-Heuristic-RA,2,0,CTX_RULE,,NA,OK,False,"[12, 8, 14, 15]",ToA,Huber-IRLS,False,28.2,0.2108,0.654
+Context-Heuristic-RA,3,0,CTX_RULE,,NA,OK,False,"[8, 1, 7, 12]",ToA,Huber-IRLS,False,28.2,0.2687,0.7092
+Context-Heuristic-RA,4,0,CTX_RULE,,NA,OK,False,"[14, 13, 15, 7]",ToA,Huber-IRLS,False,28.2,2.9725,4.0999
+Context-Heuristic-RA,4,1,CTX_RULE,,NA,OK,False,"[8, 10]",ToA-MS,RANSAC-NLOS,False,59.45,0.982,1.3935
+Context-Heuristic-RA,4,2,CTX_RULE,,NA,NODE_ENERGY_VIOLATION,True,"[9, 3]",RSSI,RANSAC-NLOS,False,69.55,1.0757,1.5158
+Context-Heuristic-RA,5,0,CTX_RULE,,NA,OK,False,"[14, 11, 2, 0]",ToA,Huber-IRLS,False,28.2,0.4014,0.7911
+Context-Heuristic-RA,6,0,CTX_RULE,,NA,OK,False,"[13, 12, 14, 8]",ToA,Huber-IRLS,False,28.2,0.3327,0.8207
+Context-Heuristic-RA,7,0,CTX_RULE,,NA,OK,False,"[4, 2, 3, 0]",ToA,Huber-IRLS,False,28.2,0.2933,0.7643
+Context-Heuristic-RA,8,0,CTX_RULE,,NA,OK,False,"[6, 1, 2, 4]",ToA,Huber-IRLS,False,28.2,0.2911,0.654
+Context-Heuristic-RA,9,0,CTX_RULE,,NA,OK,False,"[4, 6, 15, 1]",ToA,Huber-IRLS,False,28.2,10.0661,13.702
+Context-Heuristic-RA,9,1,CTX_RULE,,NA,OK,False,"[2, 0, 5]",ToA,RANSAC-NLOS,False,52.1,0.2832,0.5748
+Context-Heuristic-RA,10,0,CTX_RULE,,NA,OK,False,"[0, 2, 1, 11]",ToA,Huber-IRLS,False,28.2,0.2274,0.6304
+Context-Heuristic-RA,11,0,CTX_RULE,,NA,OK,False,"[4, 11, 3, 0]",ToA,Huber-IRLS,False,28.2,0.1038,0.652
+Context-Heuristic-RA,12,0,CTX_RULE,,NA,OK,False,"[2, 3, 14, 0]",ToA,Huber-IRLS,False,28.2,0.7902,1.2094
+Context-Heuristic-RA,12,1,CTX_RULE,,NA,OK,False,"[4, 15]",ToA-MS,RANSAC-NLOS,True,72.45,0.7609,1.1069
+Context-Heuristic-RA,12,2,CTX_RULE,,NA,OK,False,"[1, 6]",ToA,RANSAC-NLOS,False,90.5,0.7147,1.0379
+Context-Heuristic-RA,13,0,CTX_RULE,,NA,OK,False,"[6, 4, 14, 11]",ToA,Huber-IRLS,False,28.2,0.7385,1.1447
+Context-Heuristic-RA,13,1,CTX_RULE,,NA,OK,False,"[2, 0, 5]",ToA,RANSAC-NLOS,True,65.1,0.6654,0.9972
+Context-Heuristic-RA,13,2,CTX_RULE,,NA,OK,False,[15],ToA,RANSAC-NLOS,False,77.3,0.6243,0.9397
+Context-Heuristic-RA,14,0,CTX_RULE,,NA,OK,False,"[2, 3, 15, 0]",ToA,Huber-IRLS,False,28.2,0.1389,0.5717
+Context-Heuristic-RA,15,0,CTX_RULE,,NA,OK,False,"[6, 0, 3, 14]",ToA,Huber-IRLS,False,28.2,0.2071,0.6287
+Context-Heuristic-RA,16,0,CTX_RULE,,NA,OK,False,"[7, 6, 11, 1]",ToA,Huber-IRLS,False,28.2,0.2723,0.7469
+Context-Heuristic-RA,17,0,CTX_RULE,,NA,OK,False,"[8, 2, 1, 0]",ToA,Huber-IRLS,False,28.2,0.4002,0.853
+Context-Heuristic-RA,18,0,CTX_RULE,,NA,OK,False,"[14, 2, 13, 6]",ToA,Huber-IRLS,False,28.2,0.1762,0.6767
+Context-Heuristic-RA,19,0,CTX_RULE,,NA,OK,False,"[4, 0, 11, 1]",ToA,Huber-IRLS,False,28.2,0.5267,0.9352
+Context-Heuristic-RA,19,1,CTX_RULE,,NA,OK,False,"[6, 2, 14]",ToA,RANSAC-NLOS,False,52.1,0.5325,0.8451
+Context-Heuristic-RA,20,0,CTX_RULE,,NA,OK,False,"[6, 2, 7, 15]",ToA,Huber-IRLS,False,28.2,0.0601,0.5343
+Context-Heuristic-RA,21,0,CTX_RULE,,NA,OK,False,"[12, 15, 13, 1]",ToA,Huber-IRLS,False,28.2,0.396,0.7619
+Context-Heuristic-RA,22,0,CTX_RULE,,NA,OK,False,"[1, 8, 4, 3]",ToA,Huber-IRLS,False,28.2,0.4383,0.8068
+Context-Heuristic-RA,23,0,CTX_RULE,,NA,OK,False,"[1, 14, 7, 2]",ToA,Huber-IRLS,False,28.2,0.5326,0.9035
+Context-Heuristic-RA,23,1,CTX_RULE,,NA,OK,False,"[11, 4, 15]",ToA,RANSAC-NLOS,False,52.1,0.5892,0.9168
+Context-Heuristic-RA,23,2,CTX_RULE,,NA,OK,False,"[6, 3]",ToA,RANSAC-NLOS,False,70.15,0.6012,0.9097
+Context-Heuristic-RA,24,0,CTX_RULE,,NA,OK,False,"[3, 12, 8, 7]",ToA,Huber-IRLS,False,28.2,0.3777,0.7638
+Context-Heuristic-RA,25,0,CTX_RULE,,NA,OK,False,"[12, 10, 13, 8]",ToA,Huber-IRLS,False,28.2,7.9009,10.7595
+Context-Heuristic-RA,25,1,CTX_RULE,,NA,OK,False,"[1, 7]",ToA-MS,RANSAC-NLOS,True,72.45,0.5846,0.8906
+Context-Heuristic-RA,26,0,CTX_RULE,,NA,OK,False,"[8, 14, 4, 13]",ToA,Huber-IRLS,False,28.2,0.5955,1.0025
+Context-Heuristic-RA,26,1,CTX_RULE,,NA,OK,False,"[0, 15, 6]",ToA,RANSAC-NLOS,True,65.1,0.5364,0.8465
+Context-Heuristic-RA,27,0,CTX_RULE,,NA,OK,False,"[0, 3, 4, 11]",ToA,Huber-IRLS,False,28.2,0.1811,0.6295
+Context-Heuristic-RA,28,0,CTX_RULE,,NA,OK,False,"[13, 15, 1, 14]",ToA,Huber-IRLS,False,28.2,0.2249,0.673
+Context-Heuristic-RA,29,0,CTX_RULE,,NA,OK,False,"[6, 11, 3, 15]",ToA,Huber-IRLS,False,28.2,0.133,0.6598
+Context-Heuristic-RA,30,0,CTX_RULE,,NA,OK,False,"[12, 8, 13, 4]",ToA,Huber-IRLS,False,28.2,3.06,4.1988
+Context-Heuristic-RA,30,1,CTX_RULE,,NA,OK,False,"[14, 0, 2]",ToA,RANSAC-NLOS,True,65.1,0.7506,1.1074
+Context-Heuristic-RA,30,2,CTX_RULE,,NA,NODE_ENERGY_VIOLATION,True,[7],RSSI,RANSAC-NLOS,False,72.6,0.7818,1.1463
+Context-Heuristic-RA,31,0,CTX_RULE,,NA,OK,False,"[7, 4, 11, 6]",ToA,Huber-IRLS,False,28.2,0.3734,0.735
+Context-Heuristic-RA,32,0,CTX_RULE,,NA,OK,False,"[12, 13, 15, 1]",ToA,Huber-IRLS,False,28.2,0.5632,0.9849
+Context-Heuristic-RA,32,1,CTX_RULE,,NA,OK,False,"[14, 9]",ToA-MS,RANSAC-NLOS,True,72.45,0.5247,0.8188
+Context-Heuristic-RA,33,0,CTX_RULE,,NA,OK,False,"[2, 0, 4, 11]",ToA,Huber-IRLS,False,28.2,0.3131,0.7307
+Context-Heuristic-RA,34,0,CTX_RULE,,NA,OK,False,"[4, 13, 0, 3]",ToA,Huber-IRLS,False,28.2,0.2706,0.6611
+Context-Heuristic-RA,35,0,CTX_RULE,,NA,OK,False,"[4, 0, 3, 1]",ToA,Huber-IRLS,False,28.2,0.0754,0.5474
+Context-Heuristic-RA,36,0,CTX_RULE,,NA,OK,False,"[1, 15, 2, 0]",ToA,Huber-IRLS,False,28.2,0.2024,0.6287
+Context-Heuristic-RA,37,0,CTX_RULE,,NA,OK,False,"[11, 1, 6, 15]",ToA,Huber-IRLS,False,28.2,0.2274,0.7649
+Context-Heuristic-RA,38,0,CTX_RULE,,NA,OK,False,"[2, 11, 0, 1]",ToA,Huber-IRLS,False,28.2,0.3069,0.6951
+Context-Heuristic-RA,39,0,CTX_RULE,,NA,OK,False,"[4, 15, 6, 1]",ToA,Huber-IRLS,False,28.2,0.3511,0.7213
+Context-Heuristic-RA,40,0,CTX_RULE,,NA,OK,False,"[3, 15, 11, 4]",ToA,Huber-IRLS,False,28.2,0.0928,0.5784
+Context-Heuristic-RA,41,0,CTX_RULE,,NA,OK,False,"[1, 2, 3, 15]",ToA,Huber-IRLS,False,28.2,0.3748,0.7392
+Context-Heuristic-RA,42,0,CTX_RULE,,NA,OK,False,"[13, 11, 15, 7]",ToA,Huber-IRLS,False,28.2,0.1425,0.6512
+Context-Heuristic-RA,43,0,CTX_RULE,,NA,OK,False,"[0, 6, 4, 2]",ToA,Huber-IRLS,False,28.2,0.1105,0.5536
+Context-Heuristic-RA,44,0,CTX_RULE,,NA,OK,False,"[6, 15, 3, 1]",ToA,Huber-IRLS,False,28.2,0.3791,0.7726
+Context-Heuristic-RA,45,0,CTX_RULE,,NA,OK,False,"[14, 4, 0, 2]",ToA,Huber-IRLS,False,28.2,0.188,0.6329
+Context-Heuristic-RA,46,0,CTX_RULE,,NA,OK,False,"[0, 4, 7, 2]",ToA,Huber-IRLS,False,28.2,0.1526,0.6417
+Context-Heuristic-RA,47,0,CTX_RULE,,NA,OK,False,"[4, 3, 0, 2]",ToA,Huber-IRLS,False,28.2,0.0813,0.6174
+Context-Heuristic-RA,48,0,CTX_RULE,,NA,OK,False,"[2, 4, 11, 1]",ToA,Huber-IRLS,False,28.2,0.1117,0.6229
+Context-Heuristic-RA,49,0,CTX_RULE,,NA,OK,False,"[8, 13, 15, 14]",ToA,Huber-IRLS,False,28.2,0.0813,0.8787
+Context-Heuristic-RA,50,0,CTX_RULE,,NA,OK,False,"[2, 0, 4, 6]",ToA,Huber-IRLS,False,28.2,0.2378,0.636
+Context-Heuristic-RA,51,0,CTX_RULE,,NA,OK,False,"[1, 6, 2, 4]",ToA,Huber-IRLS,False,28.2,0.7532,1.153
+Context-Heuristic-RA,51,1,CTX_RULE,,NA,OK,False,"[3, 11, 7]",ToA,RANSAC-NLOS,False,52.1,0.6196,0.9543
+Context-Heuristic-RA,51,2,CTX_RULE,,NA,OK,False,"[0, 9]",ToA,RANSAC-NLOS,True,83.15,0.6306,0.9442
+Context-Heuristic-RA,52,0,CTX_RULE,,NA,OK,False,"[2, 4, 15, 3]",ToA,Huber-IRLS,False,28.2,0.5045,0.9148
+Context-Heuristic-RA,52,1,CTX_RULE,,NA,OK,False,"[1, 0]",ToA-MS,RANSAC-NLOS,False,59.45,0.5148,0.8023
+Context-Heuristic-RA,53,0,CTX_RULE,,NA,OK,False,"[8, 12, 13, 15]",ToA,Huber-IRLS,False,28.2,0.1671,0.583
+Context-Heuristic-RA,54,0,CTX_RULE,,NA,OK,False,"[2, 3, 4, 7]",ToA,Huber-IRLS,False,28.2,1.6516,2.3212
+Context-Heuristic-RA,54,1,CTX_RULE,,NA,OK,False,"[1, 14]",ToA-MS,RANSAC-NLOS,False,59.45,0.6869,1.0132
+Context-Heuristic-RA,54,2,CTX_RULE,,NA,NODE_ENERGY_VIOLATION,True,"[15, 0]",RSSI,RANSAC-NLOS,False,69.55,1.2993,1.8109
+Context-Heuristic-RA,55,0,CTX_RULE,,NA,OK,False,"[2, 11, 0, 6]",ToA,Huber-IRLS,False,28.2,0.0386,0.6261
+Context-Heuristic-RA,56,0,CTX_RULE,,NA,OK,False,"[6, 3, 1, 2]",ToA,Huber-IRLS,False,28.2,0.604,0.987
+Context-Heuristic-RA,56,1,CTX_RULE,,NA,OK,False,"[0, 4, 15]",ToA,RANSAC-NLOS,False,52.1,0.7073,1.0577
+Context-Heuristic-RA,56,2,CTX_RULE,,NA,OK,False,[11],ToA,RANSAC-NLOS,False,64.3,0.8002,1.1661
+Context-Heuristic-RA,57,0,CTX_RULE,,NA,OK,False,"[15, 6, 12, 7]",ToA,Huber-IRLS,False,28.2,0.2417,0.6907
+Context-Heuristic-RA,58,0,CTX_RULE,,NA,OK,False,"[4, 11, 1, 3]",ToA,Huber-IRLS,False,28.2,0.6847,1.0933
+Context-Heuristic-RA,58,1,CTX_RULE,,NA,OK,False,"[6, 2, 0]",ToA,RANSAC-NLOS,False,52.1,0.526,0.8415
+Context-Heuristic-RA,59,0,CTX_RULE,,NA,OK,False,"[7, 0, 11, 6]",ToA,Huber-IRLS,False,28.2,0.2109,0.6493
+Context-Heuristic-RA,60,0,CTX_RULE,,NA,OK,False,"[14, 7, 15, 6]",ToA,Huber-IRLS,False,28.2,0.1416,0.6733
+Context-Heuristic-RA,61,0,CTX_RULE,,NA,OK,False,"[8, 6, 1, 0]",ToA,Huber-IRLS,False,28.2,0.1317,0.6297
+Context-Heuristic-RA,62,0,CTX_RULE,,NA,OK,False,"[6, 0, 7, 1]",ToA,Huber-IRLS,False,28.2,0.6738,1.0648
+Context-Heuristic-RA,62,1,CTX_RULE,,NA,OK,False,"[2, 4, 14]",ToA,RANSAC-NLOS,True,65.1,0.6123,0.9342
+Context-Heuristic-RA,62,2,CTX_RULE,,NA,OK,False,[3],ToA,RANSAC-NLOS,False,77.3,0.6803,1.0103
+Context-Heuristic-RA,63,0,CTX_RULE,,NA,OK,False,"[11, 7, 4, 15]",ToA,Huber-IRLS,False,28.2,0.0735,0.5597
+Context-Heuristic-RA,64,0,CTX_RULE,,NA,OK,False,"[1, 15, 0, 6]",ToA,Huber-IRLS,False,28.2,0.2857,0.6696
+Context-Heuristic-RA,65,0,CTX_RULE,,NA,OK,False,"[2, 0, 14, 11]",ToA,Huber-IRLS,False,28.2,0.1464,0.6229
+Context-Heuristic-RA,66,0,CTX_RULE,,NA,OK,False,"[2, 0, 8, 11]",ToA,Huber-IRLS,False,28.2,0.4024,0.7856
+Context-Heuristic-RA,67,0,CTX_RULE,,NA,OK,False,"[3, 6, 1, 7]",ToA,Huber-IRLS,False,28.2,0.1426,0.5615
+Context-Heuristic-RA,68,0,CTX_RULE,,NA,OK,False,"[8, 12, 15]",ToA-MS,Huber-IRLS,False,40.75,0.0947,0.4381
+Context-Heuristic-RA,69,0,CTX_RULE,,NA,OK,False,"[1, 12, 0, 4]",ToA,Huber-IRLS,False,28.2,0.26,0.6572
+Context-Heuristic-RA,70,0,CTX_RULE,,NA,OK,False,"[0, 2, 4, 3]",ToA,Huber-IRLS,False,28.2,0.2779,0.661
+Context-Heuristic-RA,71,0,CTX_RULE,,NA,OK,False,"[1, 2, 3, 15]",ToA,Huber-IRLS,False,28.2,0.2661,0.7489
+Context-Heuristic-RA,72,0,CTX_RULE,,NA,OK,False,"[4, 1, 12, 11]",ToA,Huber-IRLS,False,28.2,0.1398,0.5993
+Context-Heuristic-RA,73,0,CTX_RULE,,NA,OK,False,"[2, 0, 7, 15]",ToA,Huber-IRLS,False,28.2,0.2503,0.6523
+Context-Heuristic-RA,74,0,CTX_RULE,,NA,OK,False,"[11, 7, 1, 2]",ToA,Huber-IRLS,False,28.2,0.3939,0.7664
+Context-Heuristic-RA,75,0,CTX_RULE,,NA,OK,False,"[6, 4, 1, 11]",ToA,Huber-IRLS,False,28.2,0.4822,0.8698
+Context-Heuristic-RA,76,0,CTX_RULE,,NA,OK,False,"[6, 1, 7, 0]",ToA,Huber-IRLS,False,28.2,0.2049,0.6346
+Context-Heuristic-RA,77,0,CTX_RULE,,NA,OK,False,"[14, 12, 11, 9]",ToA,Huber-IRLS,False,28.2,1.9842,2.7553
+Context-Heuristic-RA,77,1,CTX_RULE,,NA,OK,False,"[13, 10, 15]",ToA,RANSAC-NLOS,False,52.1,0.2977,0.6069
+Context-Heuristic-RA,78,0,CTX_RULE,,NA,OK,False,"[3, 15, 2, 11]",ToA,Huber-IRLS,False,28.2,0.5208,0.9229
+Context-Heuristic-RA,78,1,CTX_RULE,,NA,OK,False,"[6, 4, 1]",ToA,RANSAC-NLOS,False,52.1,0.4448,0.7443
+Context-Heuristic-RA,79,0,CTX_RULE,,NA,OK,False,"[14, 13, 8, 12]",ToA,Huber-IRLS,False,28.2,0.288,0.6664
+CIR-Gated-CtxHeur-RA,0,0,FASTPATH_CIR,,NA,OK,False,"[14, 1, 0, 15]",ToA,Huber-IRLS,False,28.2,0.5614,0.9768
+CIR-Gated-CtxHeur-RA,0,1,GATED_CTX_RULE,,NA,OK,False,"[7, 6, 4]",ToA,RANSAC-NLOS,False,52.1,0.5898,0.9166
+CIR-Gated-CtxHeur-RA,0,2,GATED_CTX_RULE,,NA,OK,False,"[11, 10]",ToA,RANSAC-NLOS,False,70.15,0.6168,0.9266
+CIR-Gated-CtxHeur-RA,1,0,FASTPATH_CIR,,NA,OK,False,"[0, 6, 1, 11]",ToA,Huber-IRLS,False,28.2,0.2594,0.7293
+CIR-Gated-CtxHeur-RA,2,0,FASTPATH_CIR,,NA,OK,False,"[14, 1, 8, 15]",ToA,Huber-IRLS,False,28.2,1.256,1.8079
+CIR-Gated-CtxHeur-RA,2,1,GATED_CTX_RULE,,NA,OK,False,"[12, 13, 11]",ToA,RANSAC-NLOS,False,52.1,0.3488,0.6508
+CIR-Gated-CtxHeur-RA,3,0,FASTPATH_CIR,,NA,OK,False,"[1, 11, 8, 3]",ToA,Huber-IRLS,False,28.2,8.9311,12.1613
+CIR-Gated-CtxHeur-RA,3,1,GATED_CTX_RULE,,NA,OK,False,"[12, 7, 6]",ToA,RANSAC-NLOS,False,52.1,0.4592,0.7727
+CIR-Gated-CtxHeur-RA,4,0,FASTPATH_CIR,,NA,OK,False,"[10, 9, 13, 3]",ToA,Huber-IRLS,False,28.2,2.9996,4.1151
+CIR-Gated-CtxHeur-RA,4,1,GATED_CTX_RULE,,NA,OK,False,"[14, 7, 8]",ToA,RANSAC-NLOS,False,52.1,1.0658,1.5111
+CIR-Gated-CtxHeur-RA,4,2,GATED_CTX_RULE,,NA,OK,False,[15],ToA,RANSAC-NLOS,False,64.3,0.2711,0.5482
+CIR-Gated-CtxHeur-RA,5,0,FASTPATH_CIR,,NA,OK,False,"[14, 6, 11, 7]",ToA,Huber-IRLS,False,28.2,0.4001,0.7881
+CIR-Gated-CtxHeur-RA,6,0,FASTPATH_CIR,,NA,OK,False,"[12, 14, 13, 6]",ToA,Huber-IRLS,False,28.2,0.2986,0.6926
+CIR-Gated-CtxHeur-RA,7,0,FASTPATH_CIR,,NA,OK,False,"[0, 2, 7, 8]",ToA,Huber-IRLS,False,28.2,0.3498,0.7625
+CIR-Gated-CtxHeur-RA,8,0,FASTPATH_CIR,,NA,OK,False,"[4, 1, 6, 2]",ToA,Huber-IRLS,False,28.2,0.3308,0.6874
+CIR-Gated-CtxHeur-RA,9,0,FASTPATH_CIR,,NA,OK,False,"[1, 13, 15, 4]",ToA,Huber-IRLS,False,28.2,7.8902,10.7479
+CIR-Gated-CtxHeur-RA,9,1,GATED_CTX_RULE,,NA,OK,False,"[2, 0, 6]",ToA,RANSAC-NLOS,False,52.1,0.4374,0.7353
+CIR-Gated-CtxHeur-RA,10,0,FASTPATH_CIR,,NA,OK,False,"[0, 12, 4, 11]",ToA,Huber-IRLS,False,28.2,1.231,1.7706
+CIR-Gated-CtxHeur-RA,10,1,GATED_CTX_RULE,,NA,OK,False,"[2, 7, 1]",ToA,RANSAC-NLOS,False,52.1,0.298,0.5914
+CIR-Gated-CtxHeur-RA,11,0,FASTPATH_CIR,,NA,OK,False,"[4, 10, 3, 0]",ToA,Huber-IRLS,False,28.2,3.9163,5.3578
+CIR-Gated-CtxHeur-RA,11,1,GATED_CTX_RULE,,NA,OK,False,"[1, 6, 11]",ToA,RANSAC-NLOS,False,52.1,0.3637,0.6609
+CIR-Gated-CtxHeur-RA,12,0,FASTPATH_CIR,,NA,OK,False,"[2, 7, 6, 0]",ToA,Huber-IRLS,False,28.2,2.8981,3.9815
+CIR-Gated-CtxHeur-RA,12,1,GATED_CTX_RULE,,NA,OK,False,"[3, 14, 1]",ToA,RANSAC-NLOS,False,52.1,0.6232,0.9505
+CIR-Gated-CtxHeur-RA,12,2,GATED_CTX_RULE,,NA,OK,False,"[4, 15]",ToA-MS,RANSAC-NLOS,False,83.35,0.6317,0.9294
+CIR-Gated-CtxHeur-RA,13,0,FASTPATH_CIR,,NA,OK,False,"[6, 0, 4, 15]",ToA,Huber-IRLS,False,28.2,0.2755,0.6728
+CIR-Gated-CtxHeur-RA,14,0,FASTPATH_CIR,,NA,OK,False,"[2, 3, 0, 15]",ToA,Huber-IRLS,False,28.2,0.5491,0.9214
+CIR-Gated-CtxHeur-RA,14,1,GATED_CTX_RULE,,NA,OK,False,"[7, 4, 1]",ToA,RANSAC-NLOS,False,52.1,0.5987,0.922
+CIR-Gated-CtxHeur-RA,14,2,GATED_CTX_RULE,,NA,OK,False,"[11, 5]",ToA,RANSAC-NLOS,True,83.15,0.7308,1.0664
+CIR-Gated-CtxHeur-RA,15,0,FASTPATH_CIR,,NA,OK,False,"[14, 0, 2, 3]",ToA,Huber-IRLS,False,28.2,0.4153,0.8159
+CIR-Gated-CtxHeur-RA,16,0,FASTPATH_CIR,,NA,OK,False,"[1, 11, 6, 7]",ToA,Huber-IRLS,False,28.2,0.1617,0.7906
+CIR-Gated-CtxHeur-RA,17,0,FASTPATH_CIR,,NA,OK,False,"[8, 10, 2, 12]",ToA,Huber-IRLS,False,28.2,5.5966,7.6325
+CIR-Gated-CtxHeur-RA,17,1,GATED_CTX_RULE,,NA,OK,False,"[0, 6, 1]",ToA,RANSAC-NLOS,True,65.1,0.4049,0.7029
+CIR-Gated-CtxHeur-RA,18,0,FASTPATH_CIR,,NA,OK,False,"[15, 13, 10, 14]",ToA,Huber-IRLS,False,28.2,1.7419,2.4277
+CIR-Gated-CtxHeur-RA,18,1,GATED_CTX_RULE,,NA,OK,False,"[2, 11, 7]",ToA,RANSAC-NLOS,False,52.1,0.2576,0.5496
+CIR-Gated-CtxHeur-RA,19,0,FASTPATH_CIR,,NA,OK,False,"[4, 0, 11, 3]",ToA,Huber-IRLS,False,28.2,0.2407,0.7509
+CIR-Gated-CtxHeur-RA,20,0,FASTPATH_CIR,,NA,OK,False,"[7, 2, 4, 10]",ToA,Huber-IRLS,False,28.2,1.147,1.6471
+CIR-Gated-CtxHeur-RA,20,1,GATED_CTX_RULE,,NA,OK,False,"[6, 15, 1]",ToA,RANSAC-NLOS,False,52.1,0.4835,0.7809
+CIR-Gated-CtxHeur-RA,21,0,FASTPATH_CIR,,NA,OK,False,"[12, 15, 3, 13]",ToA,Huber-IRLS,False,28.2,4.5137,6.1933
+CIR-Gated-CtxHeur-RA,21,1,GATED_CTX_RULE,,NA,OK,False,"[14, 1]",ToA-MS,RANSAC-NLOS,True,72.45,0.4702,0.7474
+CIR-Gated-CtxHeur-RA,22,0,FASTPATH_CIR,,NA,OK,False,"[0, 3, 6, 8]",ToA,Huber-IRLS,False,28.2,0.2664,0.674
+CIR-Gated-CtxHeur-RA,23,0,FASTPATH_CIR,,NA,OK,False,"[11, 3, 1, 12]",ToA,Huber-IRLS,False,28.2,7.045,9.5982
+CIR-Gated-CtxHeur-RA,23,1,GATED_CTX_RULE,,NA,OK,False,"[7, 15, 0]",ToA,RANSAC-NLOS,False,52.1,0.542,0.8551
+CIR-Gated-CtxHeur-RA,24,0,FASTPATH_CIR,,NA,OK,False,"[12, 3, 5, 8]",ToA,Huber-IRLS,False,28.2,2.001,2.7763
+CIR-Gated-CtxHeur-RA,24,1,GATED_CTX_RULE,,NA,OK,False,"[4, 7, 0]",ToA,RANSAC-NLOS,False,52.1,0.453,0.7648
+CIR-Gated-CtxHeur-RA,25,0,FASTPATH_CIR,,NA,OK,False,"[13, 8, 0, 12]",ToA,Huber-IRLS,False,28.2,1.7104,2.3882
+CIR-Gated-CtxHeur-RA,25,1,GATED_CTX_RULE,,NA,OK,False,"[1, 10]",ToA-MS,RANSAC-NLOS,True,72.45,0.3137,0.573
+CIR-Gated-CtxHeur-RA,26,0,FASTPATH_CIR,,NA,OK,False,"[8, 14, 12, 4]",ToA,Huber-IRLS,False,28.2,0.179,0.6568
+CIR-Gated-CtxHeur-RA,27,0,FASTPATH_CIR,,NA,OK,False,"[0, 3, 11, 6]",ToA,Huber-IRLS,False,28.2,0.5366,0.9414
+CIR-Gated-CtxHeur-RA,27,1,GATED_CTX_RULE,,NA,OK,False,"[4, 1, 7]",ToA,RANSAC-NLOS,False,52.1,0.4925,0.8051
+CIR-Gated-CtxHeur-RA,28,0,FASTPATH_CIR,,NA,OK,False,"[8, 3, 9, 15]",ToA,Huber-IRLS,False,28.2,3.7896,5.1845
+CIR-Gated-CtxHeur-RA,28,1,GATED_CTX_RULE,,NA,OK,False,"[13, 1, 14]",ToA,RANSAC-NLOS,False,52.1,0.4762,0.7781
+CIR-Gated-CtxHeur-RA,29,0,FASTPATH_CIR,,NA,OK,False,"[6, 11, 14, 4]",ToA,Huber-IRLS,False,28.2,0.1196,0.5646
+CIR-Gated-CtxHeur-RA,30,0,FASTPATH_CIR,,NA,OK,False,"[12, 8, 14, 7]",ToA,Huber-IRLS,False,28.2,6.6447,9.0553
+CIR-Gated-CtxHeur-RA,30,1,GATED_CTX_RULE,,NA,OK,False,"[13, 2, 15]",ToA,RANSAC-NLOS,True,65.1,0.542,0.8579
+CIR-Gated-CtxHeur-RA,31,0,FASTPATH_CIR,,NA,OK,False,"[7, 0, 11, 6]",ToA,Huber-IRLS,False,28.2,0.4012,0.7739
+CIR-Gated-CtxHeur-RA,32,0,FASTPATH_CIR,,NA,OK,False,"[13, 8, 1, 15]",ToA,Huber-IRLS,False,28.2,0.0927,0.5958
+CIR-Gated-CtxHeur-RA,33,0,FASTPATH_CIR,,NA,OK,False,"[2, 11, 13, 10]",ToA,Huber-IRLS,False,28.2,2.7658,3.8071
+CIR-Gated-CtxHeur-RA,33,1,GATED_CTX_RULE,,NA,OK,False,"[4, 6, 0]",ToA,RANSAC-NLOS,False,52.1,0.4844,0.7963
+CIR-Gated-CtxHeur-RA,34,0,FASTPATH_CIR,,NA,OK,False,"[4, 13, 2, 0]",ToA,Huber-IRLS,False,28.2,0.1919,0.5941
+CIR-Gated-CtxHeur-RA,35,0,FASTPATH_CIR,,NA,OK,False,"[4, 7, 0, 3]",ToA,Huber-IRLS,False,28.2,0.3392,0.8318
+CIR-Gated-CtxHeur-RA,36,0,FASTPATH_CIR,,NA,OK,False,"[1, 11, 15, 2]",ToA,Huber-IRLS,False,28.2,0.2598,0.7209
+CIR-Gated-CtxHeur-RA,37,0,FASTPATH_CIR,,NA,OK,False,"[11, 1, 2, 14]",ToA,Huber-IRLS,False,28.2,3.3373,4.588
+CIR-Gated-CtxHeur-RA,37,1,GATED_CTX_RULE,,NA,OK,False,"[15, 6, 7]",ToA,RANSAC-NLOS,False,52.1,0.447,0.7621
+CIR-Gated-CtxHeur-RA,38,0,FASTPATH_CIR,,NA,OK,False,"[2, 11, 0, 3]",ToA,Huber-IRLS,False,28.2,0.2429,0.7278
+CIR-Gated-CtxHeur-RA,39,0,FASTPATH_CIR,,NA,OK,False,"[6, 0, 15, 4]",ToA,Huber-IRLS,False,28.2,0.4051,0.7779
+CIR-Gated-CtxHeur-RA,40,0,FASTPATH_CIR,,NA,OK,False,"[1, 11, 12, 3]",ToA,Huber-IRLS,False,28.2,4.2979,5.8722
+CIR-Gated-CtxHeur-RA,40,1,GATED_CTX_RULE,,NA,OK,False,"[2, 0, 15]",ToA,RANSAC-NLOS,False,52.1,0.4601,0.7607
+CIR-Gated-CtxHeur-RA,41,0,FASTPATH_CIR,,NA,OK,False,"[1, 3, 0, 15]",ToA,Huber-IRLS,False,28.2,0.0595,0.6047
+CIR-Gated-CtxHeur-RA,42,0,FASTPATH_CIR,,NA,OK,False,"[14, 13, 10, 11]",ToA,Huber-IRLS,False,28.2,2.0893,2.8934
+CIR-Gated-CtxHeur-RA,42,1,GATED_CTX_RULE,,NA,OK,False,"[15, 7, 12]",ToA,RANSAC-NLOS,False,52.1,0.5243,0.83
+CIR-Gated-CtxHeur-RA,43,0,FASTPATH_CIR,,NA,OK,False,"[0, 6, 9, 7]",ToA,Huber-IRLS,False,28.2,7.5534,10.2887
+CIR-Gated-CtxHeur-RA,43,1,GATED_CTX_RULE,,NA,OK,False,"[1, 2, 3]",ToA,RANSAC-NLOS,False,52.1,0.467,0.7644
+CIR-Gated-CtxHeur-RA,44,0,FASTPATH_CIR,,NA,OK,False,"[6, 15, 2, 7]",ToA,Huber-IRLS,False,28.2,0.3005,0.7448
+CIR-Gated-CtxHeur-RA,45,0,FASTPATH_CIR,,NA,OK,False,"[14, 5, 0, 11]",ToA,Huber-IRLS,False,28.2,2.8842,3.9634
+CIR-Gated-CtxHeur-RA,45,1,GATED_CTX_RULE,,NA,OK,False,"[2, 7, 4]",ToA,RANSAC-NLOS,False,52.1,0.2737,0.5758
+CIR-Gated-CtxHeur-RA,46,0,FASTPATH_CIR,,NA,OK,False,"[0, 4, 2, 12]",ToA,Huber-IRLS,False,28.2,0.8906,1.3315
+CIR-Gated-CtxHeur-RA,46,1,GATED_CTX_RULE,,NA,OK,False,"[1, 11, 7]",ToA,RANSAC-NLOS,True,65.1,0.5129,0.8227
+CIR-Gated-CtxHeur-RA,47,0,FASTPATH_CIR,,NA,OK,False,"[6, 5, 1, 4]",ToA,Huber-IRLS,False,28.2,3.7846,5.1769
+CIR-Gated-CtxHeur-RA,47,1,GATED_CTX_RULE,,NA,OK,False,"[3, 0, 11]",ToA,RANSAC-NLOS,False,52.1,0.5307,0.8519
+CIR-Gated-CtxHeur-RA,48,0,FASTPATH_CIR,,NA,OK,False,"[6, 2, 4, 1]",ToA,Huber-IRLS,False,28.2,0.1275,0.5605
+CIR-Gated-CtxHeur-RA,49,0,FASTPATH_CIR,,NA,OK,False,"[13, 8, 9, 6]",ToA,Huber-IRLS,False,28.2,3.9493,5.415
+CIR-Gated-CtxHeur-RA,49,1,GATED_CTX_RULE,,NA,OK,False,"[14, 2, 12]",ToA,RANSAC-NLOS,False,52.1,0.3919,0.6823
+CIR-Gated-CtxHeur-RA,50,0,FASTPATH_CIR,,NA,OK,False,"[0, 4, 2, 7]",ToA,Huber-IRLS,False,28.2,0.2705,0.6602
+CIR-Gated-CtxHeur-RA,51,0,FASTPATH_CIR,,NA,OK,False,"[6, 1, 4, 2]",ToA,Huber-IRLS,False,28.2,0.2948,0.6643
+CIR-Gated-CtxHeur-RA,52,0,FASTPATH_CIR,,NA,OK,False,"[4, 15, 3, 2]",ToA,Huber-IRLS,False,28.2,0.2706,0.7116
+CIR-Gated-CtxHeur-RA,53,0,FASTPATH_CIR,,NA,OK,False,"[13, 12, 8, 9]",ToA,Huber-IRLS,False,28.2,6.7565,9.2051
+CIR-Gated-CtxHeur-RA,53,1,GATED_CTX_RULE,,NA,OK,False,"[15, 1, 6]",ToA,RANSAC-NLOS,True,65.1,0.4351,0.7294
+CIR-Gated-CtxHeur-RA,54,0,FASTPATH_CIR,,NA,OK,False,"[3, 4, 14, 2]",ToA,Huber-IRLS,False,28.2,1.8753,2.6127
+CIR-Gated-CtxHeur-RA,54,1,GATED_CTX_RULE,,NA,OK,False,"[1, 7]",ToA-MS,RANSAC-NLOS,False,59.45,0.9266,1.3218
+CIR-Gated-CtxHeur-RA,54,2,GATED_CTX_RULE,,NA,NODE_ENERGY_VIOLATION,True,"[15, 0]",RSSI,RANSAC-NLOS,False,69.55,0.8072,1.1679
+CIR-Gated-CtxHeur-RA,55,0,FASTPATH_CIR,,NA,OK,False,"[1, 11, 12, 0]",ToA,Huber-IRLS,False,28.2,1.6418,2.3209
+CIR-Gated-CtxHeur-RA,55,1,GATED_CTX_RULE,,NA,OK,False,"[6, 7, 2]",ToA,RANSAC-NLOS,False,52.1,0.3505,0.6441
+CIR-Gated-CtxHeur-RA,56,0,FASTPATH_CIR,,NA,OK,False,"[15, 3, 2, 0]",ToA,Huber-IRLS,False,28.2,0.3618,0.8555
+CIR-Gated-CtxHeur-RA,57,0,FASTPATH_CIR,,NA,OK,False,"[3, 15, 12, 6]",ToA,Huber-IRLS,False,28.2,0.5739,0.9984
+CIR-Gated-CtxHeur-RA,57,1,GATED_CTX_RULE,,NA,OK,False,"[7, 13, 1]",ToA,RANSAC-NLOS,False,52.1,0.5481,0.8766
+CIR-Gated-CtxHeur-RA,58,0,FASTPATH_CIR,,NA,OK,False,"[6, 4, 1, 5]",ToA,Huber-IRLS,False,28.2,3.0874,4.2489
+CIR-Gated-CtxHeur-RA,58,1,GATED_CTX_RULE,,NA,OK,False,"[11, 3, 2]",ToA,RANSAC-NLOS,False,52.1,0.7234,1.0749
+CIR-Gated-CtxHeur-RA,58,2,GATED_CTX_RULE,,NA,OK,False,"[0, 13]",ToA,RANSAC-NLOS,False,70.15,0.7176,1.0517
+CIR-Gated-CtxHeur-RA,59,0,FASTPATH_CIR,,NA,OK,False,"[11, 15, 9, 2]",ToA,Huber-IRLS,False,28.2,3.9781,5.4382
+CIR-Gated-CtxHeur-RA,59,1,GATED_CTX_RULE,,NA,OK,False,"[7, 6, 14]",ToA,RANSAC-NLOS,False,52.1,0.5892,0.9101
+CIR-Gated-CtxHeur-RA,59,2,GATED_CTX_RULE,,NA,OK,False,[1],ToA,RANSAC-NLOS,False,64.3,0.5486,0.8553
+CIR-Gated-CtxHeur-RA,60,0,FASTPATH_CIR,,NA,OK,False,"[14, 7, 11, 1]",ToA,Huber-IRLS,False,28.2,0.2546,0.6385
+CIR-Gated-CtxHeur-RA,61,0,FASTPATH_CIR,,NA,OK,False,"[4, 8, 5, 0]",ToA,Huber-IRLS,False,28.2,1.4967,2.1171
+CIR-Gated-CtxHeur-RA,61,1,GATED_CTX_RULE,,NA,OK,False,"[1, 12, 6]",ToA,RANSAC-NLOS,False,52.1,0.4622,0.7897
+CIR-Gated-CtxHeur-RA,62,0,FASTPATH_CIR,,NA,OK,False,"[0, 2, 7, 3]",ToA,Huber-IRLS,False,28.2,0.3949,0.7938
+CIR-Gated-CtxHeur-RA,63,0,FASTPATH_CIR,,NA,OK,False,"[11, 4, 7, 15]",ToA,Huber-IRLS,False,28.2,0.1778,0.5979
+CIR-Gated-CtxHeur-RA,64,0,FASTPATH_CIR,,NA,OK,False,"[1, 15, 9, 2]",ToA,Huber-IRLS,False,28.2,7.8918,10.7484
+CIR-Gated-CtxHeur-RA,64,1,GATED_CTX_RULE,,NA,OK,False,"[6, 0, 4]",ToA,RANSAC-NLOS,False,52.1,0.1624,0.4921
+CIR-Gated-CtxHeur-RA,65,0,FASTPATH_CIR,,NA,OK,False,"[2, 10, 9, 15]",ToA,Huber-IRLS,False,28.2,8.6765,11.8131
+CIR-Gated-CtxHeur-RA,65,1,GATED_CTX_RULE,,NA,OK,False,"[6, 14, 0]",ToA,RANSAC-NLOS,False,52.1,0.3795,0.6747
+CIR-Gated-CtxHeur-RA,66,0,FASTPATH_CIR,,NA,OK,False,"[8, 6, 10, 4]",ToA,Huber-IRLS,False,28.2,4.2441,5.799
+CIR-Gated-CtxHeur-RA,66,1,GATED_CTX_RULE,,NA,OK,False,"[0, 2, 1]",ToA,RANSAC-NLOS,False,52.1,0.4284,0.7204
+CIR-Gated-CtxHeur-RA,67,0,FASTPATH_CIR,,NA,OK,False,"[3, 6, 7, 1]",ToA,Huber-IRLS,False,28.2,0.4033,0.7614
+CIR-Gated-CtxHeur-RA,68,0,FASTPATH_CIR,,NA,OK,False,"[15, 2, 12, 4]",ToA,Huber-IRLS,False,28.2,3.2159,4.4155
+CIR-Gated-CtxHeur-RA,68,1,GATED_CTX_RULE,,NA,OK,False,"[8, 7]",ToA-MS,RANSAC-NLOS,True,72.45,0.3311,0.5914
+CIR-Gated-CtxHeur-RA,69,0,FASTPATH_CIR,,NA,OK,False,"[1, 12, 0, 8]",ToA,Huber-IRLS,False,28.2,0.3649,0.7388
+CIR-Gated-CtxHeur-RA,70,0,FASTPATH_CIR,,NA,OK,False,"[0, 8, 1, 4]",ToA,Huber-IRLS,False,28.2,2.5943,3.5689
+CIR-Gated-CtxHeur-RA,70,1,GATED_CTX_RULE,,NA,OK,False,"[2, 14, 3]",ToA,RANSAC-NLOS,True,65.1,0.7052,1.0491
+CIR-Gated-CtxHeur-RA,70,2,GATED_CTX_RULE,,NA,OK,False,"[5, 15]",ToA,RANSAC-NLOS,False,83.15,0.7727,1.121
+CIR-Gated-CtxHeur-RA,71,0,FASTPATH_CIR,,NA,OK,False,"[1, 2, 8, 0]",ToA,Huber-IRLS,False,28.2,0.6559,1.0606
+CIR-Gated-CtxHeur-RA,71,1,GATED_CTX_RULE,,NA,OK,False,"[3, 6, 15]",ToA,RANSAC-NLOS,False,52.1,0.3712,0.6744
+CIR-Gated-CtxHeur-RA,72,0,FASTPATH_CIR,,NA,OK,False,"[0, 11, 2, 4]",ToA,Huber-IRLS,False,28.2,0.5255,0.9262
+CIR-Gated-CtxHeur-RA,72,1,GATED_CTX_RULE,,NA,OK,False,"[1, 12, 8]",ToA,RANSAC-NLOS,False,52.1,0.5302,0.8475
+CIR-Gated-CtxHeur-RA,73,0,FASTPATH_CIR,,NA,OK,False,"[2, 6, 1, 0]",ToA,Huber-IRLS,False,28.2,0.544,0.9124
+CIR-Gated-CtxHeur-RA,73,1,GATED_CTX_RULE,,NA,OK,False,"[7, 15, 14]",ToA,RANSAC-NLOS,True,65.1,0.538,0.8482
+CIR-Gated-CtxHeur-RA,74,0,FASTPATH_CIR,,NA,OK,False,"[11, 6, 7, 1]",ToA,Huber-IRLS,False,28.2,0.2502,0.6384
+CIR-Gated-CtxHeur-RA,75,0,FASTPATH_CIR,,NA,OK,False,"[6, 4, 0, 11]",ToA,Huber-IRLS,False,28.2,0.2642,0.6734
+CIR-Gated-CtxHeur-RA,76,0,FASTPATH_CIR,,NA,OK,False,"[11, 2, 8, 0]",ToA,Huber-IRLS,False,28.2,2.2335,3.0868
+CIR-Gated-CtxHeur-RA,76,1,GATED_CTX_RULE,,NA,OK,False,"[1, 6, 3]",ToA,RANSAC-NLOS,False,52.1,0.7282,1.081
+CIR-Gated-CtxHeur-RA,76,2,GATED_CTX_RULE,,NA,OK,False,[7],ToA,RANSAC-NLOS,False,64.3,0.6748,1.0086
+CIR-Gated-CtxHeur-RA,77,0,FASTPATH_CIR,,NA,OK,False,"[14, 11, 12, 13]",ToA,Huber-IRLS,False,28.2,0.175,1.002
+CIR-Gated-CtxHeur-RA,77,1,GATED_CTX_RULE,,NA,OK,False,"[9, 15, 10]",ToA,RANSAC-NLOS,False,52.1,0.4963,0.8138
+CIR-Gated-CtxHeur-RA,78,0,FASTPATH_CIR,,NA,OK,False,"[3, 15, 4, 11]",ToA,Huber-IRLS,False,28.2,0.6387,1.0266
+CIR-Gated-CtxHeur-RA,78,1,GATED_CTX_RULE,,NA,OK,False,"[2, 1, 6]",ToA,RANSAC-NLOS,False,52.1,0.5883,0.9094
+CIR-Gated-CtxHeur-RA,78,2,GATED_CTX_RULE,,NA,OK,False,"[8, 0]",ToA,RANSAC-NLOS,False,70.15,0.6013,0.9055
+CIR-Gated-CtxHeur-RA,79,0,FASTPATH_CIR,,NA,OK,False,"[13, 15, 8, 14]",ToA,Huber-IRLS,False,28.2,0.1429,0.6103
+Unverified-USP,0,0,USP_UNVER,"{""anchor_indices"": [14, 13, 4, 7, 10, 0], ""modality"": ""ToA-MS"", ""solver"": ""WLS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_over_budget,UNSHIELDED,False,"[14, 13, 4, 7, 10, 0]",ToA-MS,WLS,False,233.31,0.836,1.1907
+Unverified-USP,1,0,USP_UNVER,"{""anchor_indices"": [0, 2, 11, 4], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[0, 2, 11, 4]",ToA,Huber-IRLS,False,125.999,0.598,0.9964
+Unverified-USP,2,0,USP_UNVER,"{""anchor_indices"": [12, 8, 14, 15], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[12, 8, 14, 15]",ToA,Huber-IRLS,False,157.501,0.1864,0.6427
+Unverified-USP,3,0,USP_UNVER,"{""anchor_indices"": [8, 1, 7, 12], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[8, 1, 7, 12]",ToA,Huber-IRLS,False,171.667,0.5361,0.9541
+Unverified-USP,4,0,USP_UNVER,"{""anchor_indices"": [3, 9, 11, 14, 4, 1], ""modality"": ""ToA-MS"", ""solver"": ""WLS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_over_budget,UNSHIELDED,False,"[3, 9, 11, 14, 4, 1]",ToA-MS,WLS,False,268.265,1.6769,2.3051
+Unverified-USP,5,0,USP_UNVER,"{""anchor_indices"": [14, 11, 2, 0], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[14, 11, 2, 0]",ToA,Huber-IRLS,False,156.681,0.0707,0.591
+Unverified-USP,6,0,USP_UNVER,"{""anchor_indices"": [12, 13, 14], ""modality"": ""ToA-MS"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[12, 13, 14]",ToA-MS,Huber-IRLS,False,169.102,0.5003,0.8675
+Unverified-USP,8,0,USP_UNVER,"{""anchor_indices"": [6, 1, 2, 4], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[6, 1, 2, 4]",ToA,Huber-IRLS,False,184.376,0.2185,0.5999
+Unverified-USP,9,0,USP_UNVER,"{""anchor_indices"": [4, 6, 15, 1], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[4, 6, 15, 1]",ToA,Huber-IRLS,False,199.338,10.3437,14.0792
+Unverified-USP,9,1,USP_UNVER,"{""anchor_indices"": [2, 0, 5], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[2, 0, 5]",ToA,RANSAC-NLOS,False,399.182,0.5884,0.9072
+Unverified-USP,10,0,USP_UNVER,"{""anchor_indices"": [8, 12, 5, 6, 13], ""modality"": ""ToA-MS"", ""solver"": ""WLS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_over_budget,UNSHIELDED,False,"[8, 12, 5, 6, 13]",ToA-MS,WLS,False,259.207,0.5318,0.8199
+Unverified-USP,11,0,USP_UNVER,"{""anchor_indices"": [4, 11, 3, 0], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[4, 11, 3, 0]",ToA,Huber-IRLS,False,221.221,0.3954,0.8305
+Unverified-USP,12,0,USP_UNVER,"{""anchor_indices"": [2, 3, 14, 0], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[2, 3, 14, 0]",ToA,Huber-IRLS,False,237.341,0.2796,0.6759
+Unverified-USP,13,0,USP_UNVER,"{""anchor_indices"": [6, 4, 14, 11], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[6, 4, 14, 11]",ToA,Huber-IRLS,False,194.431,0.3175,0.6977
+Unverified-USP,14,0,USP_UNVER,"{""anchor_indices"": [3, 0, 4, 11], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[3, 0, 4, 11]",ToA,Huber-IRLS,False,191.668,0.4133,0.7912
+Unverified-USP,15,0,USP_UNVER,"{""anchor_indices"": [0, 5, 3, 4], ""modality"": ""ToA"", ""solver"": ""WLS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_faulty_pick,UNSHIELDED,False,"[0, 5, 3, 4]",ToA,WLS,False,187.078,1.4824,2.1836
+Unverified-USP,16,0,USP_UNVER,"{""anchor_indices"": [7, 6, 11, 1], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[7, 6, 11, 1]",ToA,Huber-IRLS,False,198.261,0.4087,0.8832
+Unverified-USP,17,0,USP_UNVER,"{""anchor_indices"": [8, 2, 1, 9], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[8, 2, 1, 9]",ToA,Huber-IRLS,False,153.933,9.9455,13.5382
+Unverified-USP,17,1,USP_UNVER,"{""anchor_indices"": [0, 6, 12], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": true, ""coop_node_idx"": 3}",VALID_JSON,UNSHIELDED,False,"[0, 6, 12]",ToA,RANSAC-NLOS,True,401.947,0.5278,0.8401
+Unverified-USP,18,0,USP_UNVER,"{""anchor_indices"": [14, 2, 13, 6], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[14, 2, 13, 6]",ToA,Huber-IRLS,False,166.054,0.1653,0.6803
+Unverified-USP,19,0,USP_UNVER,"{""anchor_indices"": [4, 0, 11, 1], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[4, 0, 11, 1]",ToA,Huber-IRLS,False,217.922,0.3043,0.7324
+Unverified-USP,20,0,USP_UNVER,"{""anchor_indices"": [6, 2, 7, 15], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[6, 2, 7, 15]",ToA,Huber-IRLS,False,194.561,0.0333,0.5306
+Unverified-USP,21,0,USP_UNVER,"{""anchor_indices"": [12, 15, 13, 1], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[12, 15, 13, 1]",ToA,Huber-IRLS,False,244.575,0.1824,0.5929
+Unverified-USP,22,0,USP_UNVER,"{""anchor_indices"": [1, 8, 4, 3], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[1, 8, 4, 3]",ToA,Huber-IRLS,False,153.135,0.5621,0.9411
+Unverified-USP,23,0,USP_UNVER,"{""anchor_indices"": [1, 14, 7, 2], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[1, 14, 7, 2]",ToA,Huber-IRLS,False,245.005,0.3466,0.7178
+Unverified-USP,24,0,USP_UNVER,"{""anchor_indices"": [3, 12, 8, 7], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[3, 12, 8, 7]",ToA,Huber-IRLS,False,187.284,0.3801,0.7656
+Unverified-USP,25,0,USP_UNVER,"{""anchor_indices"": [12, 10, 13, 8], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[12, 10, 13, 8]",ToA,Huber-IRLS,False,135.686,6.7591,9.2086
+Unverified-USP,25,1,USP_UNVER,"{""anchor_indices"": [1, 7], ""modality"": ""ToA-MS"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": true, ""coop_node_idx"": 21}",VALID_JSON,UNSHIELDED,False,"[1, 7]",ToA-MS,RANSAC-NLOS,True,340.941,0.5566,0.8549
+Unverified-USP,26,0,USP_UNVER,"{""anchor_indices"": [8, 14, 4, 13], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[8, 14, 4, 13]",ToA,Huber-IRLS,False,225.519,0.1967,0.6479
+Unverified-USP,27,0,USP_UNVER,"{""anchor_indices"": [0, 3, 4, 11], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[0, 3, 4, 11]",ToA,Huber-IRLS,False,253.3,0.3651,0.7617
+Unverified-USP,28,0,USP_UNVER,"{""anchor_indices"": [13, 15, 1, 14], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[13, 15, 1, 14]",ToA,Huber-IRLS,False,237.84,0.1214,0.6203
+Unverified-USP,29,0,USP_UNVER,"{""anchor_indices"": [15, 4, 3, 0], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[15, 4, 3, 0]",ToA,Huber-IRLS,False,169.429,0.4357,0.8248
+Unverified-USP,30,0,USP_UNVER,"{""anchor_indices"": [13, 8, 12, 0], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[13, 8, 12, 0]",ToA,Huber-IRLS,False,222.704,1.8967,2.6395
+Unverified-USP,30,1,USP_UNVER,"{""anchor_indices"": [14, 4, 2], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": true, ""coop_node_idx"": 28}",VALID_JSON,UNSHIELDED,False,"[14, 4, 2]",ToA,RANSAC-NLOS,True,447.803,0.8295,1.2071
+Unverified-USP,31,0,USP_UNVER,"{""anchor_indices"": [7, 4, 11, 6], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[7, 4, 11, 6]",ToA,Huber-IRLS,False,151.224,0.2168,0.608
+Unverified-USP,32,0,USP_UNVER,"{""anchor_indices"": [12, 13, 15, 1], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[12, 13, 15, 1]",ToA,Huber-IRLS,False,198.679,0.2653,0.7063
+Unverified-USP,33,0,USP_UNVER,"{""anchor_indices"": [2, 0, 4, 11], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[2, 0, 4, 11]",ToA,Huber-IRLS,False,180.383,0.3742,0.7821
+Unverified-USP,34,0,USP_UNVER,"{""anchor_indices"": [2, 3, 0], ""modality"": ""ToA"", ""solver"": ""WLS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_collinear,UNSHIELDED,False,"[2, 3, 0]",ToA,WLS,False,214.194,0.1129,0.6575
+Unverified-USP,35,0,USP_UNVER,"{""anchor_indices"": [4, 0, 3, 1], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[4, 0, 3, 1]",ToA,Huber-IRLS,False,158.612,0.6649,1.0519
+Unverified-USP,36,0,USP_UNVER,"{""anchor_indices"": [1, 15, 2, 0], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[1, 15, 2, 0]",ToA,Huber-IRLS,False,169.189,0.1118,0.5937
+Unverified-USP,37,0,USP_UNVER,"{""anchor_indices"": [14, 12, 2, 3, 5, 8, 13], ""modality"": ""ToA-MS"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_over_deadline,UNSHIELDED,False,"[14, 12, 2, 3, 5, 8, 13]",ToA-MS,RANSAC-NLOS,False,285.393,0.6166,0.8978
+Unverified-USP,38,0,USP_UNVER,"{""anchor_indices"": [2, 11, 0, 1], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[2, 11, 0, 1]",ToA,Huber-IRLS,False,200.661,1.022,1.4959
+Unverified-USP,39,0,USP_UNVER,"{""anchor_indices"": [4, 15, 6, 1], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[4, 15, 6, 1]",ToA,Huber-IRLS,False,205.46,0.5698,0.9447
+Unverified-USP,40,0,USP_UNVER,"{""anchor_indices"": [3, 15, 11, 4], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[3, 15, 11, 4]",ToA,Huber-IRLS,False,172.534,0.7639,1.1821
+Unverified-USP,41,0,USP_UNVER,"{""anchor_indices"": [1, 2, 3, 15], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[1, 2, 3, 15]",ToA,Huber-IRLS,False,206.018,0.2194,0.6128
+Unverified-USP,42,0,USP_UNVER,"{""anchor_indices"": [13, 11, 14, 15], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[13, 11, 14, 15]",ToA,Huber-IRLS,False,220.662,0.0344,0.5348
+Unverified-USP,43,0,USP_UNVER,"{""anchor_indices"": [0, 6, 4, 2], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[0, 6, 4, 2]",ToA,Huber-IRLS,False,172.43,0.1348,0.5632
+Unverified-USP,44,0,USP_UNVER,"{""anchor_indices"": [6, 15, 3, 1], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[6, 15, 3, 1]",ToA,Huber-IRLS,False,185.599,0.4091,0.8065
+Unverified-USP,45,0,USP_UNVER,"{""anchor_indices"": [14, 4, 0, 2], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[14, 4, 0, 2]",ToA,Huber-IRLS,False,178.028,0.3951,0.7896
+Unverified-USP,46,0,USP_UNVER,"{""anchor_indices"": [0, 4, 7, 2], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[0, 4, 7, 2]",ToA,Huber-IRLS,False,165.434,0.1794,0.6522
+Unverified-USP,47,0,USP_UNVER,"{""anchor_indices"": [4, 3, 0, 2], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[4, 3, 0, 2]",ToA,Huber-IRLS,False,244.374,0.3004,0.7322
+Unverified-USP,48,0,USP_UNVER,"{""anchor_indices"": [2, 4, 11, 1], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[2, 4, 11, 1]",ToA,Huber-IRLS,False,184.043,0.2194,0.6733
+Unverified-USP,49,0,USP_UNVER,"{""anchor_indices"": [8, 13, 15, 12], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[8, 13, 15, 12]",ToA,Huber-IRLS,False,214.313,0.385,0.8396
+Unverified-USP,50,0,USP_UNVER,"{""anchor_indices"": [2, 0, 4, 6], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[2, 0, 4, 6]",ToA,Huber-IRLS,False,183.624,0.239,0.6325
+Unverified-USP,51,0,USP_UNVER,"{""anchor_indices"": [2, 15, 0, 5, 9, 10, 7, 13], ""modality"": ""ToA-MS"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_over_deadline,UNSHIELDED,False,"[2, 15, 0, 5, 9, 10, 7, 13]",ToA-MS,RANSAC-NLOS,False,286.578,0.7643,1.0822
+Unverified-USP,52,0,USP_UNVER,"{""anchor_indices"": [2, 4, 15, 3], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[2, 4, 15, 3]",ToA,Huber-IRLS,False,211.504,0.137,0.6375
+Unverified-USP,53,0,USP_UNVER,"{""anchor_indices"": [8, 12, 13, 15], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[8, 12, 13, 15]",ToA,Huber-IRLS,False,210.254,0.3589,0.7264
+Unverified-USP,54,0,USP_UNVER,"{""anchor_indices"": [2, 3, 4, 7], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[2, 3, 4, 7]",ToA,Huber-IRLS,False,203.541,2.1664,3.0083
+Unverified-USP,54,1,USP_UNVER,"{""anchor_indices"": [1, 14], ""modality"": ""ToA-MS"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[1, 14]",ToA-MS,RANSAC-NLOS,False,397.853,0.1975,0.4741
+Unverified-USP,55,0,USP_UNVER,"{""anchor_indices"": [2, 15, 0, 10], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[2, 15, 0, 10]",ToA,Huber-IRLS,False,201.535,1.9564,2.7401
+Unverified-USP,55,1,USP_UNVER,"{""anchor_indices"": [6, 11, 7], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[6, 11, 7]",ToA,RANSAC-NLOS,False,414.671,0.4245,0.7278
+Unverified-USP,56,0,USP_UNVER,"{""anchor_indices"": [6, 3, 1, 2], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[6, 3, 1, 2]",ToA,Huber-IRLS,False,192.721,0.6458,1.0342
+Unverified-USP,57,0,USP_UNVER,"{""anchor_indices"": [15, 6, 12, 7], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[15, 6, 12, 7]",ToA,Huber-IRLS,False,185.268,0.1569,0.6457
+Unverified-USP,58,0,USP_UNVER,"{""anchor_indices"": [2, 3, 0], ""modality"": ""ToA"", ""solver"": ""WLS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_collinear,UNSHIELDED,False,"[2, 3, 0]",ToA,WLS,False,186.821,0.0627,0.6357
+Unverified-USP,59,0,USP_UNVER,"{""anchor_indices"": [7, 0, 11, 6], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[7, 0, 11, 6]",ToA,Huber-IRLS,False,176.545,0.3671,0.764
+Unverified-USP,60,0,USP_UNVER,"{""anchor_indices"": [14, 7, 15, 6], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[14, 7, 15, 6]",ToA,Huber-IRLS,False,169.594,0.378,0.8197
+Unverified-USP,61,0,USP_UNVER,"{""anchor_indices"": [8, 6, 1, 0], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[8, 6, 1, 0]",ToA,Huber-IRLS,False,175.247,0.1872,0.6528
+Unverified-USP,62,0,USP_UNVER,"{""anchor_indices"": [6, 0, 7, 1], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[6, 0, 7, 1]",ToA,Huber-IRLS,False,179.496,0.1255,0.568
+Unverified-USP,63,0,USP_UNVER,"{""anchor_indices"": [2, 3, 0], ""modality"": ""ToA"", ""solver"": ""WLS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_collinear,UNSHIELDED,False,"[2, 3, 0]",ToA,WLS,False,184.167,19.8262,26.9764
+Unverified-USP,63,1,USP_UNVER,"{""anchor_indices"": [4, 7, 11], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[4, 7, 11]",ToA,RANSAC-NLOS,False,348.91,0.5716,0.9034
+Unverified-USP,64,0,USP_UNVER,"{""anchor_indices"": [1, 15, 0, 6], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[1, 15, 0, 6]",ToA,Huber-IRLS,False,205.446,0.1473,0.5811
+Unverified-USP,67,0,USP_UNVER,"{""anchor_indices"": [3, 6, 1, 7], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[3, 6, 1, 7]",ToA,Huber-IRLS,False,217.349,0.2064,0.5984
+Unverified-USP,68,0,USP_UNVER,"{""anchor_indices"": [8, 12, 15], ""modality"": ""ToA-MS"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[8, 12, 15]",ToA-MS,Huber-IRLS,False,223.133,0.0944,0.4394
+Unverified-USP,69,0,USP_UNVER,"{""anchor_indices"": [4, 8, 0, 10, 1, 12, 2], ""modality"": ""ToA-MS"", ""solver"": ""WLS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_over_budget,UNSHIELDED,False,"[4, 8, 0, 10, 1, 12, 2]",ToA-MS,WLS,False,217.388,1.3326,1.84
+Unverified-USP,70,0,USP_UNVER,"{""anchor_indices"": [0, 2, 4, 1], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[0, 2, 4, 1]",ToA,Huber-IRLS,False,138.378,0.1632,0.6059
+Unverified-USP,71,0,USP_UNVER,"{""anchor_indices"": [1, 2, 3, 15], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[1, 2, 3, 15]",ToA,Huber-IRLS,False,160.445,0.2682,0.7351
+Unverified-USP,72,0,USP_UNVER,"{""anchor_indices"": [4, 1, 12, 11], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[4, 1, 12, 11]",ToA,Huber-IRLS,False,157.67,0.1198,0.5898
+Unverified-USP,73,0,USP_UNVER,"{""anchor_indices"": [2, 0, 7, 15], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[2, 0, 7, 15]",ToA,Huber-IRLS,False,221.731,0.1065,0.5755
+Unverified-USP,74,0,USP_UNVER,"{""anchor_indices"": [11, 7, 1, 2], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[11, 7, 1, 2]",ToA,Huber-IRLS,False,203.028,0.1532,0.5848
+Unverified-USP,75,0,USP_UNVER,"{""anchor_indices"": [6, 4, 1, 11], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[6, 4, 1, 11]",ToA,Huber-IRLS,False,182.421,0.4118,0.8009
+Unverified-USP,76,0,USP_UNVER,"{""anchor_indices"": [6, 1, 7, 0], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[6, 1, 7, 0]",ToA,Huber-IRLS,False,193.995,0.3112,0.7056
+Unverified-USP,77,0,USP_UNVER,"{""anchor_indices"": [14, 12, 11, 9], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[14, 12, 11, 9]",ToA,Huber-IRLS,False,210.006,2.7486,3.7795
+Unverified-USP,77,1,USP_UNVER,"{""anchor_indices"": [13, 10, 15], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[13, 10, 15]",ToA,RANSAC-NLOS,False,378.951,0.691,1.0443
+Unverified-USP,78,0,USP_UNVER,"{""anchor_indices"": [3, 15, 2, 11], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[3, 15, 2, 11]",ToA,Huber-IRLS,False,188.852,0.3073,0.7296
+Unverified-USP,79,0,USP_UNVER,"{""anchor_indices"": [14, 13, 8, 12], ""modality"": ""ToA"", ""solver"": ""Huber-IRLS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,UNSHIELDED,False,"[14, 13, 8, 12]",ToA,Huber-IRLS,False,219.35,0.2417,0.6317
+RA-LOC-Gated,0,0,FASTPATH_CIR,,NA,OK,False,"[14, 1, 0, 15]",ToA,Huber-IRLS,False,28.2,0.3129,0.7452
+RA-LOC-Gated,1,0,FASTPATH_CIR,,NA,OK,False,"[0, 6, 1, 11]",ToA,Huber-IRLS,False,28.2,0.4363,0.8656
+RA-LOC-Gated,2,0,FASTPATH_CIR,,NA,OK,False,"[14, 1, 8, 15]",ToA,Huber-IRLS,False,28.2,1.6359,2.3031
+RA-LOC-Gated,2,1,USP_JSON,"{""anchor_indices"": [9, 12, 13, 10, 11, 2], ""modality"": ""ToA-MS"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_over_deadline,NODE_ENERGY_VIOLATION,True,"[12, 13]",ToA-MS,RANSAC-NLOS,False,178.216,0.4726,0.7539
+RA-LOC-Gated,3,0,FASTPATH_CIR,,NA,OK,False,"[1, 11, 8, 3]",ToA,Huber-IRLS,False,28.2,8.6711,11.8077
+RA-LOC-Gated,3,1,USP_JSON,"{""anchor_indices"": [10, 0, 9, 14], ""modality"": ""ToA"", ""solver"": ""WLS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_faulty_pick,OK,False,"[10, 0, 9, 14]",ToA,WLS,False,213.396,8.0688,10.983
+RA-LOC-Gated,3,2,USP_JSON,"{""anchor_indices"": [4, 12, 6], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[4, 12, 6]",ToA,RANSAC-NLOS,False,378.961,0.5269,0.8044
+RA-LOC-Gated,4,0,FASTPATH_CIR,,NA,OK,False,"[10, 9, 13, 3]",ToA,Huber-IRLS,False,28.2,1.2878,1.8321
+RA-LOC-Gated,4,1,USP_JSON,"{""anchor_indices"": [14, 7, 8], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[14, 7, 8]",ToA,RANSAC-NLOS,False,207.021,0.6826,1.0222
+RA-LOC-Gated,4,2,USP_JSON,"{""anchor_indices"": [15], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,[15],ToA,RANSAC-NLOS,False,424.723,0.7127,1.0517
+RA-LOC-Gated,5,0,FASTPATH_CIR,,NA,OK,False,"[14, 6, 11, 7]",ToA,Huber-IRLS,False,28.2,0.3316,0.7602
+RA-LOC-Gated,6,0,FASTPATH_CIR,,NA,OK,False,"[12, 14, 13, 6]",ToA,Huber-IRLS,False,28.2,0.7943,1.222
+RA-LOC-Gated,6,1,USP_JSON,"{""anchor_indices"": [8, 11, 1], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[8, 11, 1]",ToA,RANSAC-NLOS,False,276.382,0.8851,1.2818
+RA-LOC-Gated,6,2,USP_JSON,,BYPASSED_LATENCY_GUARD,EMPTY_PLAN,True,[10],ToA,RANSAC-NLOS,False,288.682,0.9333,1.334
+RA-LOC-Gated,7,0,FASTPATH_CIR,,NA,OK,False,"[0, 2, 7, 8]",ToA,Huber-IRLS,False,28.2,0.2369,0.6821
+RA-LOC-Gated,8,0,FASTPATH_CIR,,NA,OK,False,"[4, 1, 6, 2]",ToA,Huber-IRLS,False,28.2,0.0833,0.5338
+RA-LOC-Gated,9,0,FASTPATH_CIR,,NA,OK,False,"[1, 13, 15, 4]",ToA,Huber-IRLS,False,28.2,7.6659,10.444
+RA-LOC-Gated,9,1,USP_JSON,"{""anchor_indices"": [2, 0, 6], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[2, 0, 6]",ToA,RANSAC-NLOS,False,228.824,0.4488,0.7481
+RA-LOC-Gated,10,0,FASTPATH_CIR,,NA,OK,False,"[0, 12, 4, 11]",ToA,Huber-IRLS,False,28.2,1.3574,1.9347
+RA-LOC-Gated,10,1,USP_JSON,"{""anchor_indices"": [2, 7, 1], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[2, 7, 1]",ToA,RANSAC-NLOS,False,202.185,0.3335,0.6254
+RA-LOC-Gated,11,0,FASTPATH_CIR,,NA,OK,False,"[4, 10, 3, 0]",ToA,Huber-IRLS,False,28.2,2.6829,3.6932
+RA-LOC-Gated,11,1,USP_JSON,"{""anchor_indices"": [1, 11, 6], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[1, 11, 6]",ToA,RANSAC-NLOS,False,198.554,0.5725,0.8931
+RA-LOC-Gated,12,0,FASTPATH_CIR,,NA,OK,False,"[2, 7, 6, 0]",ToA,Huber-IRLS,False,28.2,2.2909,3.1662
+RA-LOC-Gated,12,1,USP_JSON,"{""anchor_indices"": [3, 14, 15], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[3, 14, 15]",ToA,RANSAC-NLOS,False,231.618,0.3294,0.6201
+RA-LOC-Gated,13,0,FASTPATH_CIR,,NA,OK,False,"[6, 0, 4, 15]",ToA,Huber-IRLS,False,28.2,0.2661,0.6643
+RA-LOC-Gated,14,0,FASTPATH_CIR,,NA,OK,False,"[2, 3, 0, 15]",ToA,Huber-IRLS,False,28.2,0.1586,0.5823
+RA-LOC-Gated,15,0,FASTPATH_CIR,,NA,OK,False,"[14, 0, 2, 3]",ToA,Huber-IRLS,False,28.2,0.5121,0.9117
+RA-LOC-Gated,15,1,USP_JSON,"{""anchor_indices"": [15, 4, 8, 13, 6, 5, 11], ""modality"": ""ToA-MS"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_over_deadline,NODE_ENERGY_VIOLATION,True,"[6, 7]",ToA-MS,RANSAC-NLOS,False,220.78,0.5589,0.851
+RA-LOC-Gated,16,0,FASTPATH_CIR,,NA,OK,False,"[1, 11, 6, 7]",ToA,Huber-IRLS,False,28.2,0.4728,0.9065
+RA-LOC-Gated,16,1,USP_JSON,"{""anchor_indices"": [3, 15, 12, 2], ""modality"": ""ToA"", ""solver"": ""WLS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_faulty_pick,OK,False,"[3, 15, 12, 2]",ToA,WLS,False,223.297,4.7925,6.5315
+RA-LOC-Gated,16,2,USP_JSON,"{""anchor_indices"": [0, 10], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[0, 10]",ToA,RANSAC-NLOS,False,413.316,0.5134,0.7972
+RA-LOC-Gated,17,0,FASTPATH_CIR,,NA,OK,False,"[8, 10, 2, 12]",ToA,Huber-IRLS,False,28.2,5.4927,7.4915
+RA-LOC-Gated,17,1,USP_JSON,"{""anchor_indices"": [6, 15, 4, 9, 0], ""modality"": ""ToA-MS"", ""solver"": ""WLS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_over_budget,NODE_ENERGY_VIOLATION,True,"[4, 9]",ToA-MS,RANSAC-NLOS,False,267.305,0.2894,0.548
+RA-LOC-Gated,18,0,FASTPATH_CIR,,NA,OK,False,"[15, 13, 10, 14]",ToA,Huber-IRLS,False,28.2,1.8585,2.5828
+RA-LOC-Gated,18,1,USP_JSON,"{""anchor_indices"": [true, 1, 2], ""modality"": ""ToA"", ""solver"": ""WLS"", ""use_coop"": false}",INVALID_ANCHOR_ELEMENT_TYPE,EMPTY_PLAN,True,"[6, 11]",ToA,RANSAC-NLOS,False,198.113,0.2408,0.5513
+RA-LOC-Gated,19,0,FASTPATH_CIR,,NA,OK,False,"[4, 0, 11, 3]",ToA,Huber-IRLS,False,28.2,0.1941,0.7276
+RA-LOC-Gated,20,0,FASTPATH_CIR,,NA,OK,False,"[7, 2, 4, 10]",ToA,Huber-IRLS,False,28.2,1.307,1.8545
+RA-LOC-Gated,20,1,USP_JSON,"{""anchor_indices"": [6, 15, 1], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[6, 15, 1]",ToA,RANSAC-NLOS,False,200.944,0.5799,0.8941
+RA-LOC-Gated,21,0,FASTPATH_CIR,,NA,OK,False,"[12, 15, 3, 13]",ToA,Huber-IRLS,False,28.2,3.6253,4.9612
+RA-LOC-Gated,21,1,USP_JSON,"{""anchor_indices"": [9, 14], ""modality"": ""ToA-MS"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": true, ""coop_node_idx"": 2}",VALID_JSON,OK,False,"[9, 14]",ToA-MS,RANSAC-NLOS,True,271.164,0.3451,0.6069
+RA-LOC-Gated,22,0,FASTPATH_CIR,,NA,OK,False,"[0, 3, 6, 8]",ToA,Huber-IRLS,False,28.2,0.4199,0.8089
+RA-LOC-Gated,23,0,FASTPATH_CIR,,NA,OK,False,"[11, 3, 1, 12]",ToA,Huber-IRLS,False,28.2,6.0028,8.1837
+RA-LOC-Gated,23,1,USP_JSON,"{""anchor_indices"": [7, 15, 0], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[7, 15, 0]",ToA,RANSAC-NLOS,False,244.469,0.3113,0.6058
+RA-LOC-Gated,24,0,FASTPATH_CIR,,NA,OK,False,"[12, 3, 5, 8]",ToA,Huber-IRLS,False,28.2,2.3845,3.2898
+RA-LOC-Gated,24,1,USP_JSON,"{""anchor_indices"": [2, 0, 1], ""modality"": ""ToA"", ""solver"": ""WLS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_collinear,OK,False,"[2, 0, 1]",ToA,WLS,False,224.344,1.9114,2.6403
+RA-LOC-Gated,24,2,USP_JSON,"{""anchor_indices"": [4, 7], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[4, 7]",ToA,RANSAC-NLOS,False,440.879,0.2222,0.5237
+RA-LOC-Gated,25,0,FASTPATH_CIR,,NA,OK,False,"[13, 8, 0, 12]",ToA,Huber-IRLS,False,28.2,1.1498,1.6546
+RA-LOC-Gated,25,1,USP_JSON,"{""anchor_indices"": [1, 10], ""modality"": ""ToA-MS"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": true, ""coop_node_idx"": 21}",VALID_JSON,OK,False,"[1, 10]",ToA-MS,RANSAC-NLOS,True,204.511,0.4909,0.769
+RA-LOC-Gated,26,0,FASTPATH_CIR,,NA,OK,False,"[8, 14, 12, 4]",ToA,Huber-IRLS,False,28.2,0.2547,0.6993
+RA-LOC-Gated,27,0,FASTPATH_CIR,,NA,OK,False,"[0, 3, 11, 6]",ToA,Huber-IRLS,False,28.2,0.1215,0.6178
+RA-LOC-Gated,28,0,FASTPATH_CIR,,NA,OK,False,"[8, 3, 9, 15]",ToA,Huber-IRLS,False,28.2,3.6396,4.9815
+RA-LOC-Gated,28,1,USP_JSON,"{""anchor_indices"": [13, 1, 14], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[13, 1, 14]",ToA,RANSAC-NLOS,False,283.464,0.4845,0.7875
+RA-LOC-Gated,29,0,FASTPATH_CIR,,NA,OK,False,"[6, 11, 14, 4]",ToA,Huber-IRLS,False,28.2,0.1362,0.5714
+RA-LOC-Gated,30,0,FASTPATH_CIR,,NA,OK,False,"[12, 8, 14, 7]",ToA,Huber-IRLS,False,28.2,5.7603,7.8547
+RA-LOC-Gated,30,1,USP_JSON,"{""anchor_indices"": [13, 2, 15], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": true, ""coop_node_idx"": 28}",VALID_JSON,OK,False,"[13, 2, 15]",ToA,RANSAC-NLOS,True,224.265,0.7341,1.091
+RA-LOC-Gated,30,2,USP_JSON,"{""anchor_indices"": [4], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,NODE_ENERGY_VIOLATION,True,[9],RSSI,RANSAC-NLOS,False,403.024,0.7716,1.1374
+RA-LOC-Gated,31,0,FASTPATH_CIR,,NA,OK,False,"[7, 0, 11, 6]",ToA,Huber-IRLS,False,28.2,0.15,0.5841
+RA-LOC-Gated,32,0,FASTPATH_CIR,,NA,OK,False,"[13, 8, 1, 15]",ToA,Huber-IRLS,False,28.2,0.1895,0.6368
+RA-LOC-Gated,33,0,FASTPATH_CIR,,NA,OK,False,"[2, 11, 13, 10]",ToA,Huber-IRLS,False,28.2,4.5818,6.2594
+RA-LOC-Gated,33,1,USP_JSON,"{""anchor_indices"": [4, 6, 0], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[4, 6, 0]",ToA,RANSAC-NLOS,False,220.877,0.3182,0.6224
+RA-LOC-Gated,34,0,FASTPATH_CIR,,NA,OK,False,"[4, 13, 2, 0]",ToA,Huber-IRLS,False,28.2,0.6286,1.0082
+RA-LOC-Gated,34,1,USP_JSON,"{""anchor_indices"": [6, 1, 3], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[6, 1, 3]",ToA,RANSAC-NLOS,False,245.836,0.4995,0.8046
+RA-LOC-Gated,35,0,FASTPATH_CIR,,NA,OK,False,"[4, 7, 0, 3]",ToA,Huber-IRLS,False,28.2,0.0771,0.6934
+RA-LOC-Gated,36,0,FASTPATH_CIR,,NA,OK,False,"[1, 11, 15, 2]",ToA,Huber-IRLS,False,28.2,0.5621,0.969
+RA-LOC-Gated,36,1,USP_JSON,"{""anchor_indices"": [0, 4, 6], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[0, 4, 6]",ToA,RANSAC-NLOS,False,235.684,0.4855,0.7976
+RA-LOC-Gated,37,0,FASTPATH_CIR,,NA,OK,False,"[11, 1, 2, 14]",ToA,Huber-IRLS,False,28.2,2.7041,3.7397
+RA-LOC-Gated,37,1,USP_JSON,"{""anchor_indices"": [15, 4, 6], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[15, 4, 6]",ToA,RANSAC-NLOS,False,216.587,0.4797,0.812
+RA-LOC-Gated,38,0,FASTPATH_CIR,,NA,OK,False,"[2, 11, 0, 3]",ToA,Huber-IRLS,False,28.2,0.7663,1.2283
+RA-LOC-Gated,38,1,USP_JSON,"{""anchor_indices"": [4, 5, 7], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[4, 5, 7]",ToA,RANSAC-NLOS,False,219.275,0.746,1.1136
+RA-LOC-Gated,38,2,USP_JSON,"{""anchor_indices"": [1, 6], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[1, 6]",ToA,RANSAC-NLOS,False,391.692,0.6714,1.0006
+RA-LOC-Gated,39,0,FASTPATH_CIR,,NA,OK,False,"[6, 0, 15, 4]",ToA,Huber-IRLS,False,28.2,0.1674,0.5943
+RA-LOC-Gated,40,0,FASTPATH_CIR,,NA,OK,False,"[1, 11, 12, 3]",ToA,Huber-IRLS,False,28.2,5.8078,7.9189
+RA-LOC-Gated,40,1,USP_JSON,"{""anchor_indices"": [0, 1, 2], ""modality"": ""ToA"", ""solver"": ""WLS"", ""use_coop"": true}",INVALID_COOP_DEPENDENCY,EMPTY_PLAN,True,"[2, 0]",ToA,RANSAC-NLOS,False,155.528,0.2814,0.5957
+RA-LOC-Gated,41,0,FASTPATH_CIR,,NA,OK,False,"[1, 3, 0, 15]",ToA,Huber-IRLS,False,28.2,0.4798,0.8871
+RA-LOC-Gated,42,0,FASTPATH_CIR,,NA,OK,False,"[14, 13, 10, 11]",ToA,Huber-IRLS,False,28.2,1.7842,2.4868
+RA-LOC-Gated,42,1,USP_JSON,"{""anchor_indices"": [15, 7, 12], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[15, 7, 12]",ToA,RANSAC-NLOS,False,201.447,0.3852,0.6744
+RA-LOC-Gated,43,0,FASTPATH_CIR,,NA,OK,False,"[0, 6, 9, 7]",ToA,Huber-IRLS,False,28.2,6.8599,9.3468
+RA-LOC-Gated,43,1,USP_JSON,"{""anchor_indices"": [2, 1, 4], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[2, 1, 4]",ToA,RANSAC-NLOS,False,227.031,0.5994,0.9187
+RA-LOC-Gated,43,2,USP_JSON,"{""anchor_indices"": [3, 15, 11], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[3, 15, 11]",ToA,RANSAC-NLOS,False,389.4,0.4843,0.7593
+RA-LOC-Gated,44,0,FASTPATH_CIR,,NA,OK,False,"[6, 15, 2, 7]",ToA,Huber-IRLS,False,28.2,0.1639,0.6614
+RA-LOC-Gated,45,0,FASTPATH_CIR,,NA,OK,False,"[14, 5, 0, 11]",ToA,Huber-IRLS,False,28.2,2.5515,3.5161
+RA-LOC-Gated,45,1,USP_JSON,"{""anchor_indices"": [2, 7, 4], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[2, 7, 4]",ToA,RANSAC-NLOS,False,190.946,0.5842,0.9081
+RA-LOC-Gated,45,2,USP_JSON,"{""anchor_indices"": [6, 15], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[6, 15]",ToA,RANSAC-NLOS,False,374.185,0.5139,0.8069
+RA-LOC-Gated,46,0,FASTPATH_CIR,,NA,OK,False,"[0, 4, 2, 12]",ToA,Huber-IRLS,False,28.2,1.875,2.6099
+RA-LOC-Gated,46,1,USP_JSON,"{""anchor_indices"": [1, 11, 7], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": true, ""coop_node_idx"": 33}",VALID_JSON,OK,False,"[1, 11, 7]",ToA,RANSAC-NLOS,True,192.938,0.5576,0.874
+RA-LOC-Gated,47,0,FASTPATH_CIR,,NA,OK,False,"[6, 5, 1, 4]",ToA,Huber-IRLS,False,28.2,2.2403,3.0963
+RA-LOC-Gated,47,1,USP_JSON,"{""anchor_indices"": [8, 9, 14, 10, 2, 12, 11], ""modality"": ""ToA-MS"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_over_deadline,NODE_ENERGY_VIOLATION,True,"[2, 11]",ToA-MS,RANSAC-NLOS,False,158.934,0.354,0.6197
+RA-LOC-Gated,48,0,FASTPATH_CIR,,NA,OK,False,"[6, 2, 4, 1]",ToA,Huber-IRLS,False,28.2,0.2527,0.6725
+RA-LOC-Gated,49,0,FASTPATH_CIR,,NA,OK,False,"[13, 8, 9, 6]",ToA,Huber-IRLS,False,28.2,3.9482,5.4124
+RA-LOC-Gated,49,1,USP_JSON,"{""anchor_indices"": [14, 2, 4], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": true, ""coop_node_idx"": 32}",VALID_JSON,OK,False,"[14, 2, 4]",ToA,RANSAC-NLOS,True,227.483,0.293,0.5949
+RA-LOC-Gated,50,0,FASTPATH_CIR,,NA,OK,False,"[0, 4, 2, 7]",ToA,Huber-IRLS,False,28.2,0.2871,0.6723
+RA-LOC-Gated,51,0,FASTPATH_CIR,,NA,OK,False,"[6, 1, 4, 2]",ToA,Huber-IRLS,False,28.2,0.4769,0.837
+RA-LOC-Gated,52,0,FASTPATH_CIR,,NA,OK,False,"[4, 15, 3, 2]",ToA,Huber-IRLS,False,28.2,0.2885,0.728
+RA-LOC-Gated,53,0,FASTPATH_CIR,,NA,OK,False,"[13, 12, 8, 9]",ToA,Huber-IRLS,False,28.2,6.6842,9.1069
+RA-LOC-Gated,53,1,USP_JSON,"{""anchor_indices"": [15, 1, 6], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": true, ""coop_node_idx"": 28}",VALID_JSON,OK,False,"[15, 1, 6]",ToA,RANSAC-NLOS,True,196.572,0.2331,0.5313
+RA-LOC-Gated,54,0,FASTPATH_CIR,,NA,OK,False,"[3, 4, 14, 2]",ToA,Huber-IRLS,False,28.2,1.5236,2.1617
+RA-LOC-Gated,54,1,USP_JSON,"{""anchor_indices"": [1, 7], ""modality"": ""ToA-MS"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[1, 7]",ToA-MS,RANSAC-NLOS,False,259.168,0.8584,1.2333
+RA-LOC-Gated,54,2,USP_JSON,"{""anchor_indices"": [8], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,NODE_ENERGY_VIOLATION,True,"[15, 0]",RSSI,RANSAC-NLOS,False,429.691,0.9521,1.3544
+RA-LOC-Gated,55,0,FASTPATH_CIR,,NA,OK,False,"[1, 11, 12, 0]",ToA,Huber-IRLS,False,28.2,1.7651,2.4813
+RA-LOC-Gated,55,1,USP_JSON,"{""anchor_indices"": [0, 1, 2], ""modality"": ""ToA"", ""solver"": ""WLS"", ""use_coop"": false, ""extra"": 1}",UNKNOWN_SCHEMA_KEYS,EMPTY_PLAN,True,"[2, 7]",ToA,RANSAC-NLOS,False,136.979,0.4453,0.763
+RA-LOC-Gated,56,0,FASTPATH_CIR,,NA,OK,False,"[15, 3, 2, 0]",ToA,Huber-IRLS,False,28.2,0.1773,0.746
+RA-LOC-Gated,57,0,FASTPATH_CIR,,NA,OK,False,"[3, 15, 12, 6]",ToA,Huber-IRLS,False,28.2,0.3541,0.7858
+RA-LOC-Gated,58,0,FASTPATH_CIR,,NA,OK,False,"[6, 4, 1, 5]",ToA,Huber-IRLS,False,28.2,2.7913,3.8472
+RA-LOC-Gated,58,1,USP_JSON,"{""anchor_indices"": [11, 3, 2], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[11, 3, 2]",ToA,RANSAC-NLOS,False,188.829,0.258,0.5567
+RA-LOC-Gated,59,0,FASTPATH_CIR,,NA,OK,False,"[11, 15, 9, 2]",ToA,Huber-IRLS,False,28.2,3.8333,5.2423
+RA-LOC-Gated,59,1,USP_JSON,"{""anchor_indices"": [7, 6, 14], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[7, 6, 14]",ToA,RANSAC-NLOS,False,279.53,0.4339,0.7318
+RA-LOC-Gated,60,0,FASTPATH_CIR,,NA,OK,False,"[14, 7, 11, 1]",ToA,Huber-IRLS,False,28.2,0.2606,0.643
+RA-LOC-Gated,61,0,FASTPATH_CIR,,NA,OK,False,"[4, 8, 5, 0]",ToA,Huber-IRLS,False,28.2,1.1121,1.6219
+RA-LOC-Gated,61,1,USP_JSON,"{""anchor_indices"": [1, 12, 6], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[1, 12, 6]",ToA,RANSAC-NLOS,False,234.794,0.5232,0.8575
+RA-LOC-Gated,62,0,FASTPATH_CIR,,NA,OK,False,"[0, 2, 7, 3]",ToA,Huber-IRLS,False,28.2,0.4193,0.8164
+RA-LOC-Gated,63,0,FASTPATH_CIR,,NA,OK,False,"[11, 4, 7, 15]",ToA,Huber-IRLS,False,28.2,0.4667,0.8412
+RA-LOC-Gated,64,0,FASTPATH_CIR,,NA,OK,False,"[1, 15, 9, 2]",ToA,Huber-IRLS,False,28.2,8.6529,11.7824
+RA-LOC-Gated,64,1,USP_JSON,"{""anchor_indices"": [11, 12, 14, 10, 8, 13, 4], ""modality"": ""ToA-MS"", ""solver"": ""WLS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_over_budget,NODE_ENERGY_VIOLATION,True,"[6, 0]",ToA-MS,RANSAC-NLOS,False,226.431,0.3938,0.6605
+RA-LOC-Gated,65,0,FASTPATH_CIR,,NA,OK,False,"[2, 10, 9, 15]",ToA,Huber-IRLS,False,28.2,6.8886,9.3843
+RA-LOC-Gated,65,1,USP_JSON,"{""anchor_indices"": [6, 14, 0], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[6, 14, 0]",ToA,RANSAC-NLOS,False,233.036,0.6507,0.9859
+RA-LOC-Gated,65,2,USP_JSON,"{""anchor_indices"": [1, 8, 12, 11, 4], ""modality"": ""ToA-MS"", ""solver"": ""WLS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_over_budget,NODE_ENERGY_VIOLATION,True,"[11, 7]",ToA-MS,RANSAC-NLOS,False,496.406,0.5506,0.8243
+RA-LOC-Gated,66,0,FASTPATH_CIR,,NA,OK,False,"[8, 6, 10, 4]",ToA,Huber-IRLS,False,28.2,3.4567,4.7344
+RA-LOC-Gated,66,1,USP_JSON,"{""anchor_indices"": [0, 2, 1], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[0, 2, 1]",ToA,RANSAC-NLOS,False,180.986,0.1779,0.4882
+RA-LOC-Gated,67,0,FASTPATH_CIR,,NA,OK,False,"[3, 6, 7, 1]",ToA,Huber-IRLS,False,28.2,0.2515,0.6333
+RA-LOC-Gated,68,0,FASTPATH_CIR,,NA,OK,False,"[15, 2, 12, 4]",ToA,Huber-IRLS,False,28.2,2.284,3.1644
+RA-LOC-Gated,68,1,USP_JSON,"{""anchor_indices"": [5, 8, 9, 14], ""modality"": ""ToA"", ""solver"": ""WLS"", ""use_coop"": false, ""coop_node_idx"": null}",HALLUCINATED_faulty_pick,OK,False,"[5, 8, 9, 14]",ToA,WLS,False,190.067,3.6731,5.0132
+RA-LOC-Gated,68,2,USP_JSON,"{""anchor_indices"": [13, 1], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[13, 1]",ToA,RANSAC-NLOS,False,394.878,0.4942,0.7696
+RA-LOC-Gated,69,0,FASTPATH_CIR,,NA,OK,False,"[1, 12, 0, 8]",ToA,Huber-IRLS,False,28.2,0.1926,0.6123
+RA-LOC-Gated,70,0,FASTPATH_CIR,,NA,OK,False,"[0, 8, 1, 4]",ToA,Huber-IRLS,False,28.2,3.6365,4.9752
+RA-LOC-Gated,70,1,USP_JSON,"{""anchor_indices"": [14, 2], ""modality"": ""ToA-MS"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": true, ""coop_node_idx"": 62}",VALID_JSON,OK,False,"[14, 2]",ToA-MS,RANSAC-NLOS,True,254.255,0.5942,0.8976
+RA-LOC-Gated,71,0,FASTPATH_CIR,,NA,OK,False,"[1, 2, 8, 0]",ToA,Huber-IRLS,False,28.2,0.8132,1.2548
+RA-LOC-Gated,71,1,USP_JSON,"{""anchor_indices"": [3, 6, 15], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[3, 6, 15]",ToA,RANSAC-NLOS,False,213.954,0.4219,0.7249
+RA-LOC-Gated,72,0,FASTPATH_CIR,,NA,OK,False,"[0, 11, 2, 4]",ToA,Huber-IRLS,False,28.2,0.3967,0.7932
+RA-LOC-Gated,73,0,FASTPATH_CIR,,NA,OK,False,"[2, 6, 1, 0]",ToA,Huber-IRLS,False,28.2,0.7183,1.1131
+RA-LOC-Gated,73,1,USP_JSON,"{""anchor_indices"": [7, 15, 14], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": true, ""coop_node_idx"": 20}",VALID_JSON,OK,False,"[7, 15, 14]",ToA,RANSAC-NLOS,True,209.301,0.7146,1.0611
+RA-LOC-Gated,73,2,USP_JSON,"{""anchor_indices"": [4, 13], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[4, 13]",ToA,RANSAC-NLOS,False,359.631,0.7157,1.0471
+RA-LOC-Gated,74,0,FASTPATH_CIR,,NA,OK,False,"[11, 6, 7, 1]",ToA,Huber-IRLS,False,28.2,0.1738,0.5906
+RA-LOC-Gated,75,0,FASTPATH_CIR,,NA,OK,False,"[6, 4, 0, 11]",ToA,Huber-IRLS,False,28.2,0.6413,1.0408
+RA-LOC-Gated,75,1,USP_JSON,"{""anchor_indices"": [1, 9, 15], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[1, 9, 15]",ToA,RANSAC-NLOS,False,220.403,0.5939,0.9255
+RA-LOC-Gated,75,2,USP_JSON,"{""anchor_indices"": [2, 5], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[2, 5]",ToA,RANSAC-NLOS,False,384.286,0.593,0.9
+RA-LOC-Gated,76,0,FASTPATH_CIR,,NA,OK,False,"[11, 2, 8, 0]",ToA,Huber-IRLS,False,28.2,2.6843,3.6918
+RA-LOC-Gated,76,1,USP_JSON,"{""anchor_indices"": [1, 6, 3], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[1, 6, 3]",ToA,RANSAC-NLOS,False,193.248,0.1143,0.4598
+RA-LOC-Gated,77,0,FASTPATH_CIR,,NA,OK,False,"[14, 11, 12, 13]",ToA,Huber-IRLS,False,28.2,0.6064,1.2797
+RA-LOC-Gated,77,1,USP_JSON,"{""anchor_indices"": [9, 15, 10], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[9, 15, 10]",ToA,RANSAC-NLOS,False,233.189,0.6705,1.0191
+RA-LOC-Gated,77,2,USP_JSON,"{""anchor_indices"": [8, 2], ""modality"": ""ToA"", ""solver"": ""RANSAC-NLOS"", ""use_coop"": false, ""coop_node_idx"": null}",VALID_JSON,OK,False,"[8, 2]",ToA,RANSAC-NLOS,False,416.176,0.589,0.8957
+RA-LOC-Gated,78,0,FASTPATH_CIR,,NA,OK,False,"[3, 15, 4, 11]",ToA,Huber-IRLS,False,28.2,0.4669,0.8383
+RA-LOC-Gated,79,0,FASTPATH_CIR,,NA,OK,False,"[13, 15, 8, 14]",ToA,Huber-IRLS,False,28.2,0.0682,0.5859

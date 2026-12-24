@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Split-Plot Shared-Trajectory Variance Decomposition ($100\text{ Scen.}\times 4\text{ Nested Exec.\ Seeds}=400\text{ Trajectories}\times 5\text{ Crossed Cal.}=2{,}000\text{ Eval./Policy}$)}
+\label{tab:vardecomp}
+{\footnotesize\setlength{\tabcolsep}{1.2pt}%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Policy (Metric) & Mean & $\sigma_{\text{tot}}$ & $\sigma_{\text{sc}}$ & $\sigma_{\text{cal}}$ & $\sigma_{\text{exec}}$ & $\sigma_{\text{int}}$ & Sc/Cal/ \\
+ & (\%) & (pp) & (pp) & (pp) & (pp) & (pp) & Ex/In (\%) \\
+\midrule
+\textbf{RA-LOC-Gated} (Comp.) & 91.1 & 6.4 & 3.6 & 4.5 & 2.0 & 1.9 & 32/49/10/9 \\
+\textbf{RA-LOC-Gated} (Cov.) & 90.0 & 5.8 & 3.7 & 3.6 & 2.0 & 1.6 & 41/38/12/8 \\
+RA-LOC-Full (Comp.) & 81.1 & 19.5 & 3.4 & 18.9 & 2.3 & 2.8 & 3/94/1/2 \\
+RA-LOC-Gated-CEM (Comp.) & 88.8 & 6.5 & 3.6 & 4.5 & 2.3 & 1.9 & 31/48/12/9 \\
+Unverified-USP (Comp.) & 79.6 & 4.9 & 2.7 & 0.0 & 4.1 & 0.0 & 30/0/70/0 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\columnwidth}\footnotesize
+Split-plot random-effects EMS decomposition $Y_{s,c,r}=\mu+\alpha_s+\beta_c+\tau_{r(s)}+(\alpha\beta)_{sc}+\epsilon_{s,c,r}$ over all $8{,}000$ rows of \texttt{exp1g\_vardecomp\_raw.csv}: $\sigma_{\text{exec}}$ measures shared physical trajectory variation across execution seeds $r(s)$ (joint planner + ranging RNG) nested within scenario $s$, properly deducted from $\text{MS}_{\text{sc}}$ (verified by calibrator-invariant negative control \texttt{Unverified-USP}: $\sigma_{\text{cal}}=\sigma_{\text{int}}=0.0$\,pp, $\sigma_{\text{sc}}=2.7$\,pp, $\sigma_{\text{exec}}=4.1$\,pp), while $\sigma_{\text{int}}=\sqrt{\sigma_{\text{sc}\times\text{cal}}^2+\sigma_{\text{exec}\times\text{cal}}^2}$ combines threshold-crossing interactions. Note $\sigma_{\text{cal}}$ here has $\text{df}=4$ ($C=5$ calibrators; \texttt{cal\_idx=0} draws $\hat{q}_{0.90}=3.66$ on \texttt{Full}, yielding $47.5\%$ completion and $\sigma_{\text{cal}}=18.9$\,pp vs.\ $2.3$\,pp leave-one-out; see Table~\ref{tab:paired} for the larger 20-calibrator bootstrap audit: $14.9$ vs.\ $11.2$\,pp).
+\end{minipage}
+\end{table}

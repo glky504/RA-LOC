@@ -1,0 +1,42 @@
+\begin{table*}[t]
+\centering
+\caption{Stepwise Guard and Conformal Semantics Decomposition, Multi-Generation CEM Optimizer, and UWB-Inspired Ranging-Level Proxy ($20\text{ Scenarios}\times 5\text{ Splits}$)}
+\label{tab:m2_generality}
+{\footnotesize\setlength{\tabcolsep}{2.3pt}%
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+Assurance Stack / Benchmark Policy & Pln. & Comp.\ (\%) & Region & Pooled & Acc. & Abort / & Viol.\ (Ent./ & Sensor & Calls/node \\
+ & & [2-Src Diag.] & Cov.\ (\%) & Risk (\%) & P95 (m) & $\mathcal{D}$-Abs.\ (\%) & Deadl.\ \%) & $E$ (mJ) & / Lat.\ (ms) \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{(a) Primary Benchmark ($R_{\text{req}}=2.6$\,m): Incomplete Diagnostic vs.\ Complete Multi-Party Guards, $\mathcal{D}$-Abstention Split-CP, and 3-Gen CEM:}} \\
+Unverified-USP (3R, Dual-Stop) & USP & 73.7 $[71.7,75.9]$ & --- & 7.00 & 2.98 & 2.7 / 2.7 & 10.78 / 17.81 & 1064.7 & 1.53 / 297.0 \\
+Single-Node Diag.\ + $\emptyset$-Abort CP & USP & 71.9 $[50.3,84.1]$ & 83.5 & 3.95 & 1.92 & 9.4 / 0.0 & 0.00 / 0.06 & 782.2 & 1.42 / 257.4 \\
+Single-Node Diag.\ + Cond-CP ($\mathcal{D}$-Abs.) & USP & 71.9 $[50.3,84.1]$ & 92.9 & 3.95 & 1.92 & 9.4 / 9.4 & 0.00 / 0.06 & 782.2 & 1.42 / 257.4 \\
+Single-Node Diag.\ + Ext.\ DTM-CP & USP & 32.8 $[0.0,66.2]$ & 93.9 & 3.46 & 1.81 & 9.4 / 60.0 & 0.00 / 0.06 & 782.2 & 1.42 / 257.4 \\
+Multi-Party Guard (Abort) + Cond-CP & USP & 81.5 $[78.8,84.0]$ & 91.3 & 3.64 & 1.89 & 9.8 / 9.8 & 0.00 / 0.00 & 773.0 & 1.29 / 246.5 \\
+RA-LOC-Full (Multi-Party + Det. FB) & USP & 91.7 $[89.2,94.1]$ & 92.4 & 4.17 & 1.94 & 0.0 / 0.0 & 0.00 / 0.00 & 967.3 & 1.34 / 263.1 \\
+\textbf{RA-LOC-Gated (FP + Multi-Party + Det. FB)} & USP & 92.5 $[90.1,94.7]$ & 87.1 & 6.42 & 3.02 & 0.0 / 0.0 & 0.00 / 0.00 & 1072.6 & 0.77 / 172.6 \\
+\cmidrule{1-10}
+Unverified 3-Gen CEM (3R) & CEM & 79.0 $[76.5,81.5]$ & --- & 8.11 & 2.93 & 2.9 / 2.9 & 9.27 / 0.06 & 1444.8 & 1.08 / 181.4 \\
+Single-Node Diag.\ + Cond-CP ($\mathcal{D}$-Abs.) & CEM & 69.8 $[65.8,73.7]$ & 90.3 & 5.14 & 2.39 & 2.1 / 2.1 & 9.22 / 0.00 & 1481.2 & 1.28 / 207.0 \\
+Multi-Party Guard (Abort) + Cond-CP & CEM & 68.4 $[63.5,73.0]$ & 91.5 & 6.06 & 2.50 & 17.4 / 17.4 & 0.00 / 0.00 & 1247.1 & 1.23 / 190.4 \\
+RA-LOC-Full (Multi-Party + Det. FB) & CEM & 62.0 $[45.8,78.3]$ & 94.3 & 4.12 & 1.65 & 0.0 / 0.0 & 0.00 / 0.00 & 1495.2 & 1.32 / 210.2 \\
+\textbf{RA-LOC-Gated (FP + Multi-Party + Det. FB)} & CEM & 85.4 $[81.9,88.3]$ & 92.5 & 4.94 & 2.26 & 0.0 / 0.0 & 0.00 / 0.00 & 1154.1 & 0.73 / 134.9 \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{(b) Synthetic UWB-Inspired Ranging-Level Proxy ($R_{\text{req}}=1.50$\,m, Stress Allowances $B_{\text{node}}=2.55$\,mJ, $B_{\text{anc}}=28$\,mJ, $D_i=280$\,ms, Peer NLOS):}} \\
+Static-WLS (4-Nearest) & None & 29.9 $[27.9,32.0]$ & --- & 70.06 & 5.38 & 0.0 / 0.0 & 0.00 / 0.00 & 172.8 & 0.00 / 16.0 \\
+Unverified Planner (3R) & USP & 28.4 $[25.3,31.5]$ & --- & 33.29 & 4.00 & 3.3 / 3.3 & 22.40 / 58.94 & 369.4 & 1.98 / 362.3 \\
+Single-Node Diag.\ + $\emptyset$-Abort CP & USP & 19.2 $[16.1,22.3]$ & 85.5 & 6.63 & 1.39 & 9.2 / 0.0 & 0.00 / 0.06 & 158.2 & 1.68 / 238.8 \\
+Single-Node Diag.\ + Cond-CP ($\mathcal{D}$-Abs.) & USP & 19.2 $[16.1,22.3]$ & 94.6 & 6.63 & 1.39 & 9.2 / 9.2 & 0.00 / 0.06 & 158.2 & 1.68 / 238.8 \\
+CIR-Gated-CtxHeur-RA (Det.) & None & 18.7 $[13.0,24.4]$ & 90.4 & 8.74 & 1.68 & 0.0 / 0.0 & 0.00 / 0.00 & 309.7 & 0.00 / 36.2 \\
+Robust-CtxHeur-RA (Disagree.\ FB) & None & 27.9 $[24.1,31.8]$ & 90.9 & 3.79 & 0.97 & 0.0 / 0.0 & 0.00 / 0.00 & 296.2 & 0.00 / 34.4 \\
+\textbf{RA-LOC-Gated (USP Surrogate)} & USP & 12.6 $[9.6,15.9]$ & 93.4 & 1.46 & 0.58 & 0.0 / 0.0 & 0.00 / 0.00 & 310.1 & 0.81 / 170.0 \\
+\textbf{RA-LOC-Gated (3-Gen CEM)} & CEM & 16.9 $[14.1,19.8]$ & 90.0 & 7.95 & 1.85 & 0.0 / 0.0 & 0.00 / 0.00 & 319.4 & 1.31 / 173.6 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\textwidth}\footnotesize
+Ent.\ Bud.\ counts joint violations across the $N$ target/relay budgets and $M$ shared-anchor budgets ($N+M=96$ ledgers; cooperative relay energy deducts from the relay target's own $B_k$ ledger). \texttt{Unverified-USP (3R, Dual-Stop)} runs up to 3 rounds under $(0.85,0.90)$\,m dual-stop, distinct from the 2-round baseline in Table~\ref{tab:main}. Default \texttt{CEM} rows ($G=3,N_{\text{pop}}=20,\rho_{\text{elite}}=0.25$) share exact scenario and 5-split calibration seeds with Table~\ref{tab:cem_sweep}. \texttt{Single-Node Diag.} is an incomplete diagnostic control (not a published baseline); Cond-CP ($\mathcal{D}$-Abs.) matches DTM-CP identically ($\max|\Delta|=0$) on zero-abort RA-LOC rows.
+\end{minipage}
+\end{table*}

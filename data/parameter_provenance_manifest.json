@@ -1,0 +1,353 @@
+{
+  "schema_version": "ver1.15",
+  "audit_note": "Strict RFC-8259 JSON manifest classifying all simulation, channel, planner, parser, CSPRNG-nonce request-correlated IPC, multi-session OS-watchdog, and runtime-verifier constants by origin without non-standard Infinity/NaN tokens.",
+  "val10_selection_criterion": {
+    "validation_seeds": "sc_seed = 40000..40009 (10 scenarios disjoint from calibration and benchmark seeds)",
+    "constraints": "val10_pooled_risk <= 0.08 AND val10_calls_per_node <= 1.00",
+    "tie_breaking_rule": "Among candidates achieving maximal val10_completion (0.94125) and minimal val10_calls_per_node (0.71625), stop_res_m forms an identical 3-point plateau {0.65, 0.85, 1.35}; we select the unique interior plateau grid point stop_res_m=0.85 (maximizing two-sided safety margin between the under-stopped cliff 0.45 [0.9350 completion] and the loose residual screen 1.35), stop_scale_m=0.90 (unique maximizer on stop_scale_m), and finite outlier screen max_residual_score_m=1.65 (over 'inf').",
+    "selected_defaults": {
+      "stop_res_m": 0.85,
+      "stop_scale_m": 0.9,
+      "max_residual_score_m": 1.65
+    },
+    "sweep_audit_rows": [
+      {
+        "sweep_parameter": "stop_res_m",
+        "parameter_value": 0.45,
+        "val10_completion": 0.93725,
+        "val10_pooled_risk": 0.0537607269056032,
+        "val10_calls_per_node": 0.9275,
+        "bench20_completion": 0.92375,
+        "bench20_pooled_risk": 0.0640830800405268,
+        "bench20_calls_per_node": 0.925
+      },
+      {
+        "sweep_parameter": "stop_res_m",
+        "parameter_value": 0.65,
+        "val10_completion": 0.94125,
+        "val10_pooled_risk": 0.05235338535112,
+        "val10_calls_per_node": 0.7162499999999999,
+        "bench20_completion": 0.9253750000000004,
+        "bench20_pooled_risk": 0.0642143850334976,
+        "bench20_calls_per_node": 0.765625
+      },
+      {
+        "sweep_parameter": "stop_res_m",
+        "parameter_value": 0.85,
+        "val10_completion": 0.94125,
+        "val10_pooled_risk": 0.05235338535112,
+        "val10_calls_per_node": 0.7162499999999999,
+        "bench20_completion": 0.9253750000000004,
+        "bench20_pooled_risk": 0.0642143850334976,
+        "bench20_calls_per_node": 0.765625
+      },
+      {
+        "sweep_parameter": "stop_res_m",
+        "parameter_value": 1.35,
+        "val10_completion": 0.94125,
+        "val10_pooled_risk": 0.05235338535112,
+        "val10_calls_per_node": 0.7162499999999999,
+        "bench20_completion": 0.9253750000000004,
+        "bench20_pooled_risk": 0.0642143850334976,
+        "bench20_calls_per_node": 0.765625
+      },
+      {
+        "sweep_parameter": "stop_scale_m",
+        "parameter_value": 0.75,
+        "val10_completion": 0.8907500000000002,
+        "val10_pooled_risk": 0.0398814335758555,
+        "val10_calls_per_node": 1.0725,
+        "bench20_completion": 0.8817499999999998,
+        "bench20_pooled_risk": 0.0551834985266541,
+        "bench20_calls_per_node": 1.0612499999999998
+      },
+      {
+        "sweep_parameter": "stop_scale_m",
+        "parameter_value": 0.9,
+        "val10_completion": 0.94125,
+        "val10_pooled_risk": 0.05235338535112,
+        "val10_calls_per_node": 0.7162499999999999,
+        "bench20_completion": 0.9253750000000004,
+        "bench20_pooled_risk": 0.0642143850334976,
+        "bench20_calls_per_node": 0.765625
+      },
+      {
+        "sweep_parameter": "stop_scale_m",
+        "parameter_value": 1.1,
+        "val10_completion": 0.93625,
+        "val10_pooled_risk": 0.0583354287151118,
+        "val10_calls_per_node": 0.5775,
+        "bench20_completion": 0.9192499999999998,
+        "bench20_pooled_risk": 0.0769423873478097,
+        "bench20_calls_per_node": 0.5825
+      },
+      {
+        "sweep_parameter": "stop_scale_m",
+        "parameter_value": 1.3,
+        "val10_completion": 0.93025,
+        "val10_pooled_risk": 0.0565415821501014,
+        "val10_calls_per_node": 0.525,
+        "bench20_completion": 0.91775,
+        "bench20_pooled_risk": 0.0694550063371356,
+        "bench20_calls_per_node": 0.535625
+      },
+      {
+        "sweep_parameter": "max_res_gate_m",
+        "parameter_value": 1.05,
+        "val10_completion": 0.93875,
+        "val10_pooled_risk": 0.0505689001264222,
+        "val10_calls_per_node": 0.7162499999999999,
+        "bench20_completion": 0.921875,
+        "bench20_pooled_risk": 0.0611075747931253,
+        "bench20_calls_per_node": 0.765625
+      },
+      {
+        "sweep_parameter": "max_res_gate_m",
+        "parameter_value": 1.25,
+        "val10_completion": 0.94075,
+        "val10_pooled_risk": 0.0519022423784328,
+        "val10_calls_per_node": 0.7162499999999999,
+        "bench20_completion": 0.924875,
+        "bench20_pooled_risk": 0.0635362612327553,
+        "bench20_calls_per_node": 0.765625
+      },
+      {
+        "sweep_parameter": "max_res_gate_m",
+        "parameter_value": 1.65,
+        "val10_completion": 0.94125,
+        "val10_pooled_risk": 0.05235338535112,
+        "val10_calls_per_node": 0.7162499999999999,
+        "bench20_completion": 0.9253750000000004,
+        "bench20_pooled_risk": 0.0642143850334976,
+        "bench20_calls_per_node": 0.765625
+      },
+      {
+        "sweep_parameter": "max_res_gate_m",
+        "parameter_value": "+infinity",
+        "val10_completion": 0.94125,
+        "val10_pooled_risk": 0.05235338535112,
+        "val10_calls_per_node": 0.7162499999999999,
+        "bench20_completion": 0.9253750000000004,
+        "bench20_pooled_risk": 0.0642143850334976,
+        "bench20_calls_per_node": 0.765625
+      }
+    ]
+  },
+  "parameters": {
+    "bounded_json_interface_contract": {
+      "category": "three_layer_transport_correlation_and_schema_guard (ver1.15)",
+      "max_ipc_frame_utf8_bytes": 2048,
+      "oversize_detection_buffer_cap_bytes": 2049,
+      "wire_frame_byte_accounting": "2048-byte maximum permitted wire frame includes 17-byte <16-hex-nonce>\\t prefix, UTF-8 JSON body, and trailing \\n; frames exceeding 2048 bytes are aborted immediately upon reaching the 2049-byte detection cap.",
+      "ipc_reply_queue_maxsize": 1,
+      "req_id_csprng_nonce_bits": 64,
+      "req_id_wire_format": "<16-lowercase-hex-csprng-nonce>\\t<utf8-json-body>\\n",
+      "req_id_security_scope": "CSPRNG-nonce request-reply correlation preventing stale/delayed cross-request reply misattribution and stream desynchronization (not a cryptographic origin MAC or payload signature; content validity and safety enforced by JSON Schema + Stage-1 multi-party shield).",
+      "idle_unsolicited_output_policy": "mark_worker_tainted_and_rotate_before_or_after_call",
+      "warm_standby_pool_size": 3,
+      "pool_empty_policy": "wait_up_to_250ms_for_in_progress_async_replenishment_then_inline_cold_spawn_counted_in_wall_ms",
+      "min_fallback_reserve_ms": 34.0,
+      "host_cpython_solver_margin_ms": 10.0,
+      "microbench_paced_inter_call_gap_ms": 25.0,
+      "microbench_burst_inter_call_gap_ms": 0.0,
+      "hybrid_paced_inter_node_gap_ms": 10.0,
+      "hybrid_burst_inter_node_gap_ms": 0.0,
+      "hybrid_independent_os_sessions": 5,
+      "scheduled_vs_effective_fault_mode_note": "exp6e_per_call_events.csv records scheduled_fault_mode (pre-generated identically across all configurations per (scenario_idx, target_idx, round_idx) via rng_flt=default_rng(seed+77000+t)), proposal_missing (True when scheduled_fault_mode=='normal' but planner proposal construction returned None under remaining state/budget; 38/4738 calls = 0.802%), and effective_injected_mode (equals scheduled_fault_mode except those 38 proposal_missing calls mapped to 'oversize_no_newline').",
+      "overrun_cause_tag_note": "Rule-based stage-timer diagnostic classification (not standalone OS profiler causal identification): verifies standby_misses==0 and flags host-side execution or desktop OS scheduling variation when stage0_host_ms + stage1_shield_solver_ms > 18.0 ms or recovery tail exceeds empirical microbench pad.",
+      "canonical_hybrid_violation_column": "hybrid_deadline_viol_rate (host_gateway_wall_ms + sim_radio_airtime_ms > deadline_ms; 5-session brackets report observed min-max ranges across repeated OS sessions on the same 5 scenarios, not 95% CIs or deployment guarantees)",
+      "max_json_payload_chars": 2048,
+      "max_json_nesting_depth": 4
+    },
+    "primary_synthetic_obstacle_benchmark": {
+      "category": "architectural_design_prior",
+      "field_size_m": 100.0,
+      "default_n_targets": 80,
+      "default_n_anchors": 16,
+      "obstacle_origin_box_m": "[10, 90 - w] x [10, 90 - h] (exact match to wsn_env.py:185-186)",
+      "target_sampling": "rejection sampling on [6, 94]^2 outside 0.5 m obstacle buffer (unbounded while-loop)",
+      "target_radius_r_req_m": {
+        "value": 2.6,
+        "rationale": "Warehouse pallet/aisle-zone tolerance (~2.5 m aisle); swept in {2.0, 2.6, 3.2} m in Exp 6B."
+      },
+      "per_event_node_energy_allowance_b_nom_mj": {
+        "value": 11.5,
+        "rationale": "Per-localization-event energy allowance (NOT total lifetime battery capacity): equals ~0.0005% of a 3V 220mAh CR2032 cell (~2376 J), supporting ~2e5 localization cycles; swept +/-20% ({9.2, 11.5, 13.8} mJ) in Exp 6B."
+      },
+      "default_modalities": {
+        "RSSI": {
+          "name": "RSSI",
+          "e_node_mj": 0.35,
+          "e_anchor_mj": 0.25,
+          "latency_ms": 4.0,
+          "packets": 2,
+          "los_sigma_m": 2.6,
+          "nlos_sigma_m": 2.2,
+          "nlos_bias_scale": 1.15
+        },
+        "ToA": {
+          "name": "ToA",
+          "e_node_mj": 1.15,
+          "e_anchor_mj": 0.95,
+          "latency_ms": 9.0,
+          "packets": 4,
+          "los_sigma_m": 0.45,
+          "nlos_sigma_m": 1.1,
+          "nlos_bias_scale": 1.0
+        },
+        "ToA-MS": {
+          "name": "ToA-MS",
+          "e_node_mj": 2.35,
+          "e_anchor_mj": 1.9,
+          "latency_ms": 17.0,
+          "packets": 8,
+          "los_sigma_m": 0.28,
+          "nlos_sigma_m": 0.65,
+          "nlos_bias_scale": 0.42
+        },
+        "Coop": {
+          "name": "Coop",
+          "e_node_mj": 1.55,
+          "e_anchor_mj": 1.2,
+          "latency_ms": 13.0,
+          "packets": 6,
+          "los_sigma_m": 0.58,
+          "nlos_sigma_m": 0.95,
+          "nlos_bias_scale": 0.7
+        }
+      }
+    },
+    "uwb_inspired_ranging_proxy_benchmark": {
+      "category": "uwb_literature_inspired_synthetic_ranging_proxy (NOT waveform CM7/CM8 or hardware validation)",
+      "literature_measured_reference": {
+        "citation": "Polonelli et al., Proc. IEEE SAS, pp. 1-6, 2022",
+        "dw3000_avg_active_power_mw": 55.0,
+        "dw3000_bare_dstwr_window_ms": 2.5,
+        "dw3000_bare_radio_energy_mj": 0.1375
+      },
+      "protocol_scaled_assumptions": {
+        "toa_single_slot": "0.1375 mJ bare radio + SPI/MCU/turnaround guard -> 5.2 ms slot, 0.30 mJ tag, 0.24 mJ anchor",
+        "multi_frame_scaling": "RSSI (2 frames, 2.0 ms), ToA-MS (8-frame burst, 12.5 ms), Coop (4-frame peer DS-TWR, 7.5 ms)",
+        "modalities": {
+          "RSSI": {
+            "name": "RSSI",
+            "e_node_mj": 0.09,
+            "e_anchor_mj": 0.06,
+            "latency_ms": 2.0,
+            "packets": 2,
+            "los_sigma_m": 2.2,
+            "nlos_sigma_m": 1.9,
+            "nlos_bias_scale": 1.15
+          },
+          "ToA": {
+            "name": "ToA",
+            "e_node_mj": 0.3,
+            "e_anchor_mj": 0.24,
+            "latency_ms": 5.2,
+            "packets": 3,
+            "los_sigma_m": 0.14,
+            "nlos_sigma_m": 0.72,
+            "nlos_bias_scale": 1.0
+          },
+          "ToA-MS": {
+            "name": "ToA-MS",
+            "e_node_mj": 0.88,
+            "e_anchor_mj": 0.7,
+            "latency_ms": 12.5,
+            "packets": 8,
+            "los_sigma_m": 0.08,
+            "nlos_sigma_m": 0.42,
+            "nlos_bias_scale": 0.45
+          },
+          "Coop": {
+            "name": "Coop",
+            "e_node_mj": 0.42,
+            "e_anchor_mj": 0.34,
+            "latency_ms": 7.5,
+            "packets": 4,
+            "los_sigma_m": 0.2,
+            "nlos_sigma_m": 0.65,
+            "nlos_bias_scale": 0.72
+          }
+        }
+      },
+      "author_specified_synthetic_proxies": {
+        "qualitative_inspiration": "Molisch et al., IEEE Trans. Antennas Propag., 2006 (distance-decaying LOS & heavy-tail excess delay)",
+        "field_size_m": 80.0,
+        "clutter_zones": "3 uniform centers in [15, 65]^2 m, boost 1.65 within 16 m, d_decay = 26.0 m",
+        "nlos_excess_bias_law": "Gamma(2.1, 1.05) + 0.35*(1 + 0.008*d)*LogNormal(0.25, 0.55^2) m on BOTH anchor AND peer cooperative links",
+        "feature_proxies": "Label-conditional Beta(4.2, 2.1) vs Beta(2.0, 4.4) (CIR proxy) and Beta(4.4, 1.9) vs Beta(1.9, 4.4) (advisory)",
+        "prior_std_m": 9.0,
+        "budgets_and_deadline": {
+          "node_budget_mj": 2.55,
+          "anchor_budget_mj": 28.0,
+          "deadline_ms": 280.0,
+          "target_radius_r_req_m": 1.5,
+          "scope_note": "Author-specified per-event stress-test allowances for sub-1.5m multi-round ranging, not hardware-calibrated battery limits."
+        }
+      },
+      "sub15m_threshold_overrides": {
+        "stop_res_m": 0.55,
+        "stop_scale_m": 0.55,
+        "coop_res_m": 0.65,
+        "coop_scale_m": 0.65,
+        "max_residual_score_m": 1.2
+      }
+    },
+    "verifier_scale_fim_coop_constants": {
+      "category": "architectural_design_prior (all 6 constants jointly perturbed by -20% and +20% in Exp 6B)",
+      "residual_kappa": 1.85,
+      "fim_trace_cap": 100.0,
+      "uncertainty_floor_sq": 0.04,
+      "min_fim_eigval": 0.04,
+      "coop_eligible_res_m": 0.95,
+      "coop_eligible_scale_m": 1.0
+    },
+    "control_and_solver_timing_constants_ms": {
+      "category": "simulation_cpu_timing_proxies (jointly perturbed by +25% in Exp 6B; fixed proxies for M <= 25)",
+      "rule_cpu_ms": 0.2,
+      "bandit_cpu_ms": 0.45,
+      "json_parse_cpu_ms": 0.15,
+      "shield_base_cpu_ms": 0.35,
+      "shield_fallback_extra_cpu_ms": 0.3,
+      "certify_cpu_ms": 0.25,
+      "min_fallback_reserve_ms": 34.0,
+      "solver_cpu_ms": {
+        "WLS": 0.45,
+        "Huber-IRLS": 0.85,
+        "RANSAC-NLOS": 2.4
+      }
+    },
+    "proposal_planners": {
+      "usp_surrogate": {
+        "name": "USP-Stochastic-Profile",
+        "latency_mean_ms": 165.0,
+        "latency_std_ms": 30.0,
+        "edge_compute_ms": 140.0,
+        "edge_energy_mj": 45.0,
+        "semantic_accuracy": 0.88,
+        "heuristic_hit_rate": 0.88,
+        "hallucination_rate": 0.16,
+        "schema_error_rate": 0.03,
+        "latency_dist": "normal",
+        "latency_lognorm_sigma": 0.6,
+        "force_pure_cir_on_miss": 0
+      },
+      "multigen_cem_optimizer": {
+        "name": "MultiGen-CEM-Optimizer",
+        "n_generations": 3,
+        "pop_size": 20,
+        "elite_frac": 0.25,
+        "smoothing_alpha": 0.7,
+        "latency_lognorm_median_ms": 112.0,
+        "latency_lognorm_sigma": 0.28,
+        "edge_compute_ms": 95.0,
+        "edge_energy_mj": 32.0,
+        "soft_energy_penalty": 1.45,
+        "soft_time_penalty": 0.045,
+        "json_glitch_rate": 0.025,
+        "scale_cost_by_evals": 0
+      }
+    }
+  }
+}

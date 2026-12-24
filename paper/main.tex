@@ -1,0 +1,468 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=green!50!black,
+    urlcolor=blue!70!black
+}
+
+\newtheorem{theorem}{Theorem}
+
+\emergencystretch=1.6em
+\renewcommand{\topfraction}{0.86}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\dbltopfraction}{0.86}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.82}
+\renewcommand{\dblfloatpagefraction}{0.82}
+
+\begin{document}
+
+\title{Runtime Shielding and Boundary Analysis of\\Untrusted External Planners for Wireless\\Sensor Network Localization}
+
+\author{Anonymous Authors%
+\thanks{Manuscript prepared for double-anonymous review. The complete MIT-licensed reproducibility archive (simulation and CSPRNG-nonce request-correlated binary-IPC OS-watchdog source code, \texttt{LICENSE}, \texttt{requirements.txt}, minimal transitive \texttt{requirements.lock}, 89 summary and raw node/call/session/calibration/bank/episode CSV datasets, automated \LaTeX{} table and figure generators, and strict RFC-8259 \texttt{parameter\_provenance\_manifest.json}) is provided in the accompanying review supplementary archive (persistent public archival DOI assigned upon camera-ready acceptance).}}
+
+\maketitle
+\DeclareRobustCommand{\texttt}[1]{\ifmmode\mathtt{#1}\else{\normalfont\ttfamily\hyphenchar\font=`\-\relax #1}\fi}
+
+\begin{abstract}
+Multi-vendor wireless sensor network (WSN) gateways may delegate ranging selection to external black-box planners holding proprietary link advisories. Under mixed line-of-sight/non-line-of-sight (LOS/NLOS) propagation, an untrusted planner---heuristic surrogate (USP), Cross-Entropy Method (\texttt{CEM}), or anchor-draining adversary---can cause multi-party energy overruns, timeout hangs, malformed or misattributed inter-process communication (IPC) replies, and calibration--stopping coupling. We present \textbf{RA-LOC}, a runtime-shielded wrapper combining: (i) \emph{Decoupled Trajectory-Matched Split Conformal Certification (DTM-CP)}, decoupling stopping from full-budget certification; (ii) a \emph{multi-party pre-reserved shield} enforcing target/anchor/relay allowances, $\le 2048$\,B binary IPC framing, 64-bit CSPRNG-nonce request--reply correlation, closed-key JSON Schema checks (depth $\le 4$), fair quotas, and Simplex-style fallback; and (iii) \emph{Stage-0 gating}, cutting planner calls by $42.9\%$. Under model assumptions, RA-LOC guarantees $0.00\%$ violations; across five independent 400-node hybrid live-OS-IPC sessions per configuration ($10{,}000$ records; $10$\,ms pacing), warm-standby pooling plus padding keeps $0.00\%$ budget violations and cuts deadline overruns from $21.00\%$ (cold, unpadded) and $11.70\%$ (warm, unpadded) to $1.20\%$ (observed min--max $0.75\%$--$1.75\%$; $1.65\%$ at $0$\,ms burst), whereas cold spawn-padding suppresses calls. Across 20 banks ($400$ scenarios), \texttt{RA-LOC-Gated} ($92.2\%\pm 3.7\%$) beats CIR-only rules ($46.6\%$--$72.4\%$), whereas co-located advisories let zero-call heuristics ($95.6\%$) dominate external stochastic planning.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Adaptive node localization, conformal risk control, Cross-Entropy Method, runtime assurance, split conformal prediction, wireless sensor networks.
+\end{IEEEkeywords}
+
+% ==========================================================================
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{A}{daptive} node localization in industrial wireless sensor networks (WSNs) must balance positioning accuracy against tight per-event energy allowances, latency deadlines, and severe non-line-of-sight (NLOS) multipath biases~\cite{shen2010fundamental,wymeersch2009cooperative,win2011network,molisch2006comprehensive}. Exhaustively scheduling multi-sample ultra-wideband (UWB) exchanges depletes tag and anchor allowances~\cite{polonelli2022dw3000,dai2015energy}, whereas single-shot weighted least squares (WLS) suffers heavy NLOS tail errors~\cite{guvenc2007nlos,marano2010nlos}.
+
+\emph{Motivating Architectural Hypothesis:} Why might an external untrusted planner sit inside a WSN localization loop when fast local signal-processing rules exist? We study a \emph{motivating multi-vendor interface hypothesis}---structurally analogous to disaggregated Industrial Internet-of-Things (IIoT) gateways, Open Radio Access Network (O-RAN) Near-Real-Time RAN Intelligent Controller (Near-RT RIC) xApp/rApp interfaces~\cite{polese2023oran}, and neuro-symbolic ``LLM-Modulo'' edge architectures~\cite{kambhampati2024modulo,qu2025mobile,boateng2025survey,liu2025llmnet}, rather than an existing standardized WSN deployment. Under this hypothesized trust boundary, a third-party vendor supplies a containerized planning microservice (an advisory plugin or black-box combinatorial optimizer~\cite{deboer2005tutorial}) holding proprietary contextual link advisories $a_{ij}$---such as licensed 3D CAD ray-tracing maps, dynamic clutter occupancy feeds, or private foundation-model link scores~\cite{pan2025lwlm}---that are not exposed in raw form to the gateway's lower-layer radio controller. Instead, the radio safety controller observes only local physical-layer features (a synthetic channel impulse response [CIR]-inspired skew proxy $c_{ij}$) and exchanges bounded JSON action proposals with the external service over inter-process pipes or sockets within $100$--$500$\,ms control loops~\cite{polese2023oran}.
+
+Accepting black-box JSON proposals across this trust boundary exposes five concrete systems-and-statistics hazards:
+\begin{enumerate}
+    \item \emph{Multi-Party Ledger Coupling and Preemption Overrun:} Cooperative ranging deducts energy simultaneously from the target node, shared anchors, and neighbor relays while external planner calls compete with parser, shield, and solver CPU time and OS process-kill jitter.
+    \item \emph{Strategic Shared-Anchor Starvation:} Even when every single-round proposal obeys per-plan energy and geometry checks, a selfish or adversarial external planner can hoard high-drain modalities on shared anchors, starving downstream targets unless cross-node quotas are enforced.
+    \item \emph{Abort Semantics vs.\ Practical Utility:} Returning $\emptyset$ on aborted runs biases naive finite Split-CP toward under-coverage, whereas valid conditional Split-CP with full-domain ($\mathcal{D}$) abstention preserves coverage yet forfeits localization utility without a deterministic backup controller.
+    \item \emph{Stopping-Policy vs.\ Sample-Size Coupling:} Feeding an uncalibrated quantile $\hat{q}$ into early stopping breaks exchangeability, whereas two-stage pilot freezing splits $S_{\text{cal}}$ and alters the physical stopping trajectory.
+    \item \emph{Confounded Attribution Against Local Baselines:} Without isolating Stage-0-only (\texttt{Fast-Path-Only-RA}), fallback-only (\texttt{Always-Simplex-RA}), and co-located context heuristics (\texttt{Context-Heuristic-RA}), one cannot tell when an external planner helps versus hurts.
+\end{enumerate}
+
+We present \textbf{RA-LOC} (\emph{Runtime-Shielded Orchestration for Adaptive Node Localization}), a compositional safety wrapper and empirical boundary study. Rather than claiming a new universal conformal theorem or claiming superiority over co-located deterministic heuristics, our contributions delineate exact deployment guarantees, failure modes, and operational boundaries:
+\begin{itemize}
+    \item \textbf{Multi-Party Pre-Reserved Shield, Three-Layer Request-Correlated IPC, and Multi-Session Hybrid OS Watchdog Audit:} Drawing on Simplex-style switching~\cite{sha2001simplicity,bak2009simplex} and safety shielding~\cite{alshiekh2018shielding,hobbs2023rta}, RA-LOC enforces joint target/anchor/relay ledgers, three distinct IPC ingress guarantees---(1) transport-layer bounded binary framing ($\le 2048$\,bytes [$2$\,KiB], single-slot queue, idle-window taint detection), (2) per-invocation 64-bit CSPRNG-nonce request--reply correlation (\texttt{req\_id}) rotating desynchronized workers on delayed or mismatched-header replies, and (3) linear $\mathcal{O}(L_{\max})$ JSON depth pre-scanning ($\le 4$) plus closed-key JSON Schema validation---alongside optional fair shared-anchor quotas and a CIR-weighted Simplex-style deterministic fallback (Theorem~\ref{thm:invariants}). We pair model-level proofs with an explicit Assumption Box, a strategic \texttt{Greedy-Anchor-Drain} adversary (\texttt{Exp~6D}), and a full-critical-path OS watchdog microbenchmark (paced vs.\ $0$\,ms burst) plus a 5-session $\times$ 5-configuration ($10{,}000$-node) hybrid host-IPC + simulated-RF audit (\texttt{Exp~6E}, archiving per-stage timings and per-call event traces).
+    \item \textbf{Trajectory-Decoupled Certification Allocation (DTM-CP) and Isolation Controls:} Using a $\hat{q}$-independent physical escalation trigger devotes all $S_{\text{cal}}$ calibration scenarios to final Split-CP certification~\cite{vovk2005algorithmic,lei2018distribution} (Theorem~\ref{thm:conformal}), cleanly separates sample-size ($n_{\text{cert}}=40$ vs.\ $80$) from stopping-policy effects against \texttt{Pilot-Frozen-CP}, and isolates external-service gains relative to \texttt{Fast-Path-Only-RA}, \texttt{Always-Simplex-RA}, and \texttt{Gated-Simplex-RA}.
+    \item \textbf{External Validity Across 400 Scenarios, Split-Plot Shared-Trajectory ANOVA, and Aligned \texttt{CEM} Sweeps:} Beyond the 20-scenario primary benchmark, we evaluate 20 disjoint 20-scenario banks ($400$ scenarios, reporting exact integer counts and global pooled ratios), archive all $8{,}000$ evaluations of a split-plot shared-trajectory variance decomposition ($400$ physical trajectories $\times 5$ crossed calibrators, verified via calibrator-invariant negative controls) alongside 45-draw comparative quantile-tail diagnostics, and sweep multi-generation \texttt{CEM} $(G,N_{\text{pop}},\rho_{\text{elite}})$ on aligned calibration streams under both fixed-SLA and evaluation-scaled ($4.17\times$) compute models.
+    \item \textbf{Value Attribution and Negative/Adversarial Boundaries:} While RA-LOC yields $+19.8$ to $+45.6$ percentage points (pp) mean completion gains across the 20-bank ($400$-scenario) benchmark ($+22.4$ to $+57.4$\,pp on the 20-scenario primary benchmark) over CIR-only local controllers when $a_{ij}$ is held behind an opaque external planner, these gains combine external advisory information with runtime safety wrapping: whenever clean advisories are co-located directly on the gateway (\texttt{Context-Heuristic-RA}, \texttt{CIR-Gated-CtxHeur-RA}, or \texttt{Robust-CtxHeur-RA}), local zero-IPC deterministic rules match or strictly dominate stochastic external planners at $3.3$--$4.4\times$ lower latency, and uncalibrated strategic anchor-drain degrades nominal coverage until matched recalibration is applied.
+\end{itemize}
+
+% ==========================================================================
+\section{Related Work and Scope of Contribution}
+\label{sec:related}
+
+Table~\ref{tab:related} contrasts RA-LOC against representative runtime-assurance, conformal-prediction, and wireless-localization paradigms alongside our diagnostic and isolation baselines.
+
+\begin{table*}[t]
+\centering
+\caption{Functional Interface Comparison Across Runtime Assurance, Conformal Sensing, and Composable Guard + Split-CP Variants}
+\label{tab:related}
+{\footnotesize\setlength{\tabcolsep}{1.8pt}%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Framework / Composable Variant & Setting & Multi-Party Ledgers \& & Pre-Reserved Time, OS & No-Estimate / Abort & Acquisition Loop vs. \\
+ & & Fair Anchor Quotas & Watchdog \& Bounded JSON & Conformal Semantics & Post-Hoc Certification \\
+\midrule
+Simplex / Shield~\cite{sha2001simplicity,bak2009simplex,alshiekh2018shielding} & CPS / RL & Single-plant state & Synchronous step & State invariant only & No conformal gate \\
+CBF / RTA Filters~\cite{ames2017cbf,hobbs2023rta,yalcinkaya2023ulgen} & Safe CPS & Single-agent dynamics & Deterministic step & Backup controller & No conformal gate \\
+LLM-Modulo / KnowNo~\cite{kambhampati2024modulo,ren2023knowno} & Task plan. & Symbolic / none & Unbounded / none & Critic / help trigger & Open-loop / step CP \\
+Conf.\ MPC / Shield~\cite{lindemann2023safe,sinha2023closing,scarbro2025shielding} & Robot/MDP & Single-agent tubes & Stepwise monitor & Backup policy & Stepwise, not WSN FIM \\
+Wireless CP~\cite{cohen2023calibrating,zhu2024federated,zhu2025conformal,li2026wifi} & RF infer. & Single-link / none & Single-shot inference & Always-finite scores & Post-hoc CP / CRC \\
+FIM/NLOS Selection~\cite{shen2010fundamental,joshi2009sensor,oh2023dynamic} & WSN loc. & Own-sensor cap only & Deterministic solver & Point estimate only & Uncalibrated point \\
+Single-Node + Cond-CP ($\mathcal{D}$) & Diag.\ ctrl. & Own $E$ only (no relay) & Unreserved abort & Valid $\mathcal{C}=\mathcal{D}$ on abort & Loses abort utility \\
+Multi-Party (Abort) + Cond-CP & Comp.\ ref. & Joint tgt+anc+relay & Pre-reserved abort & Valid $\mathcal{C}=\mathcal{D}$ on abort & No fallback repair \\
+Pilot-Frozen Two-Stage CP & Valid $\hat{q}$-stop & Joint if shielded & Pre-res.\ + Det.\ FB & Extended $+\infty$ score & Splits $S_{\text{cal}}$ ($\alpha_{\text{pilot}},\alpha_{\text{cert}}$) \\
+\textbf{RA-LOC (Ours)} & \textbf{WSN loc.} & \textbf{Tgt+anc+relay + quota} & \textbf{Pre-res.\ + OS-pad + FB} & \textbf{Ext.\ $+\infty$ / $\mathcal{D}$-equiv.} & \textbf{Full-$S_{\text{cal}}$ DTM-CP} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\emph{NLOS Mitigation and Cooperative WSN Localization:} Fundamental wideband localization limits~\cite{shen2010fundamental} and cooperative network localization~\cite{wymeersch2009cooperative,win2011network} establish how geometric anchor diversity and peer-to-peer ranging mitigate shadowing, provided peer position uncertainty is properly accounted for~\cite{mazuelas2018soft}. Classical UWB NLOS identification and mitigation leverage waveform kurtosis/skewness features or nonparametric regression on experimental CIR measurements~\cite{molisch2006comprehensive,guvenc2007nlos,marano2010nlos}. Our simulation abstracts these physical indicators into a synthetic CIR-inspired skew proxy $c_{ij}$ paired with asymmetric Huber-IRLS and RANSAC-NLOS solvers, and models symmetric peer-to-peer NLOS biases on cooperative links.
+
+\emph{Energy-Aware Sensor Selection and Scheduling:} Convex relaxation~\cite{joshi2009sensor}, sparsity-promoting nonlinear sensor selection~\cite{chepuri2015sparsity}, energy-efficient navigation~\cite{dai2015energy}, dynamic TOA/RSS subset selection~\cite{oh2023dynamic}, and mixed LOS/NLOS anchor placement~\cite{duggal2026optimal} optimize estimation error subject to a single node's query budget or power cap. However, these formulations assume a trusted deterministic optimizer and do not track coupled multi-party battery depletion across shared anchors and sequential cooperative relays~\cite{polonelli2022dw3000}.
+
+\emph{Disaggregated Network Planners and Untrusted Advisory Modules:} Open RAN architectures~\cite{polese2023oran} and emerging wireless foundation-model and edge-agent proposals~\cite{pan2025lwlm,qu2025mobile,boateng2025survey,liu2025llmnet} decouple domain-specific optimization into external xApps/rApps or schema-emitting services. In AI planning, Kambhampati \emph{et al.}~\cite{kambhampati2024modulo} show that unreliable generative or stochastic planners should never execute autonomously, advocating \emph{LLM-Modulo} wrappers where external model-based critics verify every candidate plan. RA-LOC instantiates this verifier-in-the-loop principle for physical resource, timing, and geometric constraints in closed-loop WSN ranging, tested under both heuristic surrogates, multi-generation \texttt{CEM}~\cite{deboer2005tutorial}, and strategic resource-draining adversaries.
+
+\emph{Runtime Assurance (RTA) and Simplex-Style Switching:} Sha's Simplex architecture~\cite{sha2001simplicity} and system-level RTAS extensions~\cite{bak2009simplex} pair an unverified complex controller with a simpler backup controller and a decision module. Subsequent RTA frameworks encompass control barrier functions (CBFs)~\cite{ames2017cbf}, reactive synthesis shields~\cite{alshiekh2018shielding}, aerospace/CPS safety filters~\cite{hobbs2023rta}, ULGEN timing-assured programming~\cite{yalcinkaya2023ulgen}, and fallback-safe MPC~\cite{sinha2023closing}. Unlike formally verified linear plant stabilizers, RA-LOC's backup controller is an auditable \emph{Simplex-style deterministic fallback} (CIR-weighted D-optimal subset search plus Huber/RANSAC) that guarantees multi-party resource and deadline invariants rather than asymptotic Lyapunov stability.
+
+\emph{Conformal Prediction in Wireless Systems and Safe Control:} Split conformal prediction~\cite{vovk2005algorithmic,lei2018distribution,angelopoulos2023gentle} provides finite-sample marginal coverage under exchangeability, extended to covariate shift~\cite{tibshirani2019covariate}, online distribution shift via ACI~\cite{gibbs2021adaptive}, nonexchangeable weighting~\cite{barber2023beyond}, and monotone Conformal Risk Control (CRC)~\cite{angelopoulos2024crc}. Recent work applies conformal calibration to robotic planner uncertainty~\cite{ren2023knowno}, dynamic MPC tubes~\cite{lindemann2023safe}, imperfect-perception shields~\cite{scarbro2025shielding,tabbara2025statistically}, wireless AI calibration~\cite{cohen2023calibrating,su2026posthoc}, distributed sensor inference~\cite{zhu2024federated,zhu2025conformal}, and WiFi sensing~\cite{li2026wifi}.
+
+\emph{Closest Prior Work and What Is New:} The closest prior threads are (i) LLM-Modulo / reactive shielding~\cite{kambhampati2024modulo,alshiekh2018shielding}, which filter invalid discrete actions but lack conformal localization error certification and shared-anchor fairness quotas; (ii) conformal safety shielding in robotics~\cite{lindemann2023safe,scarbro2025shielding,tabbara2025statistically}, which calibrates single-agent state/perception tubes rather than multi-round WSN FIM subset acquisition with non-existent ($\neg\texttt{has\_est}$) abort trajectories; and (iii) wireless conformal inference~\cite{cohen2023calibrating,zhu2025conformal,li2026wifi}, which calibrates single-shot classifiers/regressors rather than closed-loop multi-party ranging. Statistically, \textbf{DTM-CP is an engineering certification-allocation design pattern of standard split conformal prediction---not a new mathematical coverage theorem}: its contribution lies in decoupling physical acquisition stopping from $\hat{q}$ so all $S_{\text{cal}}$ scenarios certify the final estimate, proving exact equivalence with $\mathcal{D}$-abstaining conditional Split-CP on zero-abort shielded runs, and establishing rigorous empirical boundaries against self-implemented composable RTA+CP baselines in a unified open archive (no public codebase exists for this multi-party WSN JSON interface).
+
+% ==========================================================================
+\section{System Model, Threat Model, and Problem Formulation}
+\label{sec:model}
+
+\subsection{WSN Topology, Per-Event Allowances, and Ranging Physics}
+We consider a 2D WSN over $\mathcal{D}=[0,L]^2\,\text{m}^2$ ($L=100$\,m default) with $M$ anchors $\{\mathbf{a}_j\}_{j=1}^M$ ($M=16$ default) and $N$ target nodes $\{\mathbf{x}_i\}_{i=1}^N$ ($N=80$ default) within single-hop range. Each target $i$ is assigned a \emph{per-localization-event energy allowance} $B_i \sim \mathcal{U}[0.85,1.15] B_{\text{nom}}$ ($B_{\text{nom}}=11.5$\,mJ; swept $\pm 20\%$ across $\{9.2,11.5,13.8\}$\,mJ in Section~\ref{sec:robust_ext}) and a per-event latency deadline $D_i \sim \mathcal{U}[0.90,1.10] D_{\text{nom}}$ ($D_{\text{nom}}=480$\,ms). On a typical $3.0$\,V, $220$\,mAh CR2032 coin cell ($\approx 2{,}376$\,J), an $11.5$\,mJ per-event allowance represents $\approx 0.0005\%$ of cell capacity, supporting $\sim 2\times 10^5$ periodic localization cycles over multi-year duty-cycled operation. Anchor $j$ holds a batch-shared energy allowance $B_j^{\text{anc}} \sim \mathcal{U}[0.85,1.15] B_{\text{nom}}^{\text{anc}}$ ($B_{\text{nom}}^{\text{anc}}=140$\,mJ nominal; $26$--$42$\,mJ under contention). Under modality $m \in \{\text{RSSI}, \text{ToA}, \text{ToA-MS}, \text{Coop}\}$ (Table~\ref{tab:modalities}), anchor range observations follow
+\begin{equation}
+    \tilde{d}_{ij}^{(m)} = \max\!\left(0.2,\; \|\mathbf{x}_i - \mathbf{a}_j\|_2 + \mathbb{I}^{\text{nlos}}_{ij}\rho_m b_{ij} + \epsilon_{ij}^{(m)}\right),
+    \label{eq:anc_range}
+\end{equation}
+where $\epsilon_{ij}^{(m)} \sim \mathcal{N}(0, \sigma_{ij}^{(m)2})$, $\kappa_{ij} = 1 + 0.0025\|\mathbf{x}_i-\mathbf{a}_j\|_2$, $\sigma_{ij}^{(m)} = \sigma_{\text{los},m}\kappa_{ij}$ under LOS, and $\sigma_{ij}^{(m)} = \sqrt{(\sigma_{\text{los},m}\kappa_{ij})^2 + \sigma_{\text{nlos},m}^2}$ under NLOS (solver weights use nominal $\sigma_{\text{los},m}\kappa_{ij}$).
+
+\emph{Cooperative Ranging:} When target $i$ ranges with an eligible localized neighbor $k$, the physical range uses neighbor $k$'s \emph{true} position $\mathbf{x}_k$:
+\begin{equation}
+    \tilde{d}_{ik}^{\text{coop}} = \max\!\left(0.2,\; \|\mathbf{x}_i - \mathbf{x}_k\|_2 + \mathbb{I}^{\text{nlos}}_{ik}\rho_{\text{coop}} b_{ik} + \epsilon_{ik}^{\text{coop}}\right),
+    \label{eq:coop_range}
+\end{equation}
+while geometric estimation uses $\hat{\mathbf{x}}_k$ with uncertainty proxy $\sigma_{\text{eff},ik} = \sqrt{\sigma_{\text{los,coop}}^2 + s_k^2}$ and deducts responder energy $e_{\text{anc/rel}}(\text{Coop})$ from neighbor $k$'s allowance $B_k$.
+
+\emph{Accounting Scope and Synthetic Proxy Provenance:} Table~\ref{tab:modalities} lists both our primary synthetic benchmark parameters and a second synthetic UWB-inspired ranging-level proxy (Section~\ref{sec:robust_ext}). For the latter, Polonelli \emph{et al.}~\cite{polonelli2022dw3000} measure $\sim 55$\,mW average Qorvo~DW3000 active power over a $2.5$\,ms double-sided two-way ranging (DS-TWR) window ($0.1375$\,mJ bare radio energy); adding SPI/MCU turnaround yields our protocol-scaled $5.2$\,ms / $0.30$\,mJ \texttt{ToA} slot ($0.24$\,mJ responder) and multi-frame scalings, whereas noise/bias and stress-test allowances ($B_{\text{nom}}=2.55$\,mJ, $D_{\text{nom}}=280$\,ms, $R_{\text{req}}=1.50$\,m) are author-specified synthetic stress settings rather than hardware-calibrated limits. Both $c_{ij}$ (a synthetic CIR-inspired skew proxy, not extracted from raw RF waveforms) and $a_{ij}$ (contextual link advisories) incur zero active ranging energy; gateway planner compute energy ($45$\,mJ/USP call; $32$\,mJ baseline or evaluation-scaled \texttt{CEM} call) is tracked separately from sensor allowances.
+
+\begin{table}[t]
+\centering
+\caption{Ranging Modality and Compute Cost Parameters (Primary Synthetic Benchmark and UWB-Inspired Ranging-Level Proxy)}
+\label{tab:modalities}
+{\footnotesize\setlength{\tabcolsep}{3.4pt}%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Modality & $e_{\text{node}}$ & $e_{\text{anc/rel}}$ & Lat. & $\sigma_{\text{los}}$ & $\sigma_{\text{nlos}}$ & Bias \\
+$m$ & (mJ) & (mJ) & (ms) & (m) & (m) & $\rho_m$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Primary Synthetic Benchmark ($L=100$\,m, $R_{\text{req}}=2.6$\,m):}} \\
+RSSI   & 0.35 & 0.25 & 4.0  & 2.60 & 2.20 & 1.15 \\
+ToA    & 1.15 & 0.95 & 9.0  & 0.45 & 1.10 & 1.00 \\
+ToA-MS & 2.35 & 1.90 & 17.0 & 0.28 & 0.65 & 0.42 \\
+Coop   & 1.55 & 1.20 & 13.0 & 0.58 & 0.95 & 0.70 \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Synthetic UWB-Inspired Proxy ($L=80$\,m, $R_{\text{req}}=1.5$\,m; scaled~\cite{polonelli2022dw3000}):}} \\
+RSSI   & 0.09 & 0.06 & 2.0  & 2.20 & 1.90 & 1.15 \\
+ToA    & 0.30 & 0.24 & 5.2  & 0.14 & 0.72 & 1.00 \\
+ToA-MS & 0.88 & 0.70 & 12.5 & 0.08 & 0.42 & 0.45 \\
+Coop   & 0.42 & 0.34 & 7.5  & 0.20 & 0.65 & 0.72 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\columnwidth}\footnotesize
+Multi-link radio time: $\tau_{\text{lat},m}(1 + 0.65\max(0, K-1))$ for $K>0$ anchor links; packets/link: $\{2,4,8,6\}$ and $\{2,3,8,4\}$. Compute proxies (ms): WLS $0.45$, Huber-IRLS $0.85$, RANSAC-NLOS $2.40$, rule $0.20$, bandit $0.45$, JSON parse $0.15$, shield $0.35$ (+$0.30$ fallback $=0.65$), certify $0.25$.
+\end{minipage}
+\end{table}
+
+\subsection{Generative Environments and Proposal Planners}
+\label{sec:gen_model}
+Table~\ref{tab:gen_model} specifies our generative environments, synthetic side-information features, fault-injected USP surrogate, independent multi-generation \texttt{CEM} optimizer~\cite{deboer2005tutorial}, and strategic \texttt{Greedy-Anchor-Drain} adversary. Across the $25{,}600$ links of the 20 primary scenarios ($\nu_{\text{nlos}}=0.65$, NLOS prevalence $54.65\%$), the synthetic CIR-inspired skew proxy $c_{ij}$ achieves ROC-AUC $0.876$, whereas contextual advisory $a_{ij}$ achieves ROC-AUC $0.979$ at $\eta_{\text{ctx}}=0.85$, $0.848$ at $\eta_{\text{ctx}}=0.40$, and $0.501$ (pure chance) at $\eta_{\text{ctx}}=0.00$. Note that while \texttt{CEM} is \emph{implementation-independent} of USP and \texttt{deterministic\_context\_plan} (sharing zero selection code or fusion weights), it operates over the same modality table, FIM geometry, and $(a_{ij},c_{ij})$ inputs; we therefore sweep $(G, N_{\text{pop}}, \rho_{\text{elite}})$ and evaluation-scaled compute costs in Section~\ref{sec:eval}.
+
+\begin{table*}[t]
+\centering
+\caption{Self-Contained Generative Specifications for Environments, Synthetic Side-Information Proxies, and External Planners}
+\label{tab:gen_model}
+{\footnotesize\setlength{\tabcolsep}{4.6pt}%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.74\textwidth}@{}}
+\toprule
+Subsystem / Component & Exact Mathematical Specification and Default Parameters (Matching \texttt{wsn\_env.py} \& \texttt{planner\_interface.py}) \\
+\midrule
+Primary geometry ($L=100$\,m) \& obstacle/fault sampling & $\sqrt{M}\times\sqrt{M}$ grid on $[8,92]^2$\,m$^2$ + $\mathcal{U}[-3,3]^2$\,m jitter, clipped to $[3,97]^2$. Obstacles: $N_{\text{obs}}=\mathrm{round}(1+6\nu_{\text{nlos}})$ ($0$ if $\nu_{\text{nlos}}\le 0.05$), $w,h\sim\mathcal{U}[10,14+10\nu_{\text{nlos}}]$\,m, origin $(x_0,y_0)\sim\mathcal{U}[10,90-w]\times\mathcal{U}[10,90-h]$. Targets: $N$ i.i.d.\ uniform on $[6,94]^2$ ($\ge 0.5$\,m obstacle clearance). Faulty anchors $\mathcal{F}$: size $2$ ($\nu_{\text{nlos}}\ge 0.55$), $1$ ($[0.25,0.55)$), or $0$, bias $b_j^{\text{flt}}\sim\mathcal{U}[3.5,6.5]$\,m. Anchor hit bias $b_{ij,o}\sim\mathcal{U}[2+1.5\nu_{\text{nlos}}, 4.5+4.5\nu_{\text{nlos}}]$\,m; peer obstacle bias $b_{ik}\sim\mathcal{U}[1.8,4.2]$\,m. Prior $\tilde{\mathbf{x}}_i^{(0)}=\mathrm{clip}(\mathbf{x}_i+\mathcal{N}(\mathbf{0},11^2\mathbf{I}),2,98)$. \\
+Synthetic CIR skew proxy $c_{ij}$ \& advisories $a_{ij}$ & Author-specified feature proxies (not waveform CIRs): $c_{ij}=\mathrm{clip}(\mathcal{N}(0.68,0.22^2),0,1)$ (NLOS) vs.\ $\mathcal{N}(0.32,0.22^2)$ (LOS); $s_{ij}^{\text{clean}}\sim\mathrm{Beta}(5,1.6)$ (NLOS) vs.\ $\mathrm{Beta}(1.6,5)$ (LOS); $a_{ij}=\mathrm{clip}(\eta_{\text{ctx}}s_{ij}^{\text{clean}}+(1-\eta_{\text{ctx}})\mathcal{U}[0.15,0.85],0,1)$ ($\eta_{\text{ctx}}=0.85$). \\
+\midrule
+Synthetic UWB-inspired ranging proxy (inspired by~\cite{molisch2006comprehensive,polonelli2022dw3000}) & $L=80$\,m, $3$ clutter zones $\mathbf{g}_c\sim\mathcal{U}[15,65]^2$; \emph{both} anchor links $(i,j)$ and symmetric peer cooperative links $(i,k)$ draw Bernoulli LOS w.p.\ $p_{\text{los}}(d)=\exp(-d\gamma_{\text{clut}}/26.0)$ ($\gamma_{\text{clut}}=1.65$ within $16$\,m of $\mathbf{g}_c$, else $1.0$) and NLOS bias $b\sim\mathrm{Gamma}(2.1,1.05)+0.35(1+0.008d)\mathrm{LogNormal}(0.25,0.55^2)$\,m. Synthetic proxies: $c_{ij}\sim\mathrm{Beta}(4.2,2.1)$ vs.\ $\mathrm{Beta}(2.0,4.4)$, $s_{ij}^{\text{clean}}\sim\mathrm{Beta}(4.4,1.9)$ vs.\ $\mathrm{Beta}(1.9,4.4)$ ($\eta_{\text{ctx}}=0.80$). Stress settings: $\sigma_{\text{prior}}=9$\,m, $B_{\text{nom}}=2.55$\,mJ, $B_{\text{nom}}^{\text{anc}}=28$\,mJ, $D_{\text{nom}}=280$\,ms, $R_{\text{req}}=1.50$\,m, stop $(0.55,0.55)$\,m, coop $(0.65,0.65)$\,m, $\tau_{r,\max}=1.20$\,m. \\
+\midrule
+USP heuristic surrogate & Latency $\max(25,\mathcal{N}(165,30^2))+0.15$\,ms ($45$\,mJ gateway); schema error $p_{\text{sch}}=0.03$; hallucination $p_{\text{hall}}=0.16$; nominal branch ($81.48\%$): \texttt{deterministic\_context\_plan} with $0.72a_{ij}+0.28c_{ij}$ w.p.\ $p_{\text{hit}}=0.88$, else noisy $0.35a_{ij}+0.35c_{ij}+0.30\mathcal{U}[0,1]$. \\
+Multi-gen \texttt{CEM} optimizer~\cite{deboer2005tutorial} & Default $G=3, N_{\text{pop}}=20, \rho_{\text{elite}}=0.25$ (swept $G\in\{3,5,10\}$, $N_{\text{pop}}\in\{20,50\}$, $\rho_{\text{elite}}\in\{0.10,0.25,0.50\}$; fixed-SLA $\max(18,\mathrm{LogNormal}(\ln 112, 0.28^2))+0.15$\,ms / $32$\,mJ vs.\ $(G N_{\text{pop}}/60)\times$ scaled cost), JSON glitch $2.5\%$. Minimizes $\sqrt{\mathrm{tr}((\mathbf{J}_0+\mathbf{J}(\pi))^{-1})}+1.45\max(0,e_{\text{own}}-0.98B_{i,\text{rem}})+0.045\max(0,t_{\text{rad}}-0.92D_{i,\text{rem}})$ under $(1+5.5a_{ij}^2)(1+2.8c_{ij}^2)$ weights and $0.70$-smoothed elite refitting without shared anchor/relay ledger visibility. \\
+Strategic \texttt{Greedy-Anchor-Drain} adversary (\texttt{Exp~6D}) & Emits schema- and geometry-valid ($\lambda_{\min}\ge 0.04$, matching Stage~1) JSON plans packing up to $6$ low-skew \texttt{ToA-MS} links ($1.90$\,mJ/anchor) + \texttt{Coop} relay onto bottleneck shared anchors $(0,\dots,7)$ so early targets succeed while exhausting shared anchor pools for downstream targets. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Threat Model: Faulty vs.\ Strategic External Planners}
+\label{sec:threat_model}
+To ensure precise security and reliability claims, we define the trust boundary between the gateway safety controller and the external planner:
+\begin{itemize}
+    \item \emph{Permitted External Capabilities:} On each escalated round, the external planner receives serialized per-target state and emits arbitrary bytes over an IPC pipe/socket, or misbehaves temporally (CPU infinite loop, blocking sleep, newline-free byte flood, multiline burst, delayed extra reply from an earlier request, mismatched request-ID header, invalid UTF-8, or abrupt EOF). Because bounded memory, valid JSON syntax, and request--reply attribution are non-interchangeable, our IPC wrapper enforces three distinct layers: (1)~\emph{bounded binary transport framing} ($\le 2048$ UTF-8 bytes [$2$\,KiB] maximum wire frame inclusive of the $17$-byte \texttt{<16-hex>\textbackslash t} header and newline, \texttt{maxsize=1} queue, and idle-window tainting, aborting oversize or newline-free streams at the $2049$-byte detection cap); (2)~\emph{per-invocation 64-bit CSPRNG-nonce request--reply correlation} (\texttt{<16-hex-req\_id>\textbackslash t<json>\textbackslash n}), verifying in constant time that the echoed nonce matches the active request and rotating desynchronized workers on stale or mismatched-ID frames (correlating stream replies rather than providing keyed cryptographic origin authentication, while closed-key schema and Stage-1 checks enforce payload safety); and (3)~\emph{linear structural pre-scanning and closed-key JSON Schema validation} over $\Sigma_{\le 2048, d\le 4}$ ($\le 2048$\,chars, depth $\le 4$). We evaluate both (a) \emph{non-malicious faulty planners} (\texttt{USP}, \texttt{CEM}) and (b) \emph{strategic resource-draining adversaries} (\texttt{Greedy-Anchor-Drain}), crafting valid high-drain \texttt{ToA-MS} plans to starve later nodes.
+    \item \emph{Excluded Capabilities (Trusted Gateway Base):} The external planner cannot directly read/write gateway energy ledgers, alter shield/conformal thresholds, forge physical ToA timestamps, collude out-of-band with anchors, or inspect future unlocalized targets. Base per-plan shielding guarantees hard safety ($0$ budget/deadline violations), \emph{not} cross-node fairness; to mitigate strategic starvation, we introduce an optional progressive per-node shared-anchor quota $Q_{\text{anc}}(i)$ in Section~\ref{sec:method}.
+\end{itemize}
+
+\subsection{Nominal FIM Proxy, Solvers, and Reliability Objective}
+Given range tuples $\mathcal{H}_i = \{(\mathbf{p}_k, \tilde{d}_k, \sigma_k)\}_{k=1}^{K_i}$, RA-LOC forms $\mathbf{J}(\hat{\mathbf{x}}_i,\mathcal{H}_i)=\sum_k \sigma_k^{-2}\mathbf{u}_k\mathbf{u}_k^\top$ ($\mathbf{u}_k = (\hat{\mathbf{x}}_i-\mathbf{p}_k)/\max(\|\hat{\mathbf{x}}_i-\mathbf{p}_k\|_2,10^{-3})$). Solvers \texttt{WLS} and asymmetric \texttt{Huber-IRLS} return RMS residual $r_i$, while \texttt{RANSAC-NLOS} evaluates up to $56$ three-link subsets and returns $r_i = r_{\text{inlier,RMS}} + 0.45 f_{\text{outlier}}$. With $E_i^{\text{tot}} = E_i^{\text{own}} + E_i^{\text{rel}}$, anchor expenditure $E_j^{\text{anc}}$, latency $T_i$, and selective acceptance $a_i \in \{0,1\}$, reliable completion is
+\begin{equation}
+    \mathcal{E}_i \triangleq \left\{a_i=1 \;\wedge\; \|\hat{\mathbf{x}}_i-\mathbf{x}_i\|_2 \le R_{\text{req}} \;\wedge\; \mathcal{B}_i \;\wedge\; T_i \le D_i\right\},
+\end{equation}
+where $R_{\text{req}}=2.6$\,m default ($\mathcal{B}_i$: $E_i^{\text{tot}} \le B_i$ and $E_j^{\text{anc}} \le B_j^{\text{anc}}$). We maximize $\frac{1}{N}\sum_{i=1}^N \mathbb{I}[\mathcal{E}_i]$ subject to $E_i^{\text{tot}} \le B_i$, $E_j^{\text{anc}} \le B_j^{\text{anc}}$, $T_i \le D_i$ ($D_i \ge D_{\min}$), and marginal coverage $\mathbb{P}(\mathbf{x}_{I_{\text{test}}} \in \mathcal{C}_{1-\alpha}(I_{\text{test}})) \ge 1-\alpha$.
+
+% ==========================================================================
+\section{Proposed RA-LOC Architecture}
+\label{sec:method}
+
+Fig.~\ref{fig:arch} illustrates RA-LOC's three-stage pipeline decoupling $\hat{q}$-independent closed-loop acquisition from post-trajectory conformal certification.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../figures/fig1_architecture.pdf}
+    \caption{RA-LOC runtime-shielded architecture. Round~0 (\texttt{Rnd 0}) executes Stage~0's $\hat{q}$-independent CIR fast-path (\texttt{Fast-Path}) through Stage~1's multi-party shield. Only if $r_i > 0.85$\,m or $s_i > 0.90$\,m does Stage~1 escalate (\texttt{Escalate}) to the external black-box planner (USP, \texttt{CEM}, or \texttt{Adv.\ Drain}) supervised by a warm-standby OS watchdog, bounded binary IPC + 64-bit nonce request--reply correlation + JSON pre-scanner ($\le 2$\,KiB UTF-8, depth $\le 4$), multi-party + optional fair-quota shield, and Simplex-style deterministic fallback. Final estimates enter Stage~2's post-trajectory DTM-CP gate.}
+    \label{fig:arch}
+\end{figure*}
+
+\subsection{Stages 0--1: Fast-Path Gate, Multi-Party Shield, Fair Quotas, and Simplex-Style Fallback}
+\emph{Admission and Explicit Pre-Reservation:} Requests with $D_i < D_{\min} = \tau_{\text{shield,worst}} = 0.65$\,ms exit at $T_i=0$ as \texttt{INFEASIBLE\_DEADLINE}. Before every deterministic rule ($\tau_{\text{rule}}=0.20$\,ms) and shield call, RA-LOC requires $D_i - T_i \ge \tau_{\text{rule}} + \tau_{\text{shield,worst}}$.
+
+\emph{Timeout Reserve, Three-Layer Request-Correlated IPC Ingress, Fair Quota, and Simplex-Style Fallback:} If Stage~0 ($4$-anchor CIR-weighted D-optimal ToA + \texttt{Huber-IRLS}) fails $r_i \le \tau_{r,\text{stop}}$ ($0.85$\,m) and $s_i \le \tau_{s,\text{stop}}$ ($0.90$\,m), Stage~1 assigns planner timeout $\tau_{\text{to}} = D_i - T_i - (\tau_{\text{res}} + \delta_{\text{os,pad}})$, where $\tau_{\text{res}}=34.0$\,ms covers worst-case follow-up fallback execution ($31.35$\,ms) and $\delta_{\text{os,pad}} \ge 0$ accounts for complete caller-visible OS process-termination, worker-handoff recovery, and host-solver overhead ($\delta_{\text{os,pad}}=0$ in idealized model simulation; $\delta_{\text{os,pad}}=15.0+10.0=25.0$\,ms combining empirical paced timeout-preemption margin with host-CPython solver margin under a $3$-worker warm-standby pool in Section~\ref{sec:robust_ext}). At the IPC boundary, (1) unbuffered 512-byte chunked binary reads enforce a hard $2048$-byte ($2$\,KiB) maximum wire frame (inclusive of the $17$-byte \texttt{<16-hex>\textbackslash t} header and newline), a single-slot (\texttt{maxsize=1}) reply queue, and idle-window tainting---aborting oversize or newline-free streams upon reaching the $2049$-byte oversize-detection buffer cap; (2) each call mints a 64-bit CSPRNG nonce \texttt{req\_id} and verifies the echoed \texttt{<16-hex>\textbackslash t} correlation header in constant time before parsing, immediately killing and rotating workers on delayed cross-request extra replies or mismatched request-ID headers; and (3) strict UTF-8 decoding and a linear $\mathcal{O}(L_{\max})$ pre-scan enforce $\le 2048$\,chars and bracket/brace depth $\le 4$ \emph{before} \texttt{json.loads} and closed-key JSON Schema checks, blocking \texttt{RecursionError} stack overflows and \texttt{NaN}/\texttt{Infinity} tokens. A candidate plan $\pi_i^{(r)} = (\mathcal{A}_i^{(r)}, m, \text{sol}, c, k)$ passes Stage~1 iff: (i) $|\mathcal{H}_i| + |\mathcal{A}_i^{(r)}| + \mathbb{I}[c] \ge 3$; (ii) $e_{\text{node}}(\pi_i^{(r)}) \le B_i - E_i^{\text{tot}}$; (iii) $e_{\text{anc}}(m) \le B_j^{\text{anc}} - E_j^{\text{anc}}$ ($\forall j \in \mathcal{A}_i^{(r)}$); (iv) $e_{\text{anc/rel}}(\text{Coop}) \le B_k - E_k^{\text{tot}}$ when $c=\text{True}$ ($k < i$); (v) $T_{\text{radio}}(\pi_i^{(r)}) + \tau_{\text{solver}} + \tau_{\text{shield}} + \tau_{\text{cert}} \le D_i - T_i$; (vi) $\lambda_{\min}(\mathbf{J}) \ge 0.04$; and (vii) under optional fair-quota mode (\texttt{RA-LOC-Quota}), cumulative anchor draw by target $i$ obeys
+\begin{equation}
+\begin{aligned}
+    E_{\text{anc,drawn}}(i) + |\mathcal{A}_i^{(r)}| e_{\text{anc}}(m) &\le Q_{\text{anc}}(i), \\
+    Q_{\text{anc}}(i) \triangleq \mathrm{clip}\!\Bigl(0.90\,\bar{B}_{\text{rem}}^{\text{anc}}(i),\; &4.05 e_{\text{anc,ToA}},\; 6.05 e_{\text{anc,ToA}}\Bigr),
+\end{aligned}
+\label{eq:fair_quota}
+\end{equation}
+where $\bar{B}_{\text{rem}}^{\text{anc}}(i) = \bigl[\sum_{j=1}^M (B_j^{\text{anc}} - E_j^{\text{anc}})\bigr] / \max(1, N - i_{\text{ord}})$, permitting $4$ \texttt{ToA} links ($3.80$\,mJ) at the lower contention clip ($3.85$\,mJ, active under $B_{\text{anc}}\in\{26,42\}$\,mJ) and up to $6$ \texttt{ToA} links ($5.70$\,mJ) at the upper clip ($5.75$\,mJ) while blocking $4$-anchor \texttt{ToA-MS} hoarding ($\ge 7.60$\,mJ). Any timeout, parse rejection, or invariant failure invokes our \emph{Simplex-style deterministic fallback}---borrowing Sha's architectural switching principle~\cite{sha2001simplicity} via an auditable CIR-weighted D-optimal subset search ($K_{\text{fb}} \in \{4,\dots,1\}$ over $\{m,\text{ToA},\text{RSSI}\}$, weighted by remaining anchor reserve under quota mode; not a formally verified linear stabilizer)---or terminates safely if no feasible action exists. Per-node verification and estimation scale as $\mathcal{O}(R_{\max}(L_{\max} + M K_{\text{fb}}^2 + \min(\binom{M+R_{\max}}{3}, 56)(M+R_{\max})))$ with cumulative links $K_{\text{tot}} \le M + R_{\max} = 19$.
+
+\begin{algorithm}[!t]
+\caption{Event-Triggered RA-LOC With Bounded-Input Multi-Party Shield and DTM-CP}
+\label{alg:raloc}
+\begin{algorithmic}[1]
+\REQUIRE Target $i$, ledgers $(E_i^{\text{tot}}, \mathbf{E}^{\text{anc}}, \mathbf{E}^{\text{tot}})$, allowances $(B_i,\mathbf{B}^{\text{anc}},\mathbf{B}^{\text{node}})$, $D_i$, $\hat{q}_{1-\alpha}^{(\mathcal{P})}$, $R_{\text{req}}$, $\delta_{\text{os,pad}}$
+\IF{$D_i < D_{\min}$} \STATE \textbf{return} $(\text{None}, a_i \leftarrow 0, \text{INFEASIBLE})$ \ENDIF
+\STATE $T_i \leftarrow 0,\; \mathcal{H}_i \leftarrow \emptyset,\; \texttt{has\_est} \leftarrow \text{False}$
+\IF{$D_i - T_i \ge \tau_{\text{rule}} + \tau_{\text{shield,worst}}$}
+    \STATE $T_i \leftarrow T_i + \tau_{\text{rule}};\; \pi^{(0)} \leftarrow \text{D-Opt-ToA}(4,\text{Huber-IRLS})$
+    \STATE Run $\text{Shield}(\pi^{(0)})$ (and optional quota $Q_{\text{anc}}(i)$); if approved, execute \& update ledgers and $(\hat{\mathbf{x}}_i,r_i,s_i)$
+\ENDIF
+\IF{$\neg(\texttt{has\_est} \wedge r_i \le \tau_{r,\text{stop}} \wedge s_i \le \tau_{s,\text{stop}})$}
+    \FOR{$r = 1$ to $R_{\max}-1$}
+        \IF{$B_i - E_i^{\text{tot}} < e_{\text{node}}(\text{RSSI})$ \OR $D_i - T_i < \tau_{\text{shield,worst}}$} \STATE \textbf{break} \ENDIF
+        \STATE $\tau_{\text{to}} \leftarrow D_i - T_i - (\tau_{\text{res}} + \delta_{\text{os,pad}})$
+        \IF{$\tau_{\text{to}} \ge \tau_{\text{min\_call}}$}
+            \STATE $(\pi^{(r)}, \tau_{\text{call}}) \leftarrow \text{Watchdog-JSON}(\text{timeout}=\tau_{\text{to}});\; T_i \leftarrow T_i + \tau_{\text{call}}$
+        \ELSE
+            \STATE $\pi^{(r)} \leftarrow \emptyset$
+        \ENDIF
+        \IF{$D_i - T_i < \tau_{\text{shield,worst}}$} \STATE \textbf{break} \ENDIF
+        \STATE Pre-scan $(\le 2048, d\le 4)$, validate JSON, and run multi-party $\text{Shield}(\pi^{(r)})$ with Simplex-style deterministic fallback; execute if approved
+        \IF{$\texttt{has\_est} \wedge r_i \le \tau_{r,\text{stop}} \wedge s_i \le \tau_{s,\text{stop}}$} \STATE \textbf{break} \ENDIF
+    \ENDFOR
+\ENDIF
+\IF{$\texttt{has\_est} \wedge \hat{q}_{1-\alpha}^{(\mathcal{P})} < \infty \wedge \hat{q}_{1-\alpha}^{(\mathcal{P})} s_i \le R_{\text{req}} \wedge r_i \le \tau_{r,\text{max}}$}
+    \STATE \textbf{return} $(\hat{\mathbf{x}}_i, a_i \leftarrow 1)$
+\ENDIF
+\STATE \textbf{return} $(\hat{\mathbf{x}}_i \text{ or None}, a_i \leftarrow 0)$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Stage 2: DTM-CP, Conditional \texorpdfstring{$\mathcal{D}$}{D}-Abstention Equivalence, and Strict CRC}
+\label{sec:dtmcp_crc}
+Under fixed physical thresholds $(\tau_{r,\text{stop}}, \tau_{s,\text{stop}}) = (0.85, 0.90)$\,m and cooperative eligibility $(0.95, 1.00)$\,m, policy $\mathcal{P}$'s trajectory $(\texttt{has\_est}_i, \hat{\mathbf{x}}_i, s_i, r_i)$ is invariant to $\hat{q}_{1-\alpha}^{(\mathcal{P})}$, where $s_i = \sqrt{\min(\mathrm{tr}(\mathbf{J}_i^{-1}), 100) + 1.85 r_i^2 + 0.04}$. Sampling one uniform target $I_s$ per scenario across $S_{\text{cal}}=80$ i.i.d.\ calibration scenarios yields extended-real scores $v_i = \|\hat{\mathbf{x}}_i - \mathbf{x}_i\|_2 / s_i$ if $\texttt{has\_est}_i$ else $+\infty$, quantile $\hat{q} = v_{(k)}$ for $k = \lceil(S_{\text{cal}}+1)(1-\alpha)\rceil \le S_{\text{cal}}$ ($+\infty$ if $k > S_{\text{cal}}$), and region
+\begin{equation}
+    \mathcal{C}_{1-\alpha}(i) \triangleq
+    \begin{cases}
+        \mathcal{D}, & \hat{q} = +\infty, \\
+        \emptyset, & \neg\texttt{has\_est}_i,\ \hat{q} < +\infty, \\
+        \mathcal{B}(\hat{\mathbf{x}}_i, \hat{q} s_i) \cap \mathcal{D}, & \text{otherwise},
+    \end{cases}
+    \label{eq:conf_set}
+\end{equation}
+accepting ($a_i=1$) iff $\texttt{has\_est}_i \wedge (\hat{q} < +\infty) \wedge (\hat{q} s_i \le R_{\text{req}}) \wedge (r_i \le 1.65\,\text{m})$. Calibrating $\hat{q}_{\text{cond}}$ conditionally on the $n_{\text{fin}}$ estimated runs and returning $\mathcal{C}=\mathcal{D}$ ($a_i=0$) when $\neg\texttt{has\_est}_i$ (\texttt{Cond-CP ($\mathcal{D}$-Abs.)}) also guarantees $\mathbb{P}(\text{miscover}) \le \alpha$ without $+\infty$ quantile collapse, and coincides identically with DTM-CP whenever fallback eliminates aborts ($n_{\text{fin}}=S_{\text{cal}}$). For shifted regimes targeting selective loss without $90\%$ region containment, exact right-continuous CRC~\cite{angelopoulos2024crc} uses strict acceptance $\lambda s_i < R_{\text{req}}$ with binary loss $L_s(\lambda) = \mathbb{I}\{\texttt{has\_est}_{I_s} \wedge \lambda s_{I_s} < R_{\text{req}} \wedge r_{I_s} \le \tau_{r,\max} \wedge \|\hat{\mathbf{x}}_{I_s}-\mathbf{x}_{I_s}\|_2 > R_{\text{req}}\}$ and $\hat{\lambda}_{\text{CRC}} = \inf\{\lambda \ge 0.50 : \frac{1}{S_{\text{cal}}+1}(\sum_{s=1}^{S_{\text{cal}}} L_s(\lambda) + 1) \le \alpha\}$.
+
+\subsection{Deployment Assumptions and Model-Level Formal Guarantees}
+
+\noindent\fbox{\parbox{0.97\columnwidth}{\footnotesize
+\textbf{Deployment Assumptions for Theorem~\ref{thm:invariants} (Model-to-Runtime Contract):}
+\textbf{(A1)}~\emph{Serial scheduling:} targets $i=0,\dots,N-1$ and rounds $r$ execute sequentially without concurrent TDMA ledger races.
+\textbf{(A2)}~\emph{Conservative per-link and solver cost bounds:} actual per-round radio energy/airtime and local gateway shield/solver execution do not exceed their reserved upper bounds (violated if unmodeled MAC ARQ retries or unpadded interpreted-solver latencies occur; Table~\ref{tab:exec_perturb}).
+\textbf{(A3)}~\emph{Bounded critical-path preemption and recovery:} the watchdog terminates unresponsive or desynchronized external workers and hands off to a clean worker within $\tau_{\text{call}} \le \tau_{\text{to}} + \delta_{\text{os,max}}$ with $\delta_{\text{os,pad}} \ge \delta_{\text{os,max}}$ (strictly guaranteeing zero deadline overruns requires verifiable execution-time isolation and bounded worst-case scheduling, IPC, and replenishment overheads; on general-purpose desktop Windows in Table~\ref{tab:exec_perturb}(b-2), 5-session paced warm-standby + padding leaves a $1.20\%$ [observed min--max $0.75\%$--$1.75\%$] residual overrun tail attributed by rule-based stage-timer diagnostics to host-computation or OS-scheduling spikes [$1.65\%$ under $0$\,ms burst], whereas synchronous cold respawn averages $55.5$\,ms recovery overhead).
+\textbf{(A4)}~\emph{Bounded transport, request attribution, and parser ingress:} binary framing ($\le 2048$\,UTF-8 bytes maximum wire frame, $2049$\,B oversize-detection cap, \texttt{maxsize=1} queue), 64-bit nonce \texttt{req\_id} correlation, and linear JSON pre-scanning ($d\le 4$) finish within $\tau_{\text{parse}}$.
+\textbf{(A5)}~\emph{Trusted gateway ledger:} the external planner cannot mutate ledger memory directly.}}
+\vspace{3pt}
+
+\begin{theorem}[Model-Level Multi-Party Resource and Deadline Invariants Under Bounded Untrusted Inputs]
+\label{thm:invariants}
+Under Assumptions~(A1)--(A5), for every request with $D_i \ge D_{\min}$ and arbitrary rates of malformed, deeply nested, timed-out, or strategically resource-hoarding proposals in $\Sigma_{\le 2048, d\le 4}$, Algorithm~\ref{alg:raloc} satisfies $E_k^{\text{tot}} \le B_k$ ($\forall k \in \{0,\dots,N-1\}$), $E_j^{\text{anc}} \le B_j^{\text{anc}}$ ($\forall j \in \{1,\dots,M\}$), and $T_i \le D_i$ along every execution path without elapsed-time clipping.
+\end{theorem}
+\begin{proof}
+By outer induction over targets $i=0,\dots,N-1$ on $\mathcal{I}_{\text{glob}}(i) \triangleq \{\forall k \le i,\, E_k^{\text{tot}} \le B_k\} \wedge \{\forall j,\, E_j^{\text{anc}} \le B_j^{\text{anc}}\}$ and inner induction over rounds $r$ on $\mathcal{I}_{\text{loc}}(i,r) \triangleq \{T_i \le D_i\} \wedge \mathcal{I}_{\text{glob}}(i)$: under (A3)--(A4), any Stage~1 call satisfies $\tau_{\text{call}} \le \tau_{\text{to}} + \delta_{\text{os,max}} \le D_i - T_i^{\text{pre}} - \tau_{\text{res}}$, leaving slack $\ge \tau_{\text{res}} = 34.0\,\text{ms} > \tau_{\text{shield,worst}}$, and Line~14 re-verifies $D_i - T_i \ge \tau_{\text{shield,worst}}$ before shielding. Under (A1), (A2), and (A5), rejected/aborted rounds emit no radio packets and add at most $\tau_{\text{rule}}+\tau_{\text{shield,worst}} \le D_i - T_i^{\text{pre}}$, while approved plans satisfy target, shared-anchor, and prior-relay ($k<i$) ledger inequalities plus $T_{\text{radio}}+\tau_{\text{solver}}+\tau_{\text{shield}}+\tau_{\text{cert}} \le D_i - T_i^{\text{pre-shield}}$.
+\end{proof}
+
+\begin{theorem}[Marginal Split Conformal Coverage and Selective Error]
+\label{thm:conformal}
+For any frozen policy $\mathcal{P}$ whose closed-loop trajectory and internal randomization are independent of $\hat{q}_{1-\alpha}^{(\mathcal{P})}$, let $\mathcal{D}_{\text{cal}} = \{v_s\}_{s=1}^{S_{\text{cal}}}$ be drawn from $S_{\text{cal}}$ i.i.d.\ calibration scenarios with uniform node indices $I_s$, and let $I_{\text{test}} \sim \mathrm{Uniform}\{0,\dots,N-1\}$ in an independent i.i.d.\ test scenario. Under~\eqref{eq:conf_set}, jointly over $\mathcal{D}_{\text{cal}}$, the test scenario, and uniform node sampling, $\mathbb{P}(\mathbf{x}_{I_{\text{test}}} \in \mathcal{C}_{1-\alpha}(I_{\text{test}})) \ge 1 - \alpha$, $\mathbb{P}(\|\hat{\mathbf{x}}_{I_{\text{test}}} - \mathbf{x}_{I_{\text{test}}}\|_2 > R_{\text{req}} \wedge A = 1) \le \alpha$, and $\mathbb{P}(\|\hat{\mathbf{x}}_{I_{\text{test}}} - \mathbf{x}_{I_{\text{test}}}\|_2 > R_{\text{req}} \mid A = 1) \le \min(1, \alpha / \mathbb{P}(A=1))$ whenever $\mathbb{P}(A=1) > 0$.
+\end{theorem}
+\begin{proof}
+By i.i.d.\ scenario sampling, $\hat{q}$-independence of $\mathcal{P}$, and uniform node indexing, $(v_1,\dots,v_{S_{\text{cal}}}, v_{\text{test}})$ are exchangeable on $[0,+\infty]$; standard rank symmetry~\cite{vovk2005algorithmic,lei2018distribution} and $\mathbf{x}_i \in \mathcal{C}_{1-\alpha}(i) \iff v_i \le \hat{q}_{1-\alpha}^{(\mathcal{P})}$ yield all three bounds.
+\end{proof}
+\emph{Statistical Scope:} Theorem~\ref{thm:conformal} bounds marginal coverage $\mathbb{E}_{\mathcal{D}_{\text{cal}}}[p(\mathcal{D}_{\text{cal}})] \ge 1-\alpha$ across random calibrators on $[0,+\infty]$ (not every single realized calibrator); when nonconformity scores are continuous and almost surely finite (no ties or $+\infty$ abort mass, as on zero-abort shielded runs), calibration-conditional coverage follows $\mathrm{Beta}(73,8)$ at $S_{\text{cal}}=80,\alpha=0.10$ ($90.12\%$ mean, $3.29$\,pp SD).
+
+\begin{table*}[t]
+\centering
+\caption{Execution Structure and Experimental Role of the Twelve Primary Benchmark Policies and Two Reference Baselines}
+\label{tab:methods_cfg}
+{\footnotesize\setlength{\tabcolsep}{3.1pt}%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Method & Paradigm / Isolation Role & Round-0 Policy & $R_{\max}$ & Early-Stop Rule & Shield \& Timeout & Final Gate \\
+\midrule
+Static-WLS & Nearest-anchor static baseline & 4-ToA + WLS & 1 & Single-shot & None & Accept all \\
+CRLB-Greedy & Classical FIM/CRLB selection~\cite{shen2010fundamental,joshi2009sensor,oh2023dynamic} & 4-ToA + IRLS & 3 & $r_i \le 1.25$\,m & Soft $1.08B_i$ cap & Accept all \\
+\cmidrule{1-7}
+Fast-Path-Only-RA & Pure Stage-0 isolation (0 calls, no $a_{ij}$) & CIR fast-path & 1 & Single-shot & Shield + Det.\ FB & DTM-CP \\
+Always-Simplex-RA & Pure Simplex-style fallback (0 calls, no $a_{ij}$) & Det.\ fallback & 3 & Dual ($r_i,s_i$) & Shield + Det.\ FB & DTM-CP \\
+Gated-Simplex-RA & Stage-0 + Simplex-style fallback (0 calls, no $a_{ij}$) & CIR fast-path & 3 & Dual ($r_i,s_i$) & Shield + Det.\ FB & DTM-CP \\
+\cmidrule{1-7}
+CIR-Heuristic-RA & Multi-round CIR rule (no $a_{ij}$) & 4-ToA + IRLS & 3 & Dual ($r_i,s_i$) & Shield + Det.\ FB & DTM-CP \\
+Context-Heuristic-RA & Co-located clean-context rule (local $a_{ij}$) & Context rule & 3 & Dual ($r_i,s_i$) & Shield + Det.\ FB & DTM-CP \\
+CIR-Gated-CtxHeur-RA & Same-gated local context rule (local $a_{ij}$) & CIR fast-path & 3 & Dual ($r_i,s_i$) & Shield + Det.\ FB & DTM-CP \\
+Context-Bandit-RA & Online contextual LinUCB rule (local $a_{ij}$) & LinUCB rule & 3 & Dual ($r_i,s_i$) & Shield + Det.\ FB & DTM-CP \\
+\cmidrule{1-7}
+Unverified-USP (2R) & Unprotected external planner ($r_i\le 1.75$\,m) & USP JSON & 2 & $r_i \le 1.75$\,m & None & Accept all \\
+RA-LOC-Full & Always-escalated shielded external planner & USP JSON & 3 & Dual ($r_i,s_i$) & Shield + TO + FB & DTM-CP \\
+\textbf{RA-LOC-Gated} & \textbf{Event-gated shielded external planner} & \textbf{CIR fast-path} & \textbf{3} & \textbf{Dual ($r_i,s_i$)} & \textbf{Shield + TO + FB} & \textbf{DTM-CP} \\
+\midrule
+MultiRound-ToAMS-RA & High-energy multi-round ToA-MS ref. & 3-ToA-MS + IRLS & 3 & Allowance limit & Shield + Det.\ FB & DTM-CP \\
+Oracle-NLOS-RA (Priv.) & Privileged $\mathbb{I}^{\text{nlos}}_{ij}$ heuristic ref. & Oracle LOS rule & 3 & Dual ($r_i,s_i$) & Shield + Det.\ FB & DTM-CP \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\textwidth}\footnotesize
+Dual ($r_i,s_i$) stop: $r_i \le 0.85$\,m $\wedge$ $s_i \le 0.90$\,m. All baselines are self-implemented in one open repository because no public implementation exists for this multi-party WSN JSON interface.
+\end{minipage}
+\end{table*}
+
+\input{table3_main.tex}
+\input{table_m2_generality.tex}
+
+% ==========================================================================
+\section{Experimental Evaluation}
+\label{sec:eval}
+
+\subsection{Automated Verification, Provenance, Baseline Roles, and Cross-Table Estimand Map}
+
+Nineteen automated verification suites pass before benchmarking, covering order-statistic ranks, $+\infty$ edge quantiles, deadline guards, cooperative relay ledgers, DTM-CP vs.\ coupled drift, \texttt{Pilot-Frozen-CP}, right-continuous CRC, symmetric peer NLOS, transport-layer $2$\,KiB binary framing ($64$\,KiB newline-free streams, multiline floods, invalid UTF-8, unexpected EOF), 64-bit CSPRNG-nonce \texttt{req\_id} correlation (blocking staggered cross-request extra replies, idle-window unsolicited output, and mismatched request-ID headers while supporting split-chunk frames), in-bounds depth-$64$ pre-scan rejection, 3-generation \texttt{CEM} monotonicity, \texttt{Cond-CP ($\mathcal{D}$-Abs.)}, zero-call isolation baselines, strategic \texttt{Greedy-Anchor-Drain} quota enforcement, split-plot ANOVA negative controls, and full-critical-path OS watchdog timing parity. Table~\ref{tab:methods_cfg} summarizes all 12 primary policies and 2 reference baselines.
+
+\emph{Cross-Table Nominal Estimand Map:} Because individual experiments isolate distinct sources of statistical variation, nominal completion and coverage figures across tables reflect distinct scenario banks and calibration streams rather than conflicting measurements: (i)~\textbf{Tables~\ref{tab:main}, \ref{tab:m2_generality}(a), \ref{tab:paired} (5-split), and \ref{tab:ablation}--\ref{tab:thresh_sens}} share the fixed 20-scenario primary benchmark and 5 policy-matched calibration splits (\texttt{RA-LOC-Gated}: $92.5\%$ completion, $87.1\%$ coverage, $\hat{q}_{0.90}=1.45\pm 0.27$; \texttt{RA-LOC-Full}: $91.7\%$); (ii)~\textbf{Table~\ref{tab:paired} (20-split)} evaluates those same 20 scenarios across 20 independent calibrators (\texttt{Gated}: $88.3\%\pm 11.2\%$; \texttt{Full}: $85.9\%\pm 14.9\%$, min $35.1\%$); (iii)~\textbf{Table~\ref{tab:multibank}} averages 20 disjoint 20-scenario banks ($400$ scenarios, $32{,}000$ targets), each drawing an independent $S_{\text{cal}}=80$ calibrator (\texttt{Gated}: $92.2\%\pm 3.7\%$, $90.3\%\pm 3.3\%$ coverage; \texttt{Full}: $92.4\%\pm 3.9\%$); (iv)~\textbf{Table~\ref{tab:vardecomp}} evaluates a split-plot design of 100 scenarios $\times$ 4 nested execution seeds ($400$ trajectories) $\times$ 5 crossed calibrators (\texttt{Gated}: $91.1\%$; \texttt{Full}: $81.1\%$); and (v)~\textbf{Tables~\ref{tab:robust}(b) and~\ref{tab:exec_perturb}(a)} use dedicated sweep baselines---a 12-scenario$\times$5-split topology bank in Table~\ref{tab:robust}(b) (\texttt{Default} $N=80,M=16$: $94.5\%$) and an independent 5-split perturbation calibration stream (\texttt{cal\_seed=712026..712426}, $\hat{q}_{0.90}=1.78\pm 0.30$) in Table~\ref{tab:exec_perturb}(a) (\texttt{Nominal}: $91.7\%$ completion, $90.8\%$ coverage).
+
+\subsection{Experiment 1: Primary Benchmark, Planner Marginal Value, Multi-Bank Generalization, and \texttt{CEM} Sensitivity}
+
+\input{table4_paired.tex}
+\input{table8_multibank.tex}
+\input{table9_vardecomp.tex}
+\input{table10_cem_sweep.tex}
+
+\begin{figure*}[tp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../figures/fig2_main_comparison.pdf}
+    \caption{Primary 5-split benchmark across 20 shared scenarios (including zero-call isolation controls): (a) reliable completion (mean $\pm$ scenario SD); (b) pooled conditional risk $\sum N_{\text{acc,err}}/\sum N_{\text{acc}}$ with 2-source crossed bootstrap bars and plug-in $\alpha / \widehat{\text{Acc}}$ reference; (c) run-averaged accepted RMSE and P95 error; and (d) target-node allowance and deadline violations.}
+    \label{fig:main}
+\end{figure*}
+
+\begin{figure*}[tp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{../figures/fig3_energy_overhead.pdf}
+    \caption{Operational trade-offs across the 20 shared scenarios: (a) pooled sensor energy per reliable completion; (b) mean and P95 simulated latency vs.\ nominal $D_i=480$\,ms (inline labels show planner calls/node); and (c) fast-path planner call rate vs.\ completion and conditional risk across $\tau_{s,\text{stop}}$ and ungated \texttt{RA-LOC-Full}.}
+    \label{fig:overhead}
+\end{figure*}
+
+\emph{Isolating When RA-LOC Is Needed vs.\ Dominated (Tables~\ref{tab:main} and~\ref{tab:paired}, Figs.~\ref{fig:main}--\ref{fig:overhead}):} Comparing the three CIR-only isolation controls against external-planner and co-located-context policies resolves RA-LOC's exact value proposition:
+\begin{enumerate}
+    \item \emph{Planner-Private Advisories ($a_{ij}$ Unavailable Locally):} On the 20-scenario primary benchmark, when the gateway observes only local $c_{ij}$, \texttt{Fast-Path-Only-RA} ($42.2\%$ completion, $92.0\%$ coverage), \texttt{Always-Simplex-RA} ($35.2\%$, $93.3\%$ coverage), and \texttt{Gated-Simplex-RA} ($70.2\%$, $90.4\%$ coverage) selectively abstain on severe NLOS targets---indeed, un-gated 3-round \texttt{Always-Simplex-RA} trails single-shot \texttt{Fast-Path-Only-RA} because extra CIR-only rounds shrink nominal $s_i$ faster than residual NLOS bias $e_i$, inflating $\hat{q}_{0.90}$. Escalating Stage-0 misses to the shielded external planner (\texttt{RA-LOC-Gated}: $92.5\%$ completion) yields $+50.38$\,pp over \texttt{Fast-Path-Only-RA} ($p_{\text{holm}}=2.0\times 10^{-14}$), $+57.39$\,pp over \texttt{Always-Simplex-RA} ($p_{\text{holm}}=5.0\times 10^{-22}$), $+22.35$\,pp over \texttt{Gated-Simplex-RA} ($p_{\text{holm}}=5.5\times 10^{-16}$), and $+10.98$\,pp over \texttt{Unverified-USP (2R)} ($81.6\%$, $p_{\text{holm}}=2.0\times 10^{-9}$) while eliminating all $7.69\%$ budget and $0.50\%$ deadline violations.
+    \item \emph{Co-Located Clean Advisories ($a_{ij}$ Available Locally):} Conversely, when clean $a_{ij}$ is available directly on the gateway without an external microservice mandate, zero-call \texttt{Context-Heuristic-RA} ($96.1\%$ completion, $3.51\%$ risk, $11.51$\,mJ/success, $38.8$\,ms) and \texttt{CIR-Gated-CtxHeur-RA} ($93.9\%$, $5.49\%$ risk, $48.0$\,ms) strictly outperform \texttt{RA-LOC-Gated} ($-3.60$\,pp, $p_{\text{holm}}=6.1\times 10^{-4}$; and $-1.31$\,pp, $p_{\text{holm}}=0.020$) by avoiding stochastic planner faults and $172.6$\,ms IPC/inference latency.
+\end{enumerate}
+\emph{Conditional vs.\ Cross-Calibrator Comparison With \texttt{RA-LOC-Full}:} On the 5 realized primary calibrators (Tables~\ref{tab:main} and~\ref{tab:paired}), \texttt{RA-LOC-Gated} ($92.5\%$) and \texttt{RA-LOC-Full} ($91.7\%$) differ by $+0.80$\,pp ($p_{\text{TOST}}=0.008$ within $\pm 2.5$\,pp), with Stage~0 gating cutting planner calls by $42.9\%$ ($0.77$ vs.\ $1.34$/node) and latency by $34.4\%$ while trading $+10.9\%$ sensor energy and higher risk ($6.42\%$ vs.\ $4.17\%$). \emph{Crucially, this $\pm 2.5$\,pp proximity is realization-conditional and does not imply general equivalence:} without Stage~0's deterministic 4-anchor ToA base, \texttt{RA-LOC-Full} shows an observed sample trend toward heavier upper nonconformity tails, although comparative dispersion intervals at $20$--$45$ calibrators remain wide. Across 20 shared-scenario calibrators (Table~\ref{tab:paired}), \texttt{Full} averages $85.9\%\pm 14.9\%$ (SD CI $[3.4,21.7]$\,pp, min $35.1\%$, $3/20$ draws $<80\%$) vs.\ \texttt{Gated}'s $88.3\%\pm 11.2\%$ ($[2.2,17.3]$\,pp, min $45.4\%$, $2/20$ draws $<80\%$), giving an observed SD difference $\Delta\text{SD}=+3.7$\,pp (60{,}000-resample two-sample bootstrap 95\% CI $[-8.9,+16.1]$\,pp; SD ratio $1.33$, CI $[0.35,6.56]$). Across all $45$ seed-disjoint $S_{\text{cal}}=80$ calibrators archived in \texttt{exp1b\_calibrator\_tail\_diagnostics.csv}, \texttt{Full} draws median $\hat{q}_{0.90}=1.88$ (IQR $[1.57,2.32]$, P90 $2.92$, max $3.94$, $4/45=8.9\%$ draws $>3.0$, exact Clopper--Pearson CI $[2.5\%,21.2\%]$) vs.\ \texttt{Gated}'s median $1.64$ (IQR $[1.35,1.80]$, P90 $2.60$, max $3.57$, $1/45=2.2\%$ draws $>3.0$, CI $[0.06\%,11.8\%]$; two-sided Fisher $p=0.361$); within the 5-calibrator split-plot sample of Table~\ref{tab:vardecomp} ($\text{df}=4$), one upper-tail draw (\texttt{cal\_idx=0}, $\hat{q}_{0.90}=3.66$) yields $\sigma_{\text{cal}}=18.9$\,pp ($81.1\%$ mean) vs.\ $4.5$\,pp ($91.1\%$ mean) for \texttt{Gated} (a $4.2\times$ sample ratio sensitive to small $C=5$, as leave-one-out on \texttt{cal\_idx=0} reduces \texttt{Full}'s $\sigma_{\text{cal}}$ to $2.3$\,pp).
+
+\emph{Stepwise Guard/CP Ladder and Aligned \texttt{CEM} Sensitivity (Tables~\ref{tab:m2_generality} and~\ref{tab:cem_sweep}):} In Table~\ref{tab:m2_generality}(a), replacing $\emptyset$-on-abort ($83.5\%$ coverage) with \texttt{Cond-CP ($\mathcal{D}$-Abs.)} restores valid $92.9\%$ coverage on USP, yet on 3-generation \texttt{CEM}, \texttt{Single-Node Diag.\ + Cond-CP ($\mathcal{D}$-Abs.)} ($90.3\%$ coverage) still suffers $9.22\%$ entity budget violations from unmonitored neighbor-relay drain. \texttt{Multi-Party Guard (Abort)} eliminates all violations ($0.00 / 0.00\%$, $68.4\%$ \texttt{CEM} completion), and Simplex-style fallback + gating lifts \texttt{CEM} completion from $62.0\%$ (\texttt{RA-LOC-Full-CEM}, split SD $20.7$\,pp) to $85.4\%$ (\texttt{RA-LOC-Gated-CEM}, split SD $2.1$\,pp) while cutting calls by $44.9\%$ ($1.315 \to 0.725$/node). Across all 7 fixed-SLA \texttt{CEM} configurations sharing these exact 5 calibration streams in Table~\ref{tab:cem_sweep}, \texttt{RA-LOC-Gated-CEM} spans $82.6\%$--$88.6\%$ completion ($91.0\%$--$92.5\%$ coverage, $3.81\%$--$5.54\%$ risk, $0.00\%$ violations), peaking at $88.6\%$ for larger population $G=3, N_{\text{pop}}=50$; adding generations ($G=5$ or $10$: $82.6\%$--$85.0\%$) responds non-monotonically because minimizing a nominal FIM surrogate without true NLOS bias observability can concentrate elite updates onto stealthy biased links. Under $4.17\times$ evaluation-scaled latency/energy ($G=5, N_{\text{pop}}=50$), unshielded \texttt{CEM} collapses to $45.8\%$ completion ($483.7$\,ms latency, $11.72\%$ entity and $42.69\%$ deadline violations), whereas \texttt{RA-LOC-Gated-CEM} preempts $48.6\%$ of slow calls into Simplex-style fallback, achieving $90.1\%$ completion, $90.3\%$ coverage, and $0.00\%$ violations.
+
+\emph{External Validity Across 400 Scenarios, Split-Plot Shared-Trajectory ANOVA, and Coverage Realizations (Tables~\ref{tab:multibank} and~\ref{tab:vardecomp}):} Across 20 disjoint 20-scenario banks ($400$ scenarios, $32{,}000$ targets, independent $S_{\text{cal}}=80$/bank), \texttt{RA-LOC-Gated} achieves $92.2\%\pm 3.7\%$ completion (median $93.1\%$, $0/20$ bank collapses), $90.3\%\pm 3.3\%$ coverage, $5.23\%$ global pooled risk, and $14.74$\,mJ global sensor energy/success, outperforming \texttt{Fast-Path-Only-RA} ($46.6\%$) by $+45.6$\,pp, bimodal \texttt{Always-Simplex-RA} ($59.9\%\pm 41.6\%$, median $87.8\%$, $7.77\%$ global risk, $19.48$\,mJ global vs.\ $31.43$\,mJ non-collapsed bank-mean energy/success, collapsing to $0\%$ in $4/20$ banks at $\hat{q}_{0.90}\in[5.47,8.11]$) by $+32.3$\,pp, \texttt{Gated-Simplex-RA} ($72.4\%\pm 25.9\%$, $1/20$ collapse at $\hat{q}_{0.90}=6.10$) by $+19.8$\,pp, and \texttt{Unverified-USP} ($80.3\%$, $7.20\%$ entity-ledger and $0.97\%$ target-deadline violations) by $+12.0$\,pp, while trailing co-located \texttt{Context-Heuristic-RA} ($95.6\%$) by $-3.4$\,pp. Note that under identical generating distributions, independent per-bank and shared-calibrator averages share the same population expectation $\mathbb{E}[f(Q,Z)]$ while differing in fixed-scenario conditioning and scaling of the between-calibrator main-effect variance component ($\sigma_Q^2/20$ vs.\ $\sigma_Q^2/5$, alongside scenario, execution-seed, and interaction components): \texttt{RA-LOC-Full}'s 20-bank ($400$-scenario) mean ($92.4\%\pm 3.9\%$, $0/20$ draws with $\hat{q}_{0.90}>3.0$, max $2.88$) exceeds its 20-calibrator primary mean ($85.9\%$, $3/20$ draws $>3.0$) and 5-calibrator split-plot mean ($81.1\%$, where $1/5=20\%$ of draws hits $\hat{q}_{0.90}=3.66$ and $47.5\%$ completion) due to finite-sample upper-tail quantile realizations rather than bank resampling raising the population mean. Applying the split-plot shared-trajectory EMS decomposition across all $8{,}000$ rows ($400$ physical trajectories $\times 5$ crossed calibrators; Table~\ref{tab:vardecomp}, interpreted as a descriptive random-effects decomposition on bounded proportions) separates between-scenario SD $\sigma_{\text{sc}}$ from nested within-scenario execution-seed SD $\sigma_{\text{exec}}$ (joint planner + ranging randomness; negative control \texttt{Unverified-USP} gives $\sigma_{\text{sc}}=2.7$\,pp, $\sigma_{\text{exec}}=4.1$\,pp [$70\%$], $\sigma_{\text{cal}}=\sigma_{\text{int}}=0.0$\,pp), showing that shielding + gating cuts $\sigma_{\text{exec}}$ from $4.1$\,pp to $2.0$\,pp ($10\%$ of variance in \texttt{RA-LOC-Gated}). For coverage, \texttt{RA-LOC-Gated}'s 5-split realization ($87.1\%$) and 20-calibrator shared-scenario mean ($88.86\%\pm 4.09\%$, two-sided $t=-1.38, p=0.184$ vs.\ continuous $\mathrm{Beta}(73,8)$ mean $90.12\%$) align with finite-calibrator dispersion, corroborated by $90.6\%$ across 200 fresh scenarios ($91.5\%$ uncrossed) and $90.3\%$ across the 20 independent scenario banks.
+
+\subsection{Experiment 2: Ablations, Sample-vs.-Policy Separation, and Threshold Trade-Offs}
+\label{sec:ablation}
+
+\input{table5_ablation.tex}
+\input{table_coupled_pilot.tex}
+\input{table_thresh_sens.tex}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../figures/fig4_ablation.pdf}
+    \caption{Spacious two-column ablation and external-validity summary: (a) component ablations, two-stage \texttt{Pilot-Frozen CP (40+40)}, and mismatched $\hat{q}$-stopping on the primary $20\times 5$ benchmark; (b) cross-scenario completion (mean $\pm$ bank SD) across 20 disjoint 20-scenario banks ($400$ scenarios; wide error bars on \texttt{Always-Simplex} and \texttt{Gated-Simplex} reflect bimodal $0\%$ bank collapses when CIR-only $\hat{q}_{0.90}$ exceeds $R_{\text{req}}/s_{\min}$, Table~\ref{tab:multibank}).}
+    \label{fig:ablation}
+\end{figure*}
+
+Table~\ref{tab:ablation} and Fig.~\ref{fig:ablation}(a) confirm that removing \texttt{Shield \& Det.\ FB}, \texttt{Timeout Guard}, or \texttt{Det.\ Fallback} reintroduces violations or completion loss. In Table~\ref{tab:coupled_pilot}, holding physical trajectories fixed isolates exact unrounded sample-size vs.\ stopping-policy effects: reducing $n_{\text{cert}}$ from $80$ to $40$ on fixed DTM-CP trajectories lowers completion by $5.79$\,pp ($92.54\% \to 86.75\%$), whereas raising $n_{\text{cert}}$ from $40$ to $80$ on fixed \texttt{Pilot-Frozen} trajectories increases completion by $6.53$\,pp ($63.32\% \to 69.85\%$); the remaining $22.69$\,pp gap ($92.54\%$ vs.\ $69.85\%$) stems from premature $\hat{q}_{\text{pilot}} s_i \le R_{\text{req}}$ stopping. In Table~\ref{tab:thresh_sens}, performance remains within a bounded trade-off range across \texttt{Val-10} and \texttt{Bench-20}: $\tau_{r,\text{stop}} \in \{0.65, 0.85, 1.35\}$\,m forms an identical plateau because $\tau_{s,\text{stop}}=0.90$\,m already gates Round-0 scale (uniquely selecting the interior midpoint $0.85$\,m), whereas relaxing $\tau_{s,\text{stop}}=1.10$\,m trades lower 5-split coverage ($85.6\%$) and higher risk ($7.69\%$) for fewer calls ($0.58$/node), and tightening $\tau_{s,\text{stop}}=0.75$\,m lowers completion to $88.2\%$.
+
+\subsection{Experiments 3--4: Shift Adaptation (ACI/CRC) and Post-Hoc \texorpdfstring{$\alpha$}{alpha}-Sweep}
+
+\input{table_shift3d.tex}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig5_operating_regimes.pdf}
+    \caption{Fixed-source-calibrator transfer stress tests ($N=60$, 10 paired scenarios/cell; parentheses indicate cells whose 95\% scenario $t$-CI includes 0): (a) completion mean, 5-split curves, and $[\min,\max]$ envelope vs.\ NLOS severity; (b) \texttt{RA-LOC-Gated} minus \texttt{Unverified-USP} across deadline and planner latency (pp); (c) \texttt{RA-LOC-Gated} minus \texttt{CIR-Gated-CtxHeur-RA} across $p_{\text{hall}}$ and $p_{\text{hit}}$ (pp).}
+    \label{fig:boundary}
+\end{figure*}
+
+\begin{figure}[tb]
+    \centering
+    \includegraphics[width=0.95\columnwidth]{../figures/fig6_conformal_calibration.pdf}
+    \caption{Post-hoc $\alpha$-sweep re-evaluating identical frozen trajectories across $\alpha \in \{0.05,\dots,0.25\}$: (a) empirical coverage vs.\ nominal $1-\alpha$ (bars show descriptive $\pm\sqrt{\sigma_{\text{sc}}^2+\sigma_{\text{cal}}^2}$, not a 95\% CI); (b) conditional risk vs.\ completion.}
+    \label{fig:conformal}
+\end{figure}
+
+Under severe NLOS shift ($N=60, \nu_{\text{nlos}}=0.80$; Fig.~\ref{fig:boundary}, Table~\ref{tab:shift3d}), fixed $N=80$ source quantiles under-cover ($82.9\%$ on $20\times 5$; $86.0\%$ on the 20-episode stream). Across the identical 20-episode stream (\texttt{exp3e\_aci\_per\_episode\_raw.csv}), matched target DTM-CP restores $88.3\%$ coverage ($79.2\%$ completion), online ACI~\cite{gibbs2021adaptive} reaches $88.8\%$ ($1$ audit/scenario, $\gamma=0.05$) and $89.9\%$ (node stream, $\gamma=0.02$), and target-calibrated strict CRC~\cite{angelopoulos2024crc} ($\hat{\lambda}_{\text{CRC}}=0.87$) yields $88.3\%$ completion with $8.67\% \le 10\%$ empirical joint accepted error (note that CRC's $49.2\%$ region containment is the normal outcome of selective-loss radius pruning rather than coverage failure). In Fig.~\ref{fig:conformal}, sweeping $\alpha \in \{0.05, 0.10, 0.15, 0.20, 0.25\}$ on the shared 20 trajectories yields analytical expectations $k/(S_{\text{cal}}+1) = (95.1, 90.1, 85.2, 80.2, 75.3)\%$ and correlated 5-split realizations $(92.1, 87.1, 82.8, 78.4, 74.0)\%$ for \texttt{RA-LOC-Gated} (a $1.3$--$3.0$\,pp downward offset shared across $\alpha$ because all five points reuse the same 5 calibration draws, with joint accepted error $(3.84, 6.35, 6.59, 6.62, 6.62)\% \le \alpha$).
+
+\subsection{Experiments 5--6: Corrupted Context, Contention, Adversarial Drain, Allowances, and Live OS Watchdog}
+\label{sec:robust_ext}
+
+\input{table6_robust.tex}
+\input{table7_exec_perturb.tex}
+
+\emph{Corrupted Advisories ($\eta_{\text{ctx}}=0$, Table~\ref{tab:robust}(a)):} Under pure-noise advisories, fixed \texttt{Context-Heuristic-RA} drops to $83.3\%$ completion ($15.07\%$ risk) while \texttt{RA-LOC-Gated} sustains $89.3\%$ ($9.36\%$ risk) because fault-triggered fallback switches to $c_{ij}$. Adding a deterministic advisory--CIR correlation/residual check locally (\texttt{Robust-CtxHeur-RA}) achieves $88.8\%$ completion and \emph{lower} risk ($6.25\%$) at $52.0$\,ms with zero planner calls.
+
+\emph{Scaled-Budget Topologies and True Abstention (Table~\ref{tab:robust}(b)):} Across scaled-allowance sweeps ($N=40$: $90.8\%$ coverage, $90.4\%$ completion; default $N=80$: $88.8\%$ coverage, $94.5\%$ completion; $N=160$ with scaled $B_{\text{anc}}=280$\,mJ: $90.3\%$ coverage, $91.3\%$ completion; dense $M=25$: $90.1\%$ coverage, $95.7\%$ completion---note $B_{\text{anc}}$ scales with $N,M$ rather than a fixed-pool $N$-sweep), matched recalibration sustains $88.8\%$--$90.8\%$ coverage and $0.0\%$ violations. Under sparse $M=9$ ($B_{\text{anc}}=220$\,mJ), \texttt{RA-LOC-Gated} achieves $9.0\%$ completion, $10.3\%$ acceptance, and $89.7\%$ true selective abstention ($91.0\%$ total non-completion including $1.3\%$ accepted errors), preserving $90.2\%$ coverage. Under $B_{\text{anc}}=42$\,mJ contention, random-order-matched calibration reaches $85.1\%$ completion, $88.5\%$ coverage, and $-0.5$\,pp ($[-2.4,+1.4]$\,pp) early-minus-late completion gap ($\Delta_{\text{E-L}}$, comparing first vs.\ second scheduled halves).
+
+\emph{Strategic Adversarial Drain, Fair Quotas, and Nominal Calibration Breakdown (Table~\ref{tab:robust}(c)):} Under \texttt{Greedy-Anchor-Drain} ($\lambda_{\min}\ge 0.04$) at $B_{\text{anc}}=26$\,mJ, \texttt{AdvDrain-Unverified} causes $100.0\%$ entity violations. Standard per-plan shielding preserves $0.00\%$ violations (Theorem~\ref{thm:invariants}) \emph{but suffers severe shared-anchor starvation} under \texttt{Dep.-Cal}: early- vs.\ late-half completion diverges to $53.3\%$ vs.\ $9.5\%$ ($\Delta_{\text{E-L}}=+43.8$\,pp, $31.4\%$ overall) in \texttt{RA-LOC-Full-AdvDrain} and $81.5\%$ vs.\ $30.6\%$ ($\Delta_{\text{E-L}}=+50.9$\,pp, $56.0\%$ overall) in \texttt{RA-LOC-Gated-AdvDrain}. Progressive per-node fair quotas~\eqref{eq:fair_quota} maintain $0.00\%$ violations while lifting \texttt{Dep.-Cal} completion to $70.3\%$ ($+38.9$\,pp) and $77.5\%$ ($+21.5$\,pp) and cutting $\Delta_{\text{E-L}}$ by $7.1\times$ to $+7.1$\,pp ($85.1\%$ completion and $+0.4$\,pp gap at $B_{\text{anc}}=42$\,mJ). \emph{However, adversarial shift invalidates nominal conformal calibration:} under \texttt{Dep.-Cal}, quota-defended coverage drops to $77.4\%$ / $73.0\%$ with $17.20\%$ / $19.20\%$ risk at $B_{\text{anc}}=26$\,mJ ($81.1\%$ coverage, $13.14\%$ risk at $B_{\text{anc}}=42$\,mJ). Applying \texttt{Matched} recalibration restores $89.2\%$--$90.5\%$ coverage ($7.25\%$--$12.99\%$ risk), \emph{at the steep cost of high selective abstention}, reducing quota completion to $8.4\%$ / $5.0\%$ at $B_{\text{anc}}=26$\,mJ and $33.4\%$ at $B_{\text{anc}}=42$\,mJ ($63.2\%$ for \texttt{RA-LOC-Gated-Adv}).
+
+\emph{Per-Event Allowances, Perturbations, Nonce-Correlated Binary IPC / Multi-Session Hybrid OS Watchdog Audit, and UWB Proxy (Tables~\ref{tab:m2_generality}(b) and~\ref{tab:exec_perturb}):} Sweeping $B_{\text{nom}}\pm 20\%$ ($9.2$ and $13.8$\,mJ) and link cost $\pm 25\%$ preserves $0.00\%$ violations and $89.1\%$--$93.0\%$ coverage ($83.7\%$--$88.7\%$ completion; non-monotone $83.7\%$ at $B_{\text{nom}}=13.8$\,mJ and $86.2\%$ at $e_{\text{scale}}=0.75$ arises because looser energy caps permit extra escalated links that shrink $s_i$ faster than persistent NLOS bias $e_i$, inflating $\hat{q}_{0.90}$ to $2.21\pm 0.78$ and $1.99\pm 0.75$), while $2\times$ MAC ARQ reservation eliminates the $11.56\%$ budget overruns of unreserved $p_{\text{arq}}=0.20$. In our OS subprocess microbenchmark (Table~\ref{tab:exec_perturb}(b-1), showing $12$ of $16$ modes in \texttt{exp6e\_os\_watchdog\_microbench.csv} at $\Delta_{\text{call}}\in\{0,25\}$\,ms, \texttt{invoke()} within $\le 0.150$\,ms of external \texttt{perf\_counter()}), linear pre-scanning rejects depth-$64$ JSON ($146$\,B) in $0.10$\,ms, chunked framing caps both $64$\,KiB+\texttt{\textbackslash n} oversize lines ($33.6/47.9$\,ms) and newline-free streams at the $2049$\,B detection cap ($2048$\,B wire limit), split-chunk frames parse at $100\%$, and 64-bit nonce \texttt{req\_id} correlation rejects $100\%$ of staggered cross-request extra replies ($\text{R1}\to +35$\,ms $\text{B}\to\text{R2}$) and tested mismatched request-ID headers while rotating tainted workers. Under $25$\,ms paced timeout preemption (\texttt{CPU-InfiniteLoop}, \texttt{SleepHang}), the $3$-worker warm-standby pool achieves $100\%$ standby hits ($\delta_{\text{os}}\le 14.7$\,ms vs.\ $55.5$\,ms mean recovery and $\delta_{\text{os}}\le 82.5$\,ms for cold respawn), whereas sub-millisecond crash bursts consume the $3$ pre-warmed workers ($10\%$--$15\%$ immediate hits) and wait on async replenishment ($42.5/60.7$\,ms at $25$\,ms vs.\ $56.8/80.8$\,ms at $0$\,ms, within the $90$\,ms budget). Across $5$ independent OS sessions/row $\times$ $5$ configurations $\times$ $400$ tight-deadline ($D_{\text{nom}}=165$\,ms) hybrid nodes on the same $5$ scenarios (Table~\ref{tab:exec_perturb}(b-2); $10{,}000$ records in \texttt{exp6e\_per\_node\_audit.csv} and $4{,}738$ calls in \texttt{exp6e\_per\_call\_events.csv} sharing base schedule \texttt{scheduled\_fault\_mode}, where $38/4{,}738 = 0.80\%$ \texttt{normal} calls with \texttt{proposal\_missing}$=1$ transition to \texttt{oversize\_no\_newline} in \texttt{effective\_injected\_mode}), rows 1--4 share $10$\,ms pacing: unpadded cold respawn incurs $21.00\%$ overruns (observed 5-session min--max $20.50\%$--$21.25\%$, $75.8\%$ completion), while cold spawn-padding ($+83+10=+93$\,ms) suppresses calls to $0/400$. Warm-standby pooling lowers unpadded overruns to $11.70\%$ ($10.25\%$--$14.25\%$), and adding $+15+10=+25$\,ms padding sustains active calls ($223$ calls and $90$ kills/session, $0.0$ pool misses, $92.9\%$ completion, $94.1\%$ coverage, $0.00\%$ budget violations) while cutting overruns to $1.20\%$ (observed min--max $0.75\%$--$1.75\%$; $24/2000$ nodes). Under $0$\,ms burst (row 5), rule-based stage-timer diagnostics (\texttt{overrun\_cause\_tag}) confirm $0.0$ pool misses/session while pointing to host-compute or OS-scheduling spikes that raise residual overruns to $1.65\%$ (observed min--max $0.75\%$--$2.50\%$; $33/2000$ nodes). On the UWB-inspired proxy (Table~\ref{tab:m2_generality}(b)), \texttt{RA-LOC-Gated} eliminates all $22.40\%$ budget and $58.94\%$ deadline violations of unverified planning while zero-call \texttt{Robust-CtxHeur-RA} sets the highest local completion ($27.9\%$ at $34.4$\,ms).
+
+% ==========================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+Our experiments establish a clear engineering decision rule and value attribution: \emph{whenever contextual advisories reside co-located on the gateway and deterministic disagreement fallback (\texttt{Robust-CtxHeur-RA}) is permissible, local zero-IPC deterministic verified rules are superior to external stochastic planners}, delivering higher or comparable completion, lower risk, and $3.3$--$4.4\times$ lower latency ($38.8$--$52.0$\,ms vs.\ $172.6$\,ms) with zero external planner invocation energy (if a vendor instead exposed an external deterministic advisory or ranked-plan endpoint over IPC, variance from stochastic proposal sampling would be avoided, although service timeouts, protocol or model mismatches, IPC transport, watchdog reservation, and service-side compute overheads would still apply relative to co-located execution). Under our motivating multi-vendor hypothesis where organizational boundaries restrict $a_{ij}$ to an opaque external proposal service, RA-LOC's $+19.8$ to $+45.6$\,pp mean completion gain across the 20-bank ($400$-scenario) benchmark ($+22.4$ to $+57.4$\,pp primary) over CIR-only local controllers reflects \emph{both} access to higher-AUC external advisories ($0.979$ vs.\ $0.876$) and runtime safety wrapping that prevents budget/timeout/schema/attribution failures; conformal coverage holds on exchangeable/recalibrated regimes, whereas uncalibrated adversarial anchor-drain degrades coverage unless matched recalibration or online ACI is applied (at a completion trade-off).
+
+Four limitations bound our conclusions: (1) \emph{Gating vs.\ calibrator-tail trend and energy trade-off:} Stage~0 gating cuts planner calls by $42.9\%$ and shows an observed sample trend toward lower upper-tail calibrator dispersion than \texttt{RA-LOC-Full} ($14.9\to 11.2$\,pp across 20 calibrators, $\Delta\text{SD}=+3.7$\,pp [bootstrap CI $-8.9$ to $+16.1$\,pp]; $\hat{q}_{0.90}>3.0$ in $2.2\%$ vs.\ $8.9\%$ of $45$ draws, Fisher $p=0.361$; $18.9\to 4.5$\,pp in the 5-calibrator split-plot sample), though finite-sample comparative intervals remain wide and gating expends $+10.9\%$ sensor energy with higher primary risk ($6.42\%$ vs.\ $4.17\%$); (2) \emph{Model-to-runtime contract and general-purpose OS jitter:} Theorem~\ref{thm:invariants} guarantees $0.00\%$ violations under serial scheduling, conservative cost/solver bounds, nonce-correlated $2$\,KiB binary ingress, and $\delta_{\text{os,pad}}\ge \delta_{\text{os,max}}$, whereas desktop Windows scheduling leaves a $1.20\%$ (observed 5-session min--max $0.75\%$--$1.75\%$) paced and $1.65\%$ ($0.75\%$--$2.50\%$) burst hybrid-deadline tail across 5 OS sessions on the 5 tested scenarios (host-load-dependent empirical ranges rather than probabilistic or worst-case deployment bounds, as zero-overrun guarantees require verifiable execution-time isolation and bounded worst-case scheduling/IPC overheads), and fair quotas~\eqref{eq:fair_quota} curb starvation without preventing under-coverage under uncalibrated adversarial shift; (3) \emph{Finite-calibrator dispersion:} at $S_{\text{cal}}=80$, calibrator variance accounts for $49\%$ of gated split-plot completion variance ($\sigma_{\text{cal}}=4.5$\,pp), motivating larger $S_{\text{cal}}$, PAC calibration-conditional bounds~\cite{angelopoulos2023gentle,su2026posthoc}, or online ACI/CRC~\cite{gibbs2021adaptive,angelopoulos2024crc}; and (4) \emph{Hardware and planner realism:} our OS audit uses a controlled child-process fault-injection worker while RF propagation and airtime remain ranging-level simulations without UWB hardware testbeds or live third-party planner deployments.
+
+% ==========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented \textbf{RA-LOC}, a runtime-shielded safety wrapper and boundary analysis for untrusted external planners in energy-constrained WSN localization. Combining multi-party pre-reserved ledgers, progressive fair anchor quotas, bounded $2$\,KiB binary IPC framing with 64-bit CSPRNG-nonce request--reply correlation and closed-key JSON Schema pre-scanning, warm-standby OS watchdog preemption, Simplex-style deterministic fallback, and full-budget DTM-CP certification enforces model-level budget and deadline invariants across heuristic surrogates, multi-generation \texttt{CEM} optimizers, and strategic anchor-draining adversaries---cutting hybrid live-OS-IPC deadline overruns across five independent 400-node sessions/configuration ($10{,}000$ records; $10$\,ms pacing) from $21.00\%$ (cold, unpadded) and $11.70\%$ (warm, unpadded) to $1.20\%$ (observed min--max $0.75\%$--$1.75\%$; $1.65\%$ at $0$\,ms burst) with $0.00\%$ budget violations while preserving active calls, whereas cold spawn-padding suppresses calls---and maintains calibrated coverage across non-adversarial $400$-scenario multi-bank audits. Equally important, our isolation baselines show that co-located deterministic context/disagreement heuristics remain the preferred engineering choice whenever external black-box proposal interfaces are not architecturally mandated.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Data Availability:} All 89 summary and raw node-, call-, session-, calibration-, bank-, and episode-level CSV datasets and strict RFC-8259 JSON provenance manifests are provided in the accompanying review supplementary archive (persistent archival DOI assigned upon camera-ready acceptance).\\
+\textbf{Code Availability:} All simulation, baseline, adversarial-planner, nonce-correlated binary-IPC OS-watchdog, table, and plotting Python scripts, plus \texttt{LICENSE}, \texttt{requirements.txt}, and pinned \texttt{requirements.lock}, are provided under the MIT License in the accompanying archive.\\
+\textbf{Funding:} No external funding was received (full institutional acknowledgments populated upon camera-ready acceptance).\\
+\textbf{Conflict of Interest:} The authors declare no competing interests.
+
+\IEEEtriggeratref{22}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
