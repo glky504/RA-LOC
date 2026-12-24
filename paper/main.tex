@@ -36,8 +36,10 @@
 
 \title{Runtime Shielding and Boundary Analysis of\\Untrusted External Planners for Wireless\\Sensor Network Localization}
 
-\author{Anonymous Authors%
-\thanks{Manuscript prepared for double-anonymous review. The complete MIT-licensed reproducibility archive (simulation and CSPRNG-nonce request-correlated binary-IPC OS-watchdog source code, \texttt{LICENSE}, \texttt{requirements.txt}, minimal transitive \texttt{requirements.lock}, 89 summary and raw node/call/session/calibration/bank/episode CSV datasets, automated \LaTeX{} table and figure generators, and strict RFC-8259 \texttt{parameter\_provenance\_manifest.json}) is provided in the accompanying review supplementary archive (persistent public archival DOI assigned upon camera-ready acceptance).}}
+\author{Gang~Peng, Qiang~Chen, and~Zhitao~Cui%
+\thanks{This work was supported by the Dongguan City University Natural Science Foundation (Grant No.\ 2022YZDYB01Z).}%
+\thanks{Gang Peng (corresponding author), Qiang Chen, and Zhitao Cui are with the School of Artificial Intelligence, Dongguan City University, Dongguan 523808, China (e-mail: \href{mailto:penggang@dgcs.edu.cn}{penggang@dgcs.edu.cn}; ORCID: \url{https://orcid.org/0009-0001-7019-8986}).}%
+\thanks{The complete MIT-licensed reproducibility archive (source code, \texttt{LICENSE}, \texttt{requirements.txt}, \texttt{requirements.lock}, 89 CSV datasets, table/figure generators, and \texttt{parameter\_provenance\_manifest.json}) is archived at \url{https://github.com/glky504/RA-LOC}.}}
 
 \maketitle
 \DeclareRobustCommand{\texttt}[1]{\ifmmode\mathtt{#1}\else{\normalfont\ttfamily\hyphenchar\font=`\-\relax #1}\fi}
@@ -456,10 +458,10 @@ Four limitations bound our conclusions: (1) \emph{Gating vs.\ calibrator-tail tr
 We presented \textbf{RA-LOC}, a runtime-shielded safety wrapper and boundary analysis for untrusted external planners in energy-constrained WSN localization. Combining multi-party pre-reserved ledgers, progressive fair anchor quotas, bounded $2$\,KiB binary IPC framing with 64-bit CSPRNG-nonce request--reply correlation and closed-key JSON Schema pre-scanning, warm-standby OS watchdog preemption, Simplex-style deterministic fallback, and full-budget DTM-CP certification enforces model-level budget and deadline invariants across heuristic surrogates, multi-generation \texttt{CEM} optimizers, and strategic anchor-draining adversaries---cutting hybrid live-OS-IPC deadline overruns across five independent 400-node sessions/configuration ($10{,}000$ records; $10$\,ms pacing) from $21.00\%$ (cold, unpadded) and $11.70\%$ (warm, unpadded) to $1.20\%$ (observed min--max $0.75\%$--$1.75\%$; $1.65\%$ at $0$\,ms burst) with $0.00\%$ budget violations while preserving active calls, whereas cold spawn-padding suppresses calls---and maintains calibrated coverage across non-adversarial $400$-scenario multi-bank audits. Equally important, our isolation baselines show that co-located deterministic context/disagreement heuristics remain the preferred engineering choice whenever external black-box proposal interfaces are not architecturally mandated.
 
 \section*{Statements and Declarations}
-\noindent\textbf{Data Availability:} All 89 summary and raw node-, call-, session-, calibration-, bank-, and episode-level CSV datasets and strict RFC-8259 JSON provenance manifests are provided in the accompanying review supplementary archive (persistent archival DOI assigned upon camera-ready acceptance).\\
-\textbf{Code Availability:} All simulation, baseline, adversarial-planner, nonce-correlated binary-IPC OS-watchdog, table, and plotting Python scripts, plus \texttt{LICENSE}, \texttt{requirements.txt}, and pinned \texttt{requirements.lock}, are provided under the MIT License in the accompanying archive.\\
-\textbf{Funding:} No external funding was received (full institutional acknowledgments populated upon camera-ready acceptance).\\
-\textbf{Conflict of Interest:} The authors declare no competing interests.
+{\small\noindent\textbf{Data \& Code Availability:} All 89 CSV datasets, JSON provenance manifests, source code, table/figure generators, \texttt{LICENSE} (MIT), \texttt{requirements.txt}, and \texttt{requirements.lock} are archived at \url{https://github.com/glky504/RA-LOC}.\\
+\textbf{Funding:} Dongguan City University Natural Science Foundation (Grant No.\ 2022YZDYB01Z).\\
+\textbf{Conflict of Interest:} The authors declare no conflicts of interest.\\
+\textbf{Author Contributions:} \emph{Gang Peng} (corresponding author): Conceptualization, Methodology, Formal analysis, Software, Supervision, Project administration, Visualization, Writing---original draft, review \& editing. \emph{Qiang Chen}: Methodology, Software, Data curation, Investigation, Validation, Formal analysis, Writing---review \& editing. \emph{Zhitao Cui}: Conceptualization, Validation, Resources, Investigation, Supervision, Writing---review \& editing.}
 
 \IEEEtriggeratref{22}
 \bibliographystyle{IEEEtran}

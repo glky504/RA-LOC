@@ -5,14 +5,19 @@ type: software
 version: "ver1.15"
 date-released: "2026-12-24"
 license: MIT
+repository-code: "https://github.com/glky504/RA-LOC"
 authors:
   - family-names: Peng
     given-names: Gang
-    # Corresponding author (fill in affiliation, email, and ORCID before public release)
+    affiliation: "School of Artificial Intelligence, Dongguan City University, Dongguan 523808, China"
+    email: "penggang@dgcs.edu.cn"
+    orcid: "https://orcid.org/0009-0001-7019-8986"
   - family-names: Chen
     given-names: Qiang
+    affiliation: "School of Artificial Intelligence, Dongguan City University, Dongguan 523808, China"
   - family-names: Cui
     given-names: Zhitao
+    affiliation: "School of Artificial Intelligence, Dongguan City University, Dongguan 523808, China"
 keywords:
   - adaptive node localization
   - wireless sensor networks
@@ -27,4 +32,5 @@ abstract: >-
   CSPRNG-nonce request-reply correlation and warm-standby OS watchdog, 19
   automated verification suites, 89 CSV datasets, strict RFC-8259 parameter
   provenance manifest, automated LaTeX table and vector figure generators, and
-  the compiled 18-page IEEEtran manuscript.
+  the compiled 18-page IEEEtran manuscript. Funded by the Dongguan City
+  University Natural Science Foundation (Grant No. 2022YZDYB01Z).

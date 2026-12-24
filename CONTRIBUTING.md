@@ -5,9 +5,11 @@ This repository serves as the archival code and dataset companion for the manusc
 > *Runtime Shielding and Boundary Analysis of Untrusted External Planners for Wireless Sensor Network Localization* (`ver1.15`)
 
 ## Authors
-- **Gang Peng** *(Corresponding author)*
+- **Gang Peng** *(Corresponding author)* — `penggang@dgcs.edu.cn`, [ORCID: 0009-0001-7019-8986](https://orcid.org/0009-0001-7019-8986)
 - **Qiang Chen**
 - **Zhitao Cui**
+
+*Affiliation:* School of Artificial Intelligence, Dongguan City University, Dongguan 523808, China.
 
 ## Reporting Issues
 1. Check `README.md`, `DATA_DICTIONARY.md`, and `data/parameter_provenance_manifest.json` first.
