@@ -2,7 +2,7 @@
 
 **Paper Title:** *Runtime Shielding and Boundary Analysis of Untrusted External Planners for Wireless Sensor Network Localization*
 
-**Authors:** Gang Peng\* (`penggang@dgcs.edu.cn`, [ORCID: 0009-0001-7019-8986](https://orcid.org/0009-0001-7019-8986)), Qiang Chen, Zhitao Cui  
+**Authors:** Gang Peng\* (`penggang@dgcu.edu.cn`, [ORCID: 0009-0001-7019-8986](https://orcid.org/0009-0001-7019-8986)), Qiang Chen, Zhitao Cui  
 **Affiliation:** School of Artificial Intelligence, Dongguan City University, Dongguan 523808, China  
 **Funding:** This work was supported by the Dongguan City University Natural Science Foundation (Grant No. 2022YZDYB01Z). The authors declare no conflicts of interest.  
 **Repository:** https://github.com/glky504/RA-LOC  
